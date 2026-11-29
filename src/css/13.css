@@ -1,0 +1,6 @@
+
+.folie.agenda .agenda-titelgruppe{display:grid;grid-template-columns:max-content;text-align:left}
+.folie.agenda .themenname{text-align:left}
+.folie.agenda .themenliste{width:0;justify-self:start;grid-template-columns:max-content}
+.folie.agenda .themenpunkt{position:relative}
+.folie.agenda .punktnr{position:static;border:1.5px solid white;color:white}

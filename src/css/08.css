@@ -1,0 +1,6 @@
+
+#portfolio h1{font-family:"Instrument Sans",Arial,sans-serif;font-weight:600;letter-spacing:-.025em}
+#liste button .nr,.folie .foliennummer{font-family:"Instrument Sans",Arial,sans-serif;font-weight:600;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"zero" 0}
+#liste button .nr{font-size:12px;letter-spacing:.02em;color:#76542f}#liste button[aria-current] .nr{color:#ffe2aa}
+.folie .foliennummer{position:absolute;left:100px;bottom:40px;z-index:3;font-size:22px;line-height:1;letter-spacing:0;color:#e6d9b9;pointer-events:none;animation:none!important}
+.folie.hell .foliennummer{color:#605e53}

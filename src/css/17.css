@@ -1,0 +1,4 @@
+
+.agenda .thementext.sprungziel{appearance:none;padding:0;margin:0;border:0;background:transparent;font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;position:relative;z-index:2}
+
+.agenda .sprungziel:focus-visible{outline:2px solid #e0b562;outline-offset:4px}

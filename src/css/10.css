@@ -1,0 +1,7 @@
+
+.agenda .bildpaar{width:264px;height:264px}
+.agenda .portraetplatz{width:90px;height:90px}
+.agenda .bildplatz{display:grid;place-items:center;background:#edf1ed;color:#80958a;box-shadow:inset 0 0 0 1.5px #d2dcd4}
+.agenda .bildplatz svg{width:64px;height:64px}
+.agenda .themenname{font:600 44px/1.17 "Instrument Sans",Arial,sans-serif;letter-spacing:-.025em}
+.agenda .themenpunkt{font:400 26px/1.3 var(--fm);letter-spacing:-.025em;color:#37483e}

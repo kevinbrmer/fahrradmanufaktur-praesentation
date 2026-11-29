@@ -1,0 +1,11 @@
+
+.agenda .thema{position:relative}
+.agenda .kapitelziel{position:absolute;inset:0;z-index:1;border:0;background:transparent;cursor:pointer}
+.agenda button.portraetplatz{z-index:2;padding:0;cursor:pointer;appearance:none}
+.agenda .kapitelziel:focus-visible,.agenda button.portraetplatz:focus-visible{outline:3px solid #e0b562;outline-offset:3px}
+#profilfenster{margin:auto;width:min(21rem,90vw);box-sizing:border-box;padding:22px;border:1px solid #a7b2a8;border-radius:10px;background:#f9f7f1;color:#1f4d3a;font:16px/1.45 'Open Sans Agenda',Arial,sans-serif}
+#profilfenster::backdrop{background:#12271f66}
+#profilfenster h2{margin:0;font:600 22px/1.25 'Instrument Sans',Arial,sans-serif}
+#profilfenster dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:16px 0 0}
+#profilfenster dd{margin:0}
+#profilfenster button{float:right;background:none;border:0;color:#344e40;cursor:pointer;font-size:22px;padding:0 6px}

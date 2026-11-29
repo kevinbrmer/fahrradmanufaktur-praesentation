@@ -1,0 +1,5 @@
+
+@font-face{font-family:'Open Sans Agenda';src:url({{asset:assets/e64e508b2aa2880f90.ttf}}) format('truetype');font-style:normal;font-weight:400}
+.folie.agenda .agenda-titelgruppe{display:flex;flex-direction:column;align-items:center;text-align:center}
+.folie.agenda .themenliste{width:auto;align-self:center;grid-template-columns:max-content;justify-items:center;text-align:center}
+.folie.agenda .themenpunkt{font:400 27px/35px 'Open Sans Agenda',sans-serif;letter-spacing:0;color:#fff}

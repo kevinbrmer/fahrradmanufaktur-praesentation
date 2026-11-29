@@ -1,0 +1,12 @@
+
+@font-face{font-family:'Lato Agenda';font-style:normal;font-weight:400;src:url({{asset:assets/6f6940be0835c3ddec.ttf}}) format('truetype')}
+.folie.hell.agenda{background:#1f4d3a}
+.folie.agenda .kopfzeile h2{color:#ffffff}
+.folie.agenda .themenreihe{margin-top:108.266px}
+.folie.agenda .themenname{color:#fff}
+.folie.agenda .themenpunkt{font:400 28px/1.25 'Lato Agenda',sans-serif;letter-spacing:.005em;color:#e0b562}
+.folie.agenda .punktnr{color:#e0b562;border-color:#b39760}
+.folie.agenda .bildplatz{background:#315c49;color:#c3d3c7;box-shadow:inset 0 0 0 1.5px #779582}
+.folie.agenda .portraetplatz{border-color:#1f4d3a;background:#ede7d5;color:#655f4d}
+.folie.hell.agenda .foliennummer{color:#e6d9b9}
+.folie.agenda .thema:focus-visible{outline-color:#e0b562}
