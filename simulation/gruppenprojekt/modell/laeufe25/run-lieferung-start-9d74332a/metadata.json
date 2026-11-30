@@ -1,0 +1,22 @@
+{
+  "erfolg": false,
+  "ende_grund": "zeitlimit",
+  "label": "lieferung-start",
+  "lauf_id": "lieferung-start-fccee25ef8484c1da872b7d2483098b2",
+  "experiment": "Simulation",
+  "unit": "anylogic-probe-77b0ac0f30d24648a16fc3d1760f9aea",
+  "laufordner": "gruppenprojekt/modell/laeufe25/run-lieferung-start-9d74332a",
+  "dauer_sekunden": 67.8,
+  "modell": "gruppenprojekt/modell/build/v025/lieferung/Fahrradmanufaktur.alp",
+  "modell_sha256": "420b9a4897139b10487cc4b0186bacf28a8a19c511db72396a2866b05395bd86",
+  "laufkopie_sha256": "d9ca0a8640548bbb73e30b43c01b07bc9155624fc49086515837387fd89a987b",
+  "window3d_entfernt": 1,
+  "unit_zustand": [
+    "MainPID=0",
+    "ActiveState=inactive",
+    "SubState=dead"
+  ],
+  "stopp_returncode": 0,
+  "ergebnis_vorhanden": false,
+  "fehlerdatei": null
+}

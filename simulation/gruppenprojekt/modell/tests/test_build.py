@@ -12,6 +12,7 @@ from collections import defaultdict
 import pytest
 from lxml import etree as E
 
+from gruppenprojekt.modell import bordmittel
 from gruppenprojekt.modell import build_modell as bm
 from gruppenprojekt.referenz.des import Parameter, d, v
 
@@ -62,7 +63,8 @@ def test_nur_process_modeling_library_und_ple_grenzen(baum: E._ElementTree) -> N
 
 def test_jeder_block_und_jeder_parameter_ist_kommentiert(baum: E._ElementTree) -> None:
     m = main_von(baum)
-    for e in list(m.findall("EmbeddedObjects/EmbeddedObject")) + list(m.findall("Variables/Variable")) + list(m.findall("Events/Event")):
+    for e in (list(m.findall("EmbeddedObjects/EmbeddedObject")) + list(m.findall("Variables/Variable"))
+              + list(m.findall("Events/Event")) + list(m.findall("Functions/Function"))):
         assert len((e.findtext("Description") or "").strip()) >= 20, e.findtext("Name")
 
 
@@ -113,7 +115,7 @@ def test_massnahmen_sind_parameter_mit_ist_als_standard(baum: E._ElementTree) ->
 
 def test_voreinstellungen_im_java_code_entsprechen_den_szenarien(baum: E._ElementTree) -> None:
     from gruppenprojekt.modell.szenarien import NAMEN, voreinstellungen, zusatz_text
-    code = main_von(baum).findtext("AdditionalClassCode")
+    code = bordmittel.java_gesamt(main_von(baum))
     vs = voreinstellungen()
     assert list(NAMEN) == list(vs) and list(vs)[0] == "ist"
     zeile = re.search(r"VORGABE_ZUSATZ = \{(.*?)\};", code).group(1)
@@ -184,7 +186,7 @@ def test_einzellauf_mit_szenario_geht_ueber_den_startbildschirm(baum: E._Element
 
 def test_wegezeiten_und_bearbeitungszeiten_aus_daten(baum: E._ElementTree) -> None:
     b = bloecke(baum)
-    code = main_von(baum).findtext("AdditionalClassCode")
+    code = bordmittel.java_gesamt(main_von(baum))
     for s, st in d.STATIONEN.items():
         wert = b[f"fahrtNach{s}"].xpath("Parameters/Parameter[Name='delayTime']/Value")[0]
         assert float(wert.findtext("Code")) == st.wegezeit
@@ -201,7 +203,7 @@ def test_wegezeiten_und_bearbeitungszeiten_aus_daten(baum: E._ElementTree) -> No
 
 
 def test_startwerte_und_kostensaetze_im_modell(baum: E._ElementTree) -> None:
-    code = main_von(baum).findtext("AdditionalClassCode")
+    code = bordmittel.java_gesamt(main_von(baum))
     param = {p.findtext("Name"): p.findtext("Properties/DefaultValue/Code") for p in main_von(baum).findall("Variables/Variable")}
     assert param["pool"] == str(d.POOL)
     assert (param["wipCity"], param["wipMtb"], param["wipEbike"]) == ("3", "3", "3")
@@ -265,7 +267,7 @@ def test_startwert_wird_vor_dem_setzen_gemischt(baum: E._ElementTree) -> None:
     """java.util.Random liefert bei Startwerten 1, 2, 3 … fast gleiche erste Zahlen (Befund 17.11.2026)."""
     start = main_von(baum).findtext("StartupCode")
     assert start.index("setSeed(mischeStartwert(startwert))") < start.index("startSchicht()")
-    assert "public static long mischeStartwert(long s)" in main_von(baum).findtext("AdditionalClassCode")
+    assert "public static long mischeStartwert(long s)" in bordmittel.java_gesamt(main_von(baum))
     pv = bm.mit_replikationen(baum, 1, 5).find(".//ParamVariationExperiment")
     assert "setSeed" not in E.tostring(pv).decode()
 
@@ -333,14 +335,14 @@ def test_sensitivitaetsparameter_mit_ist_standard(baum: E._ElementTree) -> None:
             "s3s6": ("String", '"dreieck"'), "s10": ("String", '"gamma"')}
     for name, (typ, wert) in soll.items():
         assert par[name].findtext("Properties/Type") == typ and par[name].findtext("Properties/DefaultValue/Code") == wert
-    code = main_von(baum).findtext("AdditionalClassCode")
+    code = bordmittel.java_gesamt(main_von(baum))
     assert "MATERIAL_EUR[k] * materialfaktor" in code
     assert "pruefeSensitivitaet(materialfaktor, lackfaktor, s3s6, s10)" in code
     assert bm.KOPFZEILE_ENDE == ",materialfaktor,lackfaktor,s3_s6,s10" and bm.KOPFZEILE_ENDE in code
 
 
 def test_zeitziehung_je_verteilung(baum: E._ElementTree) -> None:
-    code = main_von(baum).findtext("AdditionalClassCode")
+    code = bordmittel.java_gesamt(main_von(baum))
     zieh = code[code.index("public double ziehBearbeitungszeit"):code.index("public static long mischeStartwert")]
     for teil in ('case "konstant": return 6.0', f'case "gleichverteilt": return uniform({0.8 * 6.0!r}, {1.2 * 6.0!r})',
                  'case "erlang2": return gamma(2.0, 3.0, 0.0)', 'case "exponentiell": return exponential(1.0 / 6.0)',

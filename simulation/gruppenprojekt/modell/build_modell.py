@@ -81,10 +81,11 @@ PORT: dict[str, dict[str, tuple[int, int]]] = {
     "Delay": {"in": (0, 20), "out": (40, 20)}, "Release": {"in": (0, 20), "out": (40, 20)},
     "Hold": {"in": (0, 10), "out": (20, 10)}, "Wait": {"in": (0, 20), "out": (40, 20)},
     "SelectOutput5": {"in": (10, 10), "out1": (30, 10), "out2": (30, 30), "out3": (30, 50)},
+    "RestrictedAreaStart": {"in": (0, 20), "out": (20, 20)}, "RestrictedAreaEnd": {"in": (0, 20), "out": (20, 20)},
 }
 BLOCKHOEHE: dict[str, int] = {"Hold": 20, "Source": 20, "Sink": 20, "SelectOutput5": 60}
 BREITE: dict[str, int] = {"Source": 30, "Sink": 20, "Queue": 40, "Wait": 40, "Seize": 40, "Delay": 40, "Release": 40, "Hold": 20,
-                          "SelectOutput5": 30}
+                          "SelectOutput5": 30, "RestrictedAreaStart": 20, "RestrictedAreaEnd": 20}
 
 
 def splitmix64(s: int) -> int:
@@ -199,6 +200,42 @@ def set_entity_param(block: E._Element, name: str, wert: E._Element) -> None:
         if alt.tag != "Name":
             p.remove(alt)
     p.append(wert)
+
+
+# Eingabeelemente der Parameter im AnyLogic-Editor (Bereich #7): Auswahl statt Freitext, wo die Werte feststehen.
+# Nur Darstellung im Eigenschaftenfenster, Typ und Werte der Parameter bleiben gleich.
+_STATIONEN_ZWEITER: list[tuple[str, str]] = [("keiner", '""')] + [(s, f'"{s}"') for s in list(d.STATIONEN)[:10]]
+EDITOR: dict[str, tuple[str, list[tuple[str, str]] | tuple[int, int] | None]] = {
+    "wipCity": ("SLIDER", (3, 6)), "wipMtb": ("SLIDER", (3, 6)), "wipEbike": ("SLIDER", (3, 6)),
+    "regel": ("RADIO_BUTTONS", [("FIFO (Ist)", '"fifo"'), ("kürzeste Lackierzeit zuerst", '"kuerzeste"'),
+                                ("höchster DB je Lackierminute", '"db_lackminute"'),
+                                ("DB je Lackierminute mit Absatzgrenze", '"absatz"')]),
+    "zweiterArbeitsplatz": ("COMBO", _STATIONEN_ZWEITER),
+    "zweiteKabine": ("CHECK_BOX", None), "zweiterStapler": ("CHECK_BOX", None), "puffer10": ("CHECK_BOX", None),
+    "s3s6": ("RADIO_BUTTONS", [(n, f'"{n}"') for n in ("dreieck", "konstant", "gleichverteilt", "erlang2", "exponentiell")]),
+    "s10": ("RADIO_BUTTONS", [(n, f'"{n}"') for n in ("gamma", "empirisch", "konstant")]),
+}
+
+
+def editor(p: E._Element, art: str, werte: list[tuple[str, str]] | tuple[int, int] | None) -> None:
+    """ParameterEditor wie in den Herstellerbeispielen (Shopping Mall, Supply Chain Optimizer)."""
+    ed = p.find("Properties/ParameterEditor")
+    ed.find("EditorContolType").text = art
+    for alt in ed.findall("PredefParamValue"):
+        ed.remove(alt)
+    anker = ed.find("EditorContolType")
+    if isinstance(werte, list):
+        for name, code in werte:
+            pv = E.Element("PredefParamValue")
+            E.SubElement(pv, "Id").text = uid()
+            E.SubElement(pv, "Name").text = E.CDATA(name)
+            wert = E.SubElement(pv, "Value", Class="CodeValue")
+            settext(wert, "Code", code)
+            anker.addnext(pv)
+            anker = pv
+    elif isinstance(werte, tuple):
+        settext(ed, "MinSliderValue", str(werte[0]))
+        settext(ed, "MaxSliderValue", str(werte[1]))
 
 
 def plain_variable(vorlage: E._Element, name: str, typ: str, init: str, x: int, y: int, text: str) -> E._Element:
@@ -442,7 +479,6 @@ public java.util.ArrayDeque<Integer> anfragen = new java.util.ArrayDeque<Integer
 public java.util.ArrayList<Fahrrad>[] schlange = new java.util.ArrayList[11];        // wartende Fahrräder in Ankunftsfolge
 public int[] lackGestartet = new int[3];       // für die Absatzregel
 public double[] deckung = new double[3];       // −DB je Lackierminute je Typ, kleiner = wichtiger
-public int[] wip = new int[3];
 public int[] gestartet = new int[3];
 public int[] maxWip = new int[3];
 public int radNummer = 0;
@@ -517,31 +553,35 @@ public void startSchicht() {{
     deckung[k] = -db / (LACK_MITTEL[k] * lackfaktor * (z[10] ? ZUSATZPERSON_FAKTOR : 1));
   }}
   for (int s = 0; s < 11; s++) bestand[s] = pufferZyklen * MENGE[s];   // R2: volle Puffer
-  for (int k = 0; k < 3; k++) einsteuern(k);                           // R2: leere Linie, sofort füllen
+  for (int k = 0; k < 3; k++)                                           // R2: leere Linie, sofort bis zum WIP-Limit füllen
+    for (int i = 0; i < wipLimit(k); i++) einsteuerung(k).inject(1);
 }}
 
-public void einsteuern(int sku) {{
-  while (wip[sku] < wipLimit(sku)) {{
-    wip[sku]++; gestartet[sku]++; maxWip[sku] = Math.max(maxWip[sku], wip[sku]);
-    einsteuerung(sku).inject(1);
-  }}
-}}
-
+/** Quelle der Einsteuerung je Typ (Source-Block, Ankunft per inject()). */
 public Source<Fahrrad> einsteuerung(int sku) {{
   return sku == 0 ? einsteuerungCity : sku == 1 ? einsteuerungMtb : einsteuerungEbike;
 }}
 
-public void neuesFahrrad(Fahrrad f, int sku) {{
-  f.sku = sku; f.nummer = ++radNummer; f.tStart = time();
-  protokolliere("einsteuerung", f.nummer, sku, -1, "", "", "", String.valueOf(wip[sku]));
+/** WIP-Bereich je Typ (RestrictedAreaStart). Kapazität = WIP-Limit, entitiesInside() = Fahrräder im Prozess. */
+public RestrictedAreaStart<Fahrrad> wipBereich(int sku) {{
+  return sku == 0 ? wipBereichCity : sku == 1 ? wipBereichMtb : wipBereichEbike;
 }}
 
+/** Neues Fahrrad verlässt die Quelle: Typ, Nummer und Startzeit setzen, Einsteuerung zählen. */
+public void neuesFahrrad(Fahrrad f, int sku) {{
+  f.sku = sku; f.nummer = ++radNummer; f.tStart = time();
+  gestartet[sku]++;
+  int imProzess = gestartet[sku] - fertigBearbeitung[sku].size();       // einschließlich dieses Fahrrads
+  maxWip[sku] = Math.max(maxWip[sku], imProzess);
+  protokolliere("einsteuerung", f.nummer, sku, -1, "", "", "", String.valueOf(imProzess));
+}}
+
+/** Fahrrad im Fertigwarenlager (Sink): erst jetzt fertig (R3). Der WIP-Bereich ist schon verlassen, sofort nachsteuern (A7). */
 public void imLager(Fahrrad f) {{
   fertigBearbeitung[f.sku].add(f.bearbeitungszeit);                      // R3: zählt erst im Fertigwarenlager
   fertigDurchlauf[f.sku].add(time() - f.tStart);
-  wip[f.sku]--;
   protokolliere("fertig", f.nummer, f.sku, -1, "", "", "", "");
-  einsteuern(f.sku);                                                      // A7: Platz sofort nachbesetzen
+  einsteuerung(f.sku).inject(1);                                          // A7: Platz sofort nachbesetzen
 }}
 
 // ---------- Modul 1 und 3: Stationssteuerung (R6–R8, R13, R14, A10, A11, M1–M3, M7) ----------
@@ -694,7 +734,7 @@ public String ergebniszeile() {{
   for (int k = 0; k < 3; k++) z.append(',').append(fertigBearbeitung[k].size());
   for (int k = 0; k < 3; k++) z.append(',').append(mittel(fertigDurchlauf[k]));
   for (int k = 0; k < 3; k++) z.append(',').append(gestartet[k]);
-  for (int k = 0; k < 3; k++) z.append(',').append(wip[k]);
+  for (int k = 0; k < 3; k++) z.append(',').append(wipBereich(k).entitiesInside());
   for (int k = 0; k < 3; k++) z.append(',').append(maxWip[k]);
   z.append(',').append(maxPersonal);
   for (int s = 0; s < 11; s++) z.append(',').append(stationBelegtMin[s] / (kapazitaet[s] * SCHICHT_MIN));
@@ -765,6 +805,7 @@ def build(wip_default: int = d.WIP_LIMIT) -> E._ElementTree:
     abc = parse(ABC)
     beer = parse(BEER)
     rest = parse(RESTAURANT)
+    jobshop = parse(JOBSHOP)
     conv = parse(CONVEY)
     var_tpl = rest.xpath("//ActiveObjectClass[Name='Kunde']/Variables/Variable")[0]
     par_tpl = pallet.xpath("//Variable[@Class='Parameter']")[0]
@@ -784,7 +825,9 @@ def build(wip_default: int = d.WIP_LIMIT) -> E._ElementTree:
         "Queue": pml_vorlage(pallet, "Queue"), "Hold": pml_vorlage(pallet, "Hold"),
         "Wait": pml_vorlage(parse(KITCHEN), "Wait"),
         "Seize": pml_vorlage(abc, "Seize"), "Release": pml_vorlage(abc, "Release"),
-        "Delay": pml_vorlage(beer, "Delay"), "SelectOutput5": pml_vorlage(parse(JOBSHOP), "SelectOutput5"),
+        "Delay": pml_vorlage(beer, "Delay"), "SelectOutput5": pml_vorlage(jobshop, "SelectOutput5"),
+        "RestrictedAreaStart": pml_vorlage(jobshop, "RestrictedAreaStart"),
+        "RestrictedAreaEnd": pml_vorlage(jobshop, "RestrictedAreaEnd"),
     }
     vorlage = {k: copy.deepcopy(x) for k, x in vorlage.items()}
     entity_tpl = copy.deepcopy(bmain["source"].xpath("Parameters/Parameter[Name='newEntity']/Value")[0])
@@ -892,6 +935,7 @@ def build(wip_default: int = d.WIP_LIMIT) -> E._ElementTree:
         settext(p, "Properties/Type", typ)
         settext(p, "Properties/DefaultValue/Code", default)
         beschreibe(p, text)
+        editor(p, *EDITOR.get(name, ("TEXT_BOX", None)))
         variablen.append(p)
 
     # ---------- Ereignis Schichtende (Modul 4) ----------
@@ -1004,11 +1048,18 @@ def build(wip_default: int = d.WIP_LIMIT) -> E._ElementTree:
         y = zeilen_y[sku]
         name = "einsteuerung" + SKU_KLASSE[sku]
         b = add("Source", name, xs, y + 10, f"Modul 1: Einsteuerung {d.SKU_NAME[sku]}. Rahmen sind unbegrenzt vorhanden. "
-                "Ein neues Fahrrad startet, sobald weniger als das WIP-Limit im Prozess ist (R4, A7). Aufruf über inject().")
+                "Beim Start und immer wenn ein Fahrrad das Fertigwarenlager erreicht, startet ein neues (R4, A7). "
+                "Aufruf über inject() in startSchicht() und imLager().")
         param(b, "arrivalType", "self.MANUAL")
         set_entity_param(b, "newEntity", entity_value(entity_tpl, fahrrad))
         param(b, "onExit", f"neuesFahrrad(agent, {d.SKUS.index(sku)});")
-        letzte = station(s1, xs + 70, y, (name, "out"))
+        k_ = SKU_KLASSE[sku]
+        b = add("RestrictedAreaStart", "wipBereich" + k_, xs + 40, y, f"Modul 1: Beginn des WIP-Bereichs {d.SKU_NAME[sku]}. "
+                f"Höchstens wip{k_} Fahrräder dieses Typs gleichzeitig im Prozess (R4, M6). Gezählt bis zum Fertigwarenlager "
+                "(A8). entitiesInside() liefert den aktuellen WIP.", unten=True)
+        param(b, "capacity", "wip" + k_)
+        verbinde(name, "out", "wipBereich" + k_)
+        letzte = station(s1, xs + 70, y, ("wipBereich" + k_, "out"))
         letzte = station(s2, xs + 420, y, (letzte, "out"))
         text("zeile_" + sku, d.SKU_NAME[sku], xs + 780, y + 14, 12, True, farbe="-12490271")
         kanten.append((letzte, "out", "warteS11", "in"))
@@ -1034,10 +1085,15 @@ def build(wip_default: int = d.WIP_LIMIT) -> E._ElementTree:
             vorher = (station(s, xx, y, vorher), "out")
             xx += 350
         lager = "lager" + SKU_KLASSE[sku]
-        b = add("Sink", lager, xx, y + 10, f"Modul 1/4: Fertigwarenlager {d.SKU_NAME[sku]}. Ein Fahrrad zählt erst hier, nach der "
-                "letzten Wegezeit (R3), und gibt seinen WIP-Platz frei (A8).")
+        ende_ = "wipEnde" + SKU_KLASSE[sku]
+        b = add("RestrictedAreaEnd", ende_, xx, y, f"Modul 1: Ende des WIP-Bereichs {d.SKU_NAME[sku]}. Nach der letzten Wegezeit "
+                "gibt das Fahrrad hier seinen WIP-Platz frei (A8).", unten=True)
+        param(b, "restrictedAreaStart", "wipBereich" + SKU_KLASSE[sku])
+        b = add("Sink", lager, xx + 40, y + 10, f"Modul 1/4: Fertigwarenlager {d.SKU_NAME[sku]}. Ein Fahrrad zählt erst hier, nach der "
+                "letzten Wegezeit (R3). imLager() steuert sofort das nächste Fahrrad ein (A7).")
         param(b, "onEnter", "imLager(agent);")
-        verbinde(vorher[0], vorher[1], lager)
+        verbinde(vorher[0], vorher[1], ende_)
+        verbinde(ende_, "out", lager)
 
     # ---------- Modul 2: Logistik ----------
     yl = 765
@@ -1172,6 +1228,8 @@ def build(wip_default: int = d.WIP_LIMIT) -> E._ElementTree:
         "Ist unter derselben Bedingung"))
     from gruppenprojekt.modell import halle  # Paket 6: Halle, 3D, Diagramme (nur Darstellung)
     halle.einbauen(t)
+    from gruppenprojekt.modell import bordmittel  # Klassencode → Variablen, Collections, Funktionen im Editor
+    bordmittel.ueberfuehren(main)
     return t
 
 

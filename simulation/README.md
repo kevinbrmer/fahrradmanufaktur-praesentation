@@ -4,7 +4,8 @@ Für die nächste Bearbeitung nutzt die [Arbeitsfassung A3-v001](gruppenprojekt/
 
 | Wo? | Was liegt dort? |
 |---|---|
-| [Modell-v010](gruppenprojekt/modell/build/v024/lieferung/) | Aktueller Stand: v009 plus korrigierte laufende Auslastung ([N01](gruppenprojekt/doku/entscheidungen/nachbearbeitung/N01-laufende-auslastung.md)). Ergebnisse identisch mit v009. Noch ohne KI-Kennzeichnung im Modell, siehe Katalog #48. |
+| [Modell-v011](gruppenprojekt/modell/build/v025/lieferung/) | Aktueller Stand: v010 mit Konstanten, Zustand und Funktionen als sichtbare AnyLogic-Elemente, WIP-Limit als RestrictedArea ([U01](gruppenprojekt/doku/entscheidungen/umbau/U01-bordmittel-4-5-7-8-9-11.md)). Ergebnisse identisch mit v010. Zurück zum Stand davor: Git-Tag `modell-v010`. |
+| [Modell-v010](gruppenprojekt/modell/build/v024/lieferung/) | Vorheriger Stand: v009 plus korrigierte laufende Auslastung ([N01](gruppenprojekt/doku/entscheidungen/nachbearbeitung/N01-laufende-auslastung.md)). Ergebnisse identisch mit v009. Noch ohne KI-Kennzeichnung im Modell, siehe Katalog #48. |
 | [Lieferstand v009](gruppenprojekt/modell/build/v023/lieferung/) | Unveränderte Vergleichsbasis. Neue Arbeitsfassungen separat speichern. |
 | [Entscheidungskatalog](gruppenprojekt/doku/entscheidungen/Entscheidungskatalog.md) | Alle Modellentscheidungen, Vorgabe oder eigene Wahl, mit Verweis auf die Einzeldokumentation |
 | [Ablaufbeschreibung](gruppenprojekt/doku/ablauf/Ablaufbeschreibung.md) | Fachlicher Einstieg in die vier Modellbereiche |
