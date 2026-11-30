@@ -30,3 +30,9 @@ Der Klassencode von Main schrumpft von 294 auf 146 Zeilen. Dort stehen nur noch 
 - 224 Python-Tests bestanden.
 
 Vergleich: `ergebnisse/funktionen-v027/vergleich-v025.json`.
+
+## Nachtrag: Herkunft der Bearbeitungszeit im Block (Modell-v014, Build v028)
+
+Die Verteilungen bleiben in `ziehBearbeitungszeit()`. Im Delay-Block stünde sie zwar sichtbarer, aber die Zeit wird schon beim Arbeitsbeginn gebraucht, um Auslastung und Personalbindung zu buchen. Außerdem schaltet die Sensitivitätsanalyse an S3, S6 und S10 zwischen Verteilungen um und skaliert S11 mit `lackfaktor`. Damit der Weg trotzdem im Editor nachvollziehbar ist, nennt die Beschreibung jedes Blocks `bearbeitung<S>` jetzt die Herkunft: Die Zeit zieht `ziehBearbeitungszeit()` in `beginnen()`, der Block wartet `agent.dauer` ab.
+
+Prüfung: Gegenüber v013 unterscheiden sich nur die 11 Blockbeschreibungen, sonst ist die Modelldatei Element für Element gleich. Ergebnis und Ereignisprotokoll der Einzelschicht sind byte-gleich, der Startbildschirm ist fehlerfrei. Ein neuer Test verlangt den Hinweis in allen 11 Blöcken, er war vor der Änderung rot. 225 Python-Tests bestanden.

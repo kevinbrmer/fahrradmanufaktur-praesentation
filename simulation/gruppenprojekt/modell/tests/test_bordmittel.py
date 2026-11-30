@@ -90,3 +90,10 @@ def test_klassencode_enthaelt_nur_noch_pruefung_und_halle(baum: E._ElementTree) 
                           "Halle (nur Animation, keine Fachlogik)"]
     for n in ("anfordern", "personalVerteilen", "waehleLack", "beginnen", "ziehBearbeitungszeit", "schichtAbschliessen"):
         assert not re.search(rf"public \S+ {n}\(", code), n
+
+
+def test_bearbeitungsbloecke_nennen_herkunft_der_zeit(baum: E._ElementTree) -> None:
+    for s in range(1, 12):
+        block = main_von(baum).xpath(f"EmbeddedObjects/EmbeddedObject[Name='bearbeitungS{s}']")[0]
+        text = block.findtext("Description")
+        assert "ziehBearbeitungszeit()" in text and "beginnen()" in text, s

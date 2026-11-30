@@ -1007,7 +1007,10 @@ def build(wip_default: int = d.WIP_LIMIT) -> E._ElementTree:
                 if s == "S11" else zeit_ausdruck(s))
         b = add("Delay", f"bearbeitung{s}", x + 160, y, f"Modul 1: Bearbeitung an {s} {st.bezeichnung}. Dauer {zeit} Minuten "
                 "(Minimum/Modus/Maximum, R9–R12), mit Zusatzperson × 0,7 (M1). Ein Fahrrad zur Zeit (R6), "
-                "mit zweitem Arbeitsplatz oder zweiter Kabine zwei (M2, M3).", unten=True)
+                "mit zweitem Arbeitsplatz oder zweiter Kabine zwei (M2, M3). Die Zeit aus dem Datenblatt zieht "
+                "ziehBearbeitungszeit() schon beim Arbeitsbeginn in beginnen(), der Block wartet agent.dauer ab. "
+                "Grund: Auslastung und Personalbindung werden ab Arbeitsbeginn gebucht, und die Sensitivitätsanalyse "
+                "schaltet an S3, S6 und S10 zwischen Verteilungen um (A1, A2) und skaliert an S11 mit lackfaktor.", unten=True)
         param(b, "delayTime", "agent.dauer", ("TimeUnits", "MINUTE"))
         param(b, "maximumCapacity", "true")
         param(b, "onExit", f"arbeitsende(agent, {i}); // {s}")
