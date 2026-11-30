@@ -1,0 +1,32 @@
+[
+  {
+    "name": "absatzgrenze",
+    "erkannt": true,
+    "returncode": 1
+  },
+  {
+    "name": "gemeinkosten",
+    "erkannt": true,
+    "returncode": 1
+  },
+  {
+    "name": "wip_limit",
+    "erkannt": true,
+    "returncode": 1
+  },
+  {
+    "name": "materialentnahme",
+    "erkannt": true,
+    "returncode": 1
+  },
+  {
+    "name": "faktor_zusatzperson",
+    "erkannt": true,
+    "returncode": 1
+  },
+  {
+    "name": "logistik_unabgeschlossen",
+    "erkannt": true,
+    "returncode": 1
+  }
+]

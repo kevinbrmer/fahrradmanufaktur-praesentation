@@ -1,0 +1,137 @@
+{
+ "bestanden": true,
+ "szenarien": {
+  "absatz": [
+   true,
+   5,
+   [],
+   0
+  ],
+  "db_lackminute": [
+   true,
+   5,
+   [],
+   0
+  ],
+  "engpass": [
+   true,
+   5,
+   [],
+   0
+  ],
+  "ist": [
+   true,
+   5,
+   [],
+   0
+  ],
+  "kombi": [
+   true,
+   5,
+   [],
+   0
+  ],
+  "kuerzeste": [
+   true,
+   5,
+   [],
+   0
+  ],
+  "pool4": [
+   true,
+   5,
+   [],
+   0
+  ],
+  "puffer10": [
+   true,
+   5,
+   [],
+   0
+  ],
+  "sens_lack": [
+   true,
+   5,
+   [],
+   0
+  ],
+  "sens_material": [
+   true,
+   5,
+   [],
+   0
+  ],
+  "sens_s3s6_erlang": [
+   true,
+   5,
+   [],
+   0
+  ],
+  "sens_s3s6_exp": [
+   true,
+   5,
+   [],
+   0
+  ],
+  "sens_s3s6_gleich": [
+   true,
+   5,
+   [],
+   0
+  ],
+  "sens_s3s6_konstant": [
+   true,
+   5,
+   [],
+   0
+  ],
+  "wip6": [
+   true,
+   5,
+   [],
+   0
+  ],
+  "zusatzperson_lack": [
+   true,
+   5,
+   [],
+   0
+  ],
+  "zweite_kabine": [
+   true,
+   5,
+   [],
+   0
+  ],
+  "zweiter_platz_s8": [
+   true,
+   5,
+   [],
+   0
+  ],
+  "zweiter_stapler": [
+   true,
+   5,
+   [],
+   0
+  ]
+ },
+ "einzel": {
+  "kombi@3": [
+   true,
+   true
+  ]
+ },
+ "vergleich": {
+  "bestanden": true,
+  "zeilen": 330,
+  "fehler": [],
+  "auffaellig": {}
+ },
+ "personal": {
+  "bestanden": true,
+  "zeilen": 210,
+  "fehler": [],
+  "auffaellig": {}
+ }
+}

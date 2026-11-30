@@ -1,0 +1,15 @@
+# Simulation der Fahrradmanufaktur
+
+Für die nächste Bearbeitung nutzt die [Arbeitsfassung A3-v001](gruppenprojekt/doku/arbeitsfassungen/A3-v001/). Das Repository vollständig herunterladen oder klonen und `Modell/Fahrradmanufaktur.alp` aus diesem Ordner in AnyLogic öffnen. Den Unterordner `3d` neben der Modelldatei belassen. Die [Fallstudie zu Stapler A3](gruppenprojekt/doku/arbeitsfassungen/A3-v001/Fallstudie-A3-v001.md) erklärt den ersten Fall und die offenen Fragen an die Gruppe.
+
+| Wo? | Was liegt dort? |
+|---|---|
+| [Lieferstand v009](gruppenprojekt/modell/build/v023/lieferung/) | Unveränderte Vergleichsbasis. Neue Arbeitsfassungen separat speichern. |
+| [Ablaufbeschreibung](gruppenprojekt/doku/ablauf/Ablaufbeschreibung.md) | Fachlicher Einstieg in die vier Modellbereiche |
+| [Quellen und Annahmen](gruppenprojekt/quellen/) | Aufgabenstellung, Datenblätter einschließlich Folie 3, Regelkatalog und frühere Annahmen. Kursunterlagen für die Projektgruppe, nicht öffentlich weitergeben. |
+| [KI-Protokoll](gruppenprojekt/doku/ki/anfragen.md) | Frühere Originalanfragen. Den späteren A3-Dialog dokumentiert die Fallstudie. |
+| [Eingangsdaten](gruppenprojekt/eingangsdaten/) und [Referenzrechnung](gruppenprojekt/referenz/) | Verteilungen, Python-Rechnung, Tests und Sensitivität des Auffüllzeitpunkts |
+| [Modellbau](gruppenprojekt/modell/) und [Proben](gruppenprojekt/proben/) | Generator, Prüfskripte, Tests, historische Ergebnisse und Versuchsaufbau |
+| [Schichtdaten v023](gruppenprojekt/modell/laeufe23/) | Vorhandene Ergebnis-CSV und Ereignisprotokolle für spätere Vergleiche. Keine neu durchgeführten Läufe. |
+
+Für die Bearbeitung im Editor ist kein Generatorlauf nötig. Der historische Modellgenerator erwartet zusätzlich eine lokale AnyLogic-Installation 8.9.10 und Beispielmodelle. Installation, temporäre Laufverzeichnisse, Absturzprotokolle und vollständige private Chats gehören nicht zu dieser Arbeitskopie. Die Präsentation bleibt außerhalb von `simulation/`.

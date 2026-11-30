@@ -1,0 +1,1115 @@
+{
+  "quelle": "Python-Referenz, Vorauswahl, kein AnyLogic-Lauf",
+  "raster": {
+    "anzahl": 28672,
+    "seeds": [
+      1,
+      30
+    ],
+    "regeln": [
+      "fifo",
+      "kuerzeste",
+      "db_lackminute",
+      "absatz"
+    ],
+    "pools": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "wip_je_typ": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "top": [
+      {
+        "schluessel": "pool=7,wip=6-3-5,zusatzpersonen=S11,puffer_10=True,prioritaet=absatz",
+        "parameter": {
+          "pool": 7,
+          "wip": [
+            6,
+            3,
+            5
+          ],
+          "zusatzpersonen": [
+            "S11"
+          ],
+          "zweiter_arbeitsplatz": null,
+          "zweite_kabine": false,
+          "zweiter_stapler": false,
+          "puffer_10": true,
+          "prioritaet": "absatz",
+          "s3_s6": "dreieck",
+          "s10": "gamma",
+          "materialfaktor": 1.0,
+          "lackfaktor": 1.0
+        },
+        "db_mittel_raster": 32572.06244162515
+      },
+      {
+        "schluessel": "pool=7,wip=6-3-4,zusatzpersonen=S11,puffer_10=True,prioritaet=absatz",
+        "parameter": {
+          "pool": 7,
+          "wip": [
+            6,
+            3,
+            4
+          ],
+          "zusatzpersonen": [
+            "S11"
+          ],
+          "zweiter_arbeitsplatz": null,
+          "zweite_kabine": false,
+          "zweiter_stapler": false,
+          "puffer_10": true,
+          "prioritaet": "absatz",
+          "s3_s6": "dreieck",
+          "s10": "gamma",
+          "materialfaktor": 1.0,
+          "lackfaktor": 1.0
+        },
+        "db_mittel_raster": 32515.405609400637
+      },
+      {
+        "schluessel": "pool=7,wip=5-3-4,zusatzpersonen=S11,puffer_10=True,prioritaet=absatz",
+        "parameter": {
+          "pool": 7,
+          "wip": [
+            5,
+            3,
+            4
+          ],
+          "zusatzpersonen": [
+            "S11"
+          ],
+          "zweiter_arbeitsplatz": null,
+          "zweite_kabine": false,
+          "zweiter_stapler": false,
+          "puffer_10": true,
+          "prioritaet": "absatz",
+          "s3_s6": "dreieck",
+          "s10": "gamma",
+          "materialfaktor": 1.0,
+          "lackfaktor": 1.0
+        },
+        "db_mittel_raster": 32402.111261232367
+      },
+      {
+        "schluessel": "pool=7,wip=3-4-5,zusatzpersonen=S11,puffer_10=True",
+        "parameter": {
+          "pool": 7,
+          "wip": [
+            3,
+            4,
+            5
+          ],
+          "zusatzpersonen": [
+            "S11"
+          ],
+          "zweiter_arbeitsplatz": null,
+          "zweite_kabine": false,
+          "zweiter_stapler": false,
+          "puffer_10": true,
+          "prioritaet": "fifo",
+          "s3_s6": "dreieck",
+          "s10": "gamma",
+          "materialfaktor": 1.0,
+          "lackfaktor": 1.0
+        },
+        "db_mittel_raster": 32268.5901514345
+      },
+      {
+        "schluessel": "pool=7,wip=6-3-6,zusatzpersonen=S11,puffer_10=True,prioritaet=absatz",
+        "parameter": {
+          "pool": 7,
+          "wip": [
+            6,
+            3,
+            6
+          ],
+          "zusatzpersonen": [
+            "S11"
+          ],
+          "zweiter_arbeitsplatz": null,
+          "zweite_kabine": false,
+          "zweiter_stapler": false,
+          "puffer_10": true,
+          "prioritaet": "absatz",
+          "s3_s6": "dreieck",
+          "s10": "gamma",
+          "materialfaktor": 1.0,
+          "lackfaktor": 1.0
+        },
+        "db_mittel_raster": 32205.083502269477
+      },
+      {
+        "schluessel": "pool=7,wip=3-4-6,zusatzpersonen=S11,puffer_10=True",
+        "parameter": {
+          "pool": 7,
+          "wip": [
+            3,
+            4,
+            6
+          ],
+          "zusatzpersonen": [
+            "S11"
+          ],
+          "zweiter_arbeitsplatz": null,
+          "zweite_kabine": false,
+          "zweiter_stapler": false,
+          "puffer_10": true,
+          "prioritaet": "fifo",
+          "s3_s6": "dreieck",
+          "s10": "gamma",
+          "materialfaktor": 1.0,
+          "lackfaktor": 1.0
+        },
+        "db_mittel_raster": 32191.740593232975
+      },
+      {
+        "schluessel": "pool=7,wip=5-3-5,zusatzpersonen=S11,puffer_10=True,prioritaet=absatz",
+        "parameter": {
+          "pool": 7,
+          "wip": [
+            5,
+            3,
+            5
+          ],
+          "zusatzpersonen": [
+            "S11"
+          ],
+          "zweiter_arbeitsplatz": null,
+          "zweite_kabine": false,
+          "zweiter_stapler": false,
+          "puffer_10": true,
+          "prioritaet": "absatz",
+          "s3_s6": "dreieck",
+          "s10": "gamma",
+          "materialfaktor": 1.0,
+          "lackfaktor": 1.0
+        },
+        "db_mittel_raster": 32189.54422992769
+      },
+      {
+        "schluessel": "pool=8,wip=6-3-5,zusatzpersonen=S11,puffer_10=True,prioritaet=absatz",
+        "parameter": {
+          "pool": 8,
+          "wip": [
+            6,
+            3,
+            5
+          ],
+          "zusatzpersonen": [
+            "S11"
+          ],
+          "zweiter_arbeitsplatz": null,
+          "zweite_kabine": false,
+          "zweiter_stapler": false,
+          "puffer_10": true,
+          "prioritaet": "absatz",
+          "s3_s6": "dreieck",
+          "s10": "gamma",
+          "materialfaktor": 1.0,
+          "lackfaktor": 1.0
+        },
+        "db_mittel_raster": 32185.217652366588
+      },
+      {
+        "schluessel": "pool=7,wip=6-4-4,zusatzpersonen=S11,puffer_10=True,prioritaet=absatz",
+        "parameter": {
+          "pool": 7,
+          "wip": [
+            6,
+            4,
+            4
+          ],
+          "zusatzpersonen": [
+            "S11"
+          ],
+          "zweiter_arbeitsplatz": null,
+          "zweite_kabine": false,
+          "zweiter_stapler": false,
+          "puffer_10": true,
+          "prioritaet": "absatz",
+          "s3_s6": "dreieck",
+          "s10": "gamma",
+          "materialfaktor": 1.0,
+          "lackfaktor": 1.0
+        },
+        "db_mittel_raster": 32073.21928077313
+      },
+      {
+        "schluessel": "pool=7,wip=5-4-4,zusatzpersonen=S11,puffer_10=True,prioritaet=absatz",
+        "parameter": {
+          "pool": 7,
+          "wip": [
+            5,
+            4,
+            4
+          ],
+          "zusatzpersonen": [
+            "S11"
+          ],
+          "zweiter_arbeitsplatz": null,
+          "zweite_kabine": false,
+          "zweiter_stapler": false,
+          "puffer_10": true,
+          "prioritaet": "absatz",
+          "s3_s6": "dreieck",
+          "s10": "gamma",
+          "materialfaktor": 1.0,
+          "lackfaktor": 1.0
+        },
+        "db_mittel_raster": 32057.58798108096
+      },
+      {
+        "schluessel": "pool=7,wip=4-3-4,zusatzpersonen=S11,puffer_10=True,prioritaet=absatz",
+        "parameter": {
+          "pool": 7,
+          "wip": [
+            4,
+            3,
+            4
+          ],
+          "zusatzpersonen": [
+            "S11"
+          ],
+          "zweiter_arbeitsplatz": null,
+          "zweite_kabine": false,
+          "zweiter_stapler": false,
+          "puffer_10": true,
+          "prioritaet": "absatz",
+          "s3_s6": "dreieck",
+          "s10": "gamma",
+          "materialfaktor": 1.0,
+          "lackfaktor": 1.0
+        },
+        "db_mittel_raster": 32053.55995064793
+      },
+      {
+        "schluessel": "pool=7,wip=3-5-6,zusatzpersonen=S11,puffer_10=True",
+        "parameter": {
+          "pool": 7,
+          "wip": [
+            3,
+            5,
+            6
+          ],
+          "zusatzpersonen": [
+            "S11"
+          ],
+          "zweiter_arbeitsplatz": null,
+          "zweite_kabine": false,
+          "zweiter_stapler": false,
+          "puffer_10": true,
+          "prioritaet": "fifo",
+          "s3_s6": "dreieck",
+          "s10": "gamma",
+          "materialfaktor": 1.0,
+          "lackfaktor": 1.0
+        },
+        "db_mittel_raster": 32043.063408209004
+      },
+      {
+        "schluessel": "pool=7,wip=4-5-6,zusatzpersonen=S11,puffer_10=True",
+        "parameter": {
+          "pool": 7,
+          "wip": [
+            4,
+            5,
+            6
+          ],
+          "zusatzpersonen": [
+            "S11"
+          ],
+          "zweiter_arbeitsplatz": null,
+          "zweite_kabine": false,
+          "zweiter_stapler": false,
+          "puffer_10": true,
+          "prioritaet": "fifo",
+          "s3_s6": "dreieck",
+          "s10": "gamma",
+          "materialfaktor": 1.0,
+          "lackfaktor": 1.0
+        },
+        "db_mittel_raster": 31931.201768452065
+      },
+      {
+        "schluessel": "pool=7,wip=6-3-3,zusatzpersonen=S11,puffer_10=True,prioritaet=absatz",
+        "parameter": {
+          "pool": 7,
+          "wip": [
+            6,
+            3,
+            3
+          ],
+          "zusatzpersonen": [
+            "S11"
+          ],
+          "zweiter_arbeitsplatz": null,
+          "zweite_kabine": false,
+          "zweiter_stapler": false,
+          "puffer_10": true,
+          "prioritaet": "absatz",
+          "s3_s6": "dreieck",
+          "s10": "gamma",
+          "materialfaktor": 1.0,
+          "lackfaktor": 1.0
+        },
+        "db_mittel_raster": 31926.92029521255
+      },
+      {
+        "schluessel": "pool=8,wip=6-3-4,zusatzpersonen=S11,puffer_10=True,prioritaet=absatz",
+        "parameter": {
+          "pool": 8,
+          "wip": [
+            6,
+            3,
+            4
+          ],
+          "zusatzpersonen": [
+            "S11"
+          ],
+          "zweiter_arbeitsplatz": null,
+          "zweite_kabine": false,
+          "zweiter_stapler": false,
+          "puffer_10": true,
+          "prioritaet": "absatz",
+          "s3_s6": "dreieck",
+          "s10": "gamma",
+          "materialfaktor": 1.0,
+          "lackfaktor": 1.0
+        },
+        "db_mittel_raster": 31925.311240451792
+      },
+      {
+        "schluessel": "pool=8,wip=6-3-6,zusatzpersonen=S11,puffer_10=True,prioritaet=absatz",
+        "parameter": {
+          "pool": 8,
+          "wip": [
+            6,
+            3,
+            6
+          ],
+          "zusatzpersonen": [
+            "S11"
+          ],
+          "zweiter_arbeitsplatz": null,
+          "zweite_kabine": false,
+          "zweiter_stapler": false,
+          "puffer_10": true,
+          "prioritaet": "absatz",
+          "s3_s6": "dreieck",
+          "s10": "gamma",
+          "materialfaktor": 1.0,
+          "lackfaktor": 1.0
+        },
+        "db_mittel_raster": 31921.441074763
+      },
+      {
+        "schluessel": "pool=7,wip=5-4-5,zusatzpersonen=S11,puffer_10=True,prioritaet=absatz",
+        "parameter": {
+          "pool": 7,
+          "wip": [
+            5,
+            4,
+            5
+          ],
+          "zusatzpersonen": [
+            "S11"
+          ],
+          "zweiter_arbeitsplatz": null,
+          "zweite_kabine": false,
+          "zweiter_stapler": false,
+          "puffer_10": true,
+          "prioritaet": "absatz",
+          "s3_s6": "dreieck",
+          "s10": "gamma",
+          "materialfaktor": 1.0,
+          "lackfaktor": 1.0
+        },
+        "db_mittel_raster": 31847.443358502394
+      },
+      {
+        "schluessel": "pool=8,wip=5-3-4,zusatzpersonen=S11,puffer_10=True,prioritaet=absatz",
+        "parameter": {
+          "pool": 8,
+          "wip": [
+            5,
+            3,
+            4
+          ],
+          "zusatzpersonen": [
+            "S11"
+          ],
+          "zweiter_arbeitsplatz": null,
+          "zweite_kabine": false,
+          "zweiter_stapler": false,
+          "puffer_10": true,
+          "prioritaet": "absatz",
+          "s3_s6": "dreieck",
+          "s10": "gamma",
+          "materialfaktor": 1.0,
+          "lackfaktor": 1.0
+        },
+        "db_mittel_raster": 31844.78310814879
+      },
+      {
+        "schluessel": "pool=8,wip=5-3-5,zusatzpersonen=S11,puffer_10=True,prioritaet=absatz",
+        "parameter": {
+          "pool": 8,
+          "wip": [
+            5,
+            3,
+            5
+          ],
+          "zusatzpersonen": [
+            "S11"
+          ],
+          "zweiter_arbeitsplatz": null,
+          "zweite_kabine": false,
+          "zweiter_stapler": false,
+          "puffer_10": true,
+          "prioritaet": "absatz",
+          "s3_s6": "dreieck",
+          "s10": "gamma",
+          "materialfaktor": 1.0,
+          "lackfaktor": 1.0
+        },
+        "db_mittel_raster": 31820.817354587856
+      },
+      {
+        "schluessel": "pool=8,wip=3-4-5,zusatzpersonen=S11,puffer_10=True",
+        "parameter": {
+          "pool": 8,
+          "wip": [
+            3,
+            4,
+            5
+          ],
+          "zusatzpersonen": [
+            "S11"
+          ],
+          "zweiter_arbeitsplatz": null,
+          "zweite_kabine": false,
+          "zweiter_stapler": false,
+          "puffer_10": true,
+          "prioritaet": "fifo",
+          "s3_s6": "dreieck",
+          "s10": "gamma",
+          "materialfaktor": 1.0,
+          "lackfaktor": 1.0
+        },
+        "db_mittel_raster": 31796.21964102602
+      },
+      {
+        "schluessel": "pool=7,wip=3-3-4,zusatzpersonen=S11,puffer_10=True",
+        "parameter": {
+          "pool": 7,
+          "wip": [
+            3,
+            3,
+            4
+          ],
+          "zusatzpersonen": [
+            "S11"
+          ],
+          "zweiter_arbeitsplatz": null,
+          "zweite_kabine": false,
+          "zweiter_stapler": false,
+          "puffer_10": true,
+          "prioritaet": "fifo",
+          "s3_s6": "dreieck",
+          "s10": "gamma",
+          "materialfaktor": 1.0,
+          "lackfaktor": 1.0
+        },
+        "db_mittel_raster": 31793.549304436376
+      },
+      {
+        "schluessel": "pool=7,wip=6-4-3,zusatzpersonen=S11,puffer_10=True,prioritaet=absatz",
+        "parameter": {
+          "pool": 7,
+          "wip": [
+            6,
+            4,
+            3
+          ],
+          "zusatzpersonen": [
+            "S11"
+          ],
+          "zweiter_arbeitsplatz": null,
+          "zweite_kabine": false,
+          "zweiter_stapler": false,
+          "puffer_10": true,
+          "prioritaet": "absatz",
+          "s3_s6": "dreieck",
+          "s10": "gamma",
+          "materialfaktor": 1.0,
+          "lackfaktor": 1.0
+        },
+        "db_mittel_raster": 31790.6208404727
+      },
+      {
+        "schluessel": "pool=7,wip=5-6-6,zusatzpersonen=S11,puffer_10=True",
+        "parameter": {
+          "pool": 7,
+          "wip": [
+            5,
+            6,
+            6
+          ],
+          "zusatzpersonen": [
+            "S11"
+          ],
+          "zweiter_arbeitsplatz": null,
+          "zweite_kabine": false,
+          "zweiter_stapler": false,
+          "puffer_10": true,
+          "prioritaet": "fifo",
+          "s3_s6": "dreieck",
+          "s10": "gamma",
+          "materialfaktor": 1.0,
+          "lackfaktor": 1.0
+        },
+        "db_mittel_raster": 31786.66995340027
+      },
+      {
+        "schluessel": "pool=7,wip=3-3-5,zusatzpersonen=S11,puffer_10=True",
+        "parameter": {
+          "pool": 7,
+          "wip": [
+            3,
+            3,
+            5
+          ],
+          "zusatzpersonen": [
+            "S11"
+          ],
+          "zweiter_arbeitsplatz": null,
+          "zweite_kabine": false,
+          "zweiter_stapler": false,
+          "puffer_10": true,
+          "prioritaet": "fifo",
+          "s3_s6": "dreieck",
+          "s10": "gamma",
+          "materialfaktor": 1.0,
+          "lackfaktor": 1.0
+        },
+        "db_mittel_raster": 31754.86967218171
+      },
+      {
+        "schluessel": "pool=7,wip=6-4-5,zusatzpersonen=S11,puffer_10=True,prioritaet=absatz",
+        "parameter": {
+          "pool": 7,
+          "wip": [
+            6,
+            4,
+            5
+          ],
+          "zusatzpersonen": [
+            "S11"
+          ],
+          "zweiter_arbeitsplatz": null,
+          "zweite_kabine": false,
+          "zweiter_stapler": false,
+          "puffer_10": true,
+          "prioritaet": "absatz",
+          "s3_s6": "dreieck",
+          "s10": "gamma",
+          "materialfaktor": 1.0,
+          "lackfaktor": 1.0
+        },
+        "db_mittel_raster": 31753.55813748109
+      }
+    ],
+    "ist_rang": 5508
+  },
+  "bewertung": {
+    "seeds": [
+      1001,
+      1100
+    ],
+    "ist": {
+      "n": 100,
+      "mittel": 22685.610227526082,
+      "halbbreite": 50.36788434738658,
+      "unten": 22635.242343178696,
+      "oben": 22735.978111873468
+    },
+    "top": {
+      "pool=7,wip=6-3-5,zusatzpersonen=S11,puffer_10=True,prioritaet=absatz": {
+        "db": {
+          "n": 100,
+          "mittel": 32544.300103965194,
+          "halbbreite": 52.66134281790603,
+          "unten": 32491.63876114729,
+          "oben": 32596.961446783098
+        },
+        "diff_ist": {
+          "n": 100,
+          "mittel": 9858.68987643911,
+          "halbbreite": 70.81107858386437,
+          "unten": 9787.878797855246,
+          "oben": 9929.500955022973
+        }
+      },
+      "pool=7,wip=6-3-4,zusatzpersonen=S11,puffer_10=True,prioritaet=absatz": {
+        "db": {
+          "n": 100,
+          "mittel": 32440.835909920894,
+          "halbbreite": 76.41675152592278,
+          "unten": 32364.419158394972,
+          "oben": 32517.252661446815
+        },
+        "diff_ist": {
+          "n": 100,
+          "mittel": 9755.22568239481,
+          "halbbreite": 87.99995805715562,
+          "unten": 9667.225724337655,
+          "oben": 9843.225640451965
+        }
+      },
+      "pool=7,wip=5-3-4,zusatzpersonen=S11,puffer_10=True,prioritaet=absatz": {
+        "db": {
+          "n": 100,
+          "mittel": 32408.99287863898,
+          "halbbreite": 81.53194784580612,
+          "unten": 32327.46093079317,
+          "oben": 32490.524826484787
+        },
+        "diff_ist": {
+          "n": 100,
+          "mittel": 9723.382651112901,
+          "halbbreite": 90.04205683724173,
+          "unten": 9633.34059427566,
+          "oben": 9813.424707950142
+        }
+      },
+      "pool=7,wip=3-4-5,zusatzpersonen=S11,puffer_10=True": {
+        "db": {
+          "n": 100,
+          "mittel": 32244.3260955272,
+          "halbbreite": 67.6778469415249,
+          "unten": 32176.648248585676,
+          "oben": 32312.003942468727
+        },
+        "diff_ist": {
+          "n": 100,
+          "mittel": 9558.715868001122,
+          "halbbreite": 79.63195025297617,
+          "unten": 9479.083917748145,
+          "oben": 9638.347818254098
+        }
+      },
+      "pool=7,wip=6-3-6,zusatzpersonen=S11,puffer_10=True,prioritaet=absatz": {
+        "db": {
+          "n": 100,
+          "mittel": 32175.509474747843,
+          "halbbreite": 55.4206354915993,
+          "unten": 32120.088839256245,
+          "oben": 32230.930110239442
+        },
+        "diff_ist": {
+          "n": 100,
+          "mittel": 9489.899247221761,
+          "halbbreite": 79.05925545704427,
+          "unten": 9410.839991764717,
+          "oben": 9568.958502678806
+        }
+      },
+      "pool=7,wip=3-4-6,zusatzpersonen=S11,puffer_10=True": {
+        "db": {
+          "n": 100,
+          "mittel": 32092.115823524524,
+          "halbbreite": 81.93442587936221,
+          "unten": 32010.181397645163,
+          "oben": 32174.050249403885
+        },
+        "diff_ist": {
+          "n": 100,
+          "mittel": 9406.505595998442,
+          "halbbreite": 92.94737886865244,
+          "unten": 9313.55821712979,
+          "oben": 9499.452974867094
+        }
+      },
+      "pool=7,wip=5-3-5,zusatzpersonen=S11,puffer_10=True,prioritaet=absatz": {
+        "db": {
+          "n": 100,
+          "mittel": 32166.533436770183,
+          "halbbreite": 56.648163390572236,
+          "unten": 32109.885273379612,
+          "oben": 32223.181600160755
+        },
+        "diff_ist": {
+          "n": 100,
+          "mittel": 9480.923209244103,
+          "halbbreite": 79.22970642994935,
+          "unten": 9401.693502814154,
+          "oben": 9560.152915674053
+        }
+      },
+      "pool=8,wip=6-3-5,zusatzpersonen=S11,puffer_10=True,prioritaet=absatz": {
+        "db": {
+          "n": 100,
+          "mittel": 32130.921263240358,
+          "halbbreite": 48.93434965115935,
+          "unten": 32081.986913589197,
+          "oben": 32179.85561289152
+        },
+        "diff_ist": {
+          "n": 100,
+          "mittel": 9445.31103571428,
+          "halbbreite": 74.17494133211832,
+          "unten": 9371.136094382162,
+          "oben": 9519.485977046397
+        }
+      },
+      "pool=7,wip=6-4-4,zusatzpersonen=S11,puffer_10=True,prioritaet=absatz": {
+        "db": {
+          "n": 100,
+          "mittel": 32062.243505739883,
+          "halbbreite": 72.93792631519644,
+          "unten": 31989.305579424687,
+          "oben": 32135.18143205508
+        },
+        "diff_ist": {
+          "n": 100,
+          "mittel": 9376.633278213802,
+          "halbbreite": 85.78610265379007,
+          "unten": 9290.847175560011,
+          "oben": 9462.419380867592
+        }
+      },
+      "pool=7,wip=5-4-4,zusatzpersonen=S11,puffer_10=True,prioritaet=absatz": {
+        "db": {
+          "n": 100,
+          "mittel": 32015.964150369506,
+          "halbbreite": 82.63398311147952,
+          "unten": 31933.330167258027,
+          "oben": 32098.598133480984
+        },
+        "diff_ist": {
+          "n": 100,
+          "mittel": 9330.353922843427,
+          "halbbreite": 94.07926893051176,
+          "unten": 9236.274653912915,
+          "oben": 9424.43319177394
+        }
+      },
+      "pool=7,wip=4-3-4,zusatzpersonen=S11,puffer_10=True,prioritaet=absatz": {
+        "db": {
+          "n": 100,
+          "mittel": 32188.32800790192,
+          "halbbreite": 103.04600719691038,
+          "unten": 32085.28200070501,
+          "oben": 32291.37401509883
+        },
+        "diff_ist": {
+          "n": 100,
+          "mittel": 9502.717780375842,
+          "halbbreite": 107.98836828310505,
+          "unten": 9394.729412092736,
+          "oben": 9610.706148658948
+        }
+      },
+      "pool=7,wip=3-5-6,zusatzpersonen=S11,puffer_10=True": {
+        "db": {
+          "n": 100,
+          "mittel": 32047.128589961576,
+          "halbbreite": 60.58765253683439,
+          "unten": 31986.540937424743,
+          "oben": 32107.71624249841
+        },
+        "diff_ist": {
+          "n": 100,
+          "mittel": 9361.518362435494,
+          "halbbreite": 72.76985911802879,
+          "unten": 9288.748503317465,
+          "oben": 9434.288221553523
+        }
+      },
+      "pool=7,wip=4-5-6,zusatzpersonen=S11,puffer_10=True": {
+        "db": {
+          "n": 100,
+          "mittel": 31873.396285734125,
+          "halbbreite": 80.57191730876798,
+          "unten": 31792.824368425358,
+          "oben": 31953.968203042892
+        },
+        "diff_ist": {
+          "n": 100,
+          "mittel": 9187.786058208043,
+          "halbbreite": 94.88537623182103,
+          "unten": 9092.900681976222,
+          "oben": 9282.671434439864
+        }
+      },
+      "pool=7,wip=6-3-3,zusatzpersonen=S11,puffer_10=True,prioritaet=absatz": {
+        "db": {
+          "n": 100,
+          "mittel": 31901.42055763318,
+          "halbbreite": 67.95585094673038,
+          "unten": 31833.46470668645,
+          "oben": 31969.376408579912
+        },
+        "diff_ist": {
+          "n": 100,
+          "mittel": 9215.810330107099,
+          "halbbreite": 78.7859327019092,
+          "unten": 9137.02439740519,
+          "oben": 9294.596262809007
+        }
+      },
+      "pool=8,wip=6-3-4,zusatzpersonen=S11,puffer_10=True,prioritaet=absatz": {
+        "db": {
+          "n": 100,
+          "mittel": 31935.039435895495,
+          "halbbreite": 72.97451141217718,
+          "unten": 31862.06492448332,
+          "oben": 32008.01394730767
+        },
+        "diff_ist": {
+          "n": 100,
+          "mittel": 9249.429208369413,
+          "halbbreite": 89.63440756905695,
+          "unten": 9159.794800800355,
+          "oben": 9339.06361593847
+        }
+      },
+      "pool=8,wip=6-3-6,zusatzpersonen=S11,puffer_10=True,prioritaet=absatz": {
+        "db": {
+          "n": 100,
+          "mittel": 31811.432792584714,
+          "halbbreite": 52.24699040806642,
+          "unten": 31759.185802176646,
+          "oben": 31863.679782992782
+        },
+        "diff_ist": {
+          "n": 100,
+          "mittel": 9125.822565058632,
+          "halbbreite": 66.84056208406307,
+          "unten": 9058.98200297457,
+          "oben": 9192.663127142694
+        }
+      },
+      "pool=7,wip=5-4-5,zusatzpersonen=S11,puffer_10=True,prioritaet=absatz": {
+        "db": {
+          "n": 100,
+          "mittel": 31816.40574001478,
+          "halbbreite": 63.9564091041117,
+          "unten": 31752.44933091067,
+          "oben": 31880.36214911889
+        },
+        "diff_ist": {
+          "n": 100,
+          "mittel": 9130.795512488701,
+          "halbbreite": 73.54799114468463,
+          "unten": 9057.247521344016,
+          "oben": 9204.343503633387
+        }
+      },
+      "pool=8,wip=5-3-4,zusatzpersonen=S11,puffer_10=True,prioritaet=absatz": {
+        "db": {
+          "n": 100,
+          "mittel": 31943.078271644903,
+          "halbbreite": 80.49116239291507,
+          "unten": 31862.58710925199,
+          "oben": 32023.569434037818
+        },
+        "diff_ist": {
+          "n": 100,
+          "mittel": 9257.468044118823,
+          "halbbreite": 88.55419605803006,
+          "unten": 9168.913848060793,
+          "oben": 9346.022240176853
+        }
+      },
+      "pool=8,wip=5-3-5,zusatzpersonen=S11,puffer_10=True,prioritaet=absatz": {
+        "db": {
+          "n": 100,
+          "mittel": 31799.145788719332,
+          "halbbreite": 50.1673426492949,
+          "unten": 31748.978446070036,
+          "oben": 31849.313131368628
+        },
+        "diff_ist": {
+          "n": 100,
+          "mittel": 9113.535561193252,
+          "halbbreite": 73.94972422429244,
+          "unten": 9039.58583696896,
+          "oben": 9187.485285417544
+        }
+      },
+      "pool=8,wip=3-4-5,zusatzpersonen=S11,puffer_10=True": {
+        "db": {
+          "n": 100,
+          "mittel": 31750.65171147131,
+          "halbbreite": 60.355316982675845,
+          "unten": 31690.296394488632,
+          "oben": 31811.007028453987
+        },
+        "diff_ist": {
+          "n": 100,
+          "mittel": 9065.04148394523,
+          "halbbreite": 71.61464363527662,
+          "unten": 8993.426840309952,
+          "oben": 9136.656127580507
+        }
+      },
+      "pool=7,wip=3-3-4,zusatzpersonen=S11,puffer_10=True": {
+        "db": {
+          "n": 100,
+          "mittel": 31797.123674026072,
+          "halbbreite": 79.72440723765594,
+          "unten": 31717.399266788416,
+          "oben": 31876.848081263728
+        },
+        "diff_ist": {
+          "n": 100,
+          "mittel": 9111.51344649999,
+          "halbbreite": 95.54730364257442,
+          "unten": 9015.966142857416,
+          "oben": 9207.060750142564
+        }
+      },
+      "pool=7,wip=6-4-3,zusatzpersonen=S11,puffer_10=True,prioritaet=absatz": {
+        "db": {
+          "n": 100,
+          "mittel": 31727.17036754546,
+          "halbbreite": 68.54226723597701,
+          "unten": 31658.62810030948,
+          "oben": 31795.712634781437
+        },
+        "diff_ist": {
+          "n": 100,
+          "mittel": 9041.560140019375,
+          "halbbreite": 79.03107111325691,
+          "unten": 8962.529068906118,
+          "oben": 9120.591211132632
+        }
+      },
+      "pool=7,wip=5-6-6,zusatzpersonen=S11,puffer_10=True": {
+        "db": {
+          "n": 100,
+          "mittel": 31746.2516520012,
+          "halbbreite": 52.28484843130021,
+          "unten": 31693.9668035699,
+          "oben": 31798.5365004325
+        },
+        "diff_ist": {
+          "n": 100,
+          "mittel": 9060.641424475116,
+          "halbbreite": 68.72691096673898,
+          "unten": 8991.914513508376,
+          "oben": 9129.368335441855
+        }
+      },
+      "pool=7,wip=3-3-5,zusatzpersonen=S11,puffer_10=True": {
+        "db": {
+          "n": 100,
+          "mittel": 31651.51222585329,
+          "halbbreite": 72.7617546501096,
+          "unten": 31578.75047120318,
+          "oben": 31724.2739805034
+        },
+        "diff_ist": {
+          "n": 100,
+          "mittel": 8965.901998327208,
+          "halbbreite": 88.22771952613975,
+          "unten": 8877.674278801069,
+          "oben": 9054.129717853348
+        }
+      },
+      "pool=7,wip=6-4-5,zusatzpersonen=S11,puffer_10=True,prioritaet=absatz": {
+        "db": {
+          "n": 100,
+          "mittel": 31773.779780157194,
+          "halbbreite": 70.02505591365518,
+          "unten": 31703.75472424354,
+          "oben": 31843.80483607085
+        },
+        "diff_ist": {
+          "n": 100,
+          "mittel": 9088.169552631112,
+          "halbbreite": 79.61146753689293,
+          "unten": 9008.558085094219,
+          "oben": 9167.781020168006
+        }
+      }
+    }
+  },
+  "sieger_raster": "pool=7,wip=6-3-5,zusatzpersonen=S11,puffer_10=True,prioritaet=absatz",
+  "nachbarschaft": {
+    "seeds": [
+      2001,
+      2100
+    ],
+    "verlauf": [
+      {
+        "von": "pool=7,wip=6-3-5,zusatzpersonen=S11,puffer_10=True,prioritaet=absatz",
+        "nachbarn": 33,
+        "bester_nachbar": [
+          "pool=7,wip=6-3-4,zusatzpersonen=S11,puffer_10=True,prioritaet=absatz",
+          {
+            "n": 100,
+            "mittel": -149.8044744016802,
+            "halbbreite": 91.29765735824034,
+            "unten": -241.10213175992055,
+            "oben": -58.50681704343987
+          }
+        ],
+        "gesichert_besser": []
+      }
+    ]
+  },
+  "empfehlung": {
+    "schluessel": "pool=7,wip=6-3-5,zusatzpersonen=S11,puffer_10=True,prioritaet=absatz",
+    "parameter": {
+      "pool": 7,
+      "wip": [
+        6,
+        3,
+        5
+      ],
+      "zusatzpersonen": [
+        "S11"
+      ],
+      "zweiter_arbeitsplatz": null,
+      "zweite_kabine": false,
+      "zweiter_stapler": false,
+      "puffer_10": true,
+      "prioritaet": "absatz",
+      "s3_s6": "dreieck",
+      "s10": "gamma",
+      "materialfaktor": 1.0,
+      "lackfaktor": 1.0
+    },
+    "db": {
+      "n": 100,
+      "mittel": 32544.300103965194,
+      "halbbreite": 52.66134281790603,
+      "unten": 32491.63876114729,
+      "oben": 32596.961446783098
+    },
+    "diff_ist": {
+      "n": 100,
+      "mittel": 9858.68987643911,
+      "halbbreite": 70.81107858386437,
+      "unten": 9787.878797855246,
+      "oben": 9929.500955022973
+    }
+  },
+  "datei_sha256": {
+    "szenariosuche.py": "da1e6dbe5aff986442ad728669ae3750375b51a50c79a5f741b9184652b3014f",
+    "des.py": "e54f4f5248ee88f6005758281f95298cc658f8bd59a10ddfd4ed082394aca40c",
+    "auswertung.py": "fd324967b50c770f4b25f2672ed5f62b7004e671ec241145d50c9215f0ff47c5"
+  }
+}

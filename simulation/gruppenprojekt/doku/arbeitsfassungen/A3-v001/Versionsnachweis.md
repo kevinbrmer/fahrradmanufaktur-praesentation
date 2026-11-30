@@ -1,0 +1,4 @@
+# Welche v009 ist die Vergleichsbasis?
+Die Arbeitskopie stammt aus `gruppenprojekt/modell/build/v023/lieferung/Fahrradmanufaktur.alp`. Diese Datei stimmt bytegenau mit `Modell-v009/Fahrradmanufaktur.alp` auf dem Desktop und mit der ALP im ZIP des Gruppenpakets-v005 überein. SHA-256: `a28962a57849560be214fa3dae6826a206f38623b73e7583d28941cc270addaa`.
+
+Die lose ALP im Unterordner `Gruppenpaket-v005/Modell-v009` ist dagegen **nicht bytegleich**. Zusatzcode und Startcode von Main sowie die 231 Code-Ausdrücke in den Parametern der eingebetteten Objekte stimmen im Vergleich überein. Das erklärt nicht alle Dateiunterschiede und beweist keine gleichen Schichtergebnisse. Urheber und Anlass des abweichenden Speicherstands sind unbekannt. Nicht als manuellen Gruppenbeitrag werten. Für spätere Vergleiche den oben identifizierten ZIP-/Lieferstand verwenden.

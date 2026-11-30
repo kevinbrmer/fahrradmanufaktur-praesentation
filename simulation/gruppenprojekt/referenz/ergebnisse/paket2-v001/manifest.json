@@ -1,0 +1,9 @@
+{
+  "quelle": "Python-Referenz",
+  "datei_sha256": {
+    "referenz/auswertung.py": "fd324967b50c770f4b25f2672ed5f62b7004e671ec241145d50c9215f0ff47c5",
+    "referenz/des.py": "bda35538ee26e39c2ed6f293056a19836f4a241adae99d90ed984cc63a939864",
+    "eingangsdaten/daten.py": "582a45e670f78f4eb1ef1847065df939c9de323a4ec3b44a9ef677cac2950660",
+    "eingangsdaten/verteilungen.py": "61d9c21c40ae78ff4832d9d84fb242218203635ba20f5d2a4f1b1659cf8936ce"
+  }
+}

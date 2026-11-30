@@ -1,0 +1,352 @@
+{
+  "bestanden": false,
+  "kriterien": {
+    "k1_intern_relativ": 0.02,
+    "k1_offiziell_relativ": 0.1,
+    "vergleich_t_grenze": 3.29,
+    "vergleich_relativ_toleranz": 0.005,
+    "mindestlaeufe": 30
+  },
+  "quellen": [
+    {
+      "ordner": "gruppenprojekt/modell/laeufe/run-mutante-wip4-1-30-32096935",
+      "lauf_id": "mutante-wip4-1-30-47e46081347e4e0f95f89af6b83a0d0e",
+      "modell_sha256": "3b866a5771cba8790508ff7959bf71d1dbab7cd500d035e567647fc0413cc8a4",
+      "results_sha256": "7deded7b33d2a7938d6f32176805dc18a98a58b41d77659a9fe071fd12762143",
+      "zeilen": 30,
+      "startwert_von": 1
+    }
+  ],
+  "referenz": {
+    "pfad": "/home/kb/projects/simulation-oekonomischer-systeme/gruppenprojekt/referenz/ergebnisse/paket2-v001/ist/einzellaeufe.json",
+    "sha256": "5dfd97ea26119a9f2e8a8639847b63335fb9309210c1b008d57cb6935dcddb9b",
+    "n": 400
+  },
+  "n_anylogic": 30,
+  "formfehler": [],
+  "k1": {
+    "je_sku": {
+      "city": {
+        "n": 30,
+        "mittel": 21.0,
+        "std": 0.0,
+        "halbbreite": 0.0,
+        "unten": 21.0,
+        "oben": 21.0,
+        "soll": 21.7,
+        "abweichung_relativ": -0.032258064516129004,
+        "intern_2_prozent": false,
+        "offiziell_10_prozent": true
+      },
+      "mtb": {
+        "n": 30,
+        "mittel": 20.4,
+        "std": 0.49827287912243984,
+        "halbbreite": 0.18605815084444594,
+        "unten": 20.213941849155553,
+        "oben": 20.586058150844444,
+        "soll": 20.9,
+        "abweichung_relativ": -0.023923444976076555,
+        "intern_2_prozent": false,
+        "offiziell_10_prozent": true
+      },
+      "ebike": {
+        "n": 30,
+        "mittel": 15.566666666666666,
+        "std": 0.5040069329937309,
+        "halbbreite": 0.1881992817484876,
+        "unten": 15.37846738491818,
+        "oben": 15.754865948415153,
+        "soll": 15.0,
+        "abweichung_relativ": 0.037777777777777764,
+        "intern_2_prozent": false,
+        "offiziell_10_prozent": true
+      }
+    },
+    "bestanden": false
+  },
+  "vergleich": {
+    "produziert_city": {
+      "anylogic": 21.0,
+      "referenz": 21.695,
+      "differenz": -0.6950000000000003,
+      "relativ": -0.03203503111315973,
+      "welch_t": -29.803440645625436,
+      "n_anylogic": 30,
+      "n_referenz": 400,
+      "bestanden": false
+    },
+    "produziert_mtb": {
+      "anylogic": 20.4,
+      "referenz": 20.875,
+      "differenz": -0.4750000000000014,
+      "relativ": -0.02275449101796414,
+      "welch_t": -5.103466838422719,
+      "n_anylogic": 30,
+      "n_referenz": 400,
+      "bestanden": false
+    },
+    "produziert_ebike": {
+      "anylogic": 15.566666666666666,
+      "referenz": 14.985,
+      "differenz": 0.581666666666667,
+      "relativ": 0.03881659437214995,
+      "welch_t": 6.27970678064559,
+      "n_anylogic": 30,
+      "n_referenz": 400,
+      "bestanden": false
+    },
+    "durchlaufzeit_city": {
+      "anylogic": 124.34326853974675,
+      "referenz": 93.15249820696579,
+      "differenz": 31.190770332780957,
+      "relativ": 0.33483557535388314,
+      "welch_t": 152.23482827666527,
+      "n_anylogic": 30,
+      "n_referenz": 400,
+      "bestanden": false
+    },
+    "durchlaufzeit_mtb": {
+      "anylogic": 128.62760836251394,
+      "referenz": 96.67933327833563,
+      "differenz": 31.948275084178306,
+      "relativ": 0.33045609646686946,
+      "welch_t": 181.2883443150343,
+      "n_anylogic": 30,
+      "n_referenz": 400,
+      "bestanden": false
+    },
+    "durchlaufzeit_ebike": {
+      "anylogic": 164.1123621225959,
+      "referenz": 131.41183747936373,
+      "differenz": 32.70052464323217,
+      "relativ": 0.24884002286603216,
+      "welch_t": 149.24209639245922,
+      "n_anylogic": 30,
+      "n_referenz": 400,
+      "bestanden": false
+    },
+    "gestartet_city": {
+      "anylogic": 25.0,
+      "referenz": 24.695,
+      "differenz": 0.3049999999999997,
+      "relativ": 0.012350678274954433,
+      "welch_t": 13.079207765346396,
+      "n_anylogic": 30,
+      "n_referenz": 400,
+      "bestanden": false
+    },
+    "gestartet_mtb": {
+      "anylogic": 24.4,
+      "referenz": 23.875,
+      "differenz": 0.5249999999999986,
+      "relativ": 0.02198952879581146,
+      "welch_t": 5.64067387404613,
+      "n_anylogic": 30,
+      "n_referenz": 400,
+      "bestanden": false
+    },
+    "gestartet_ebike": {
+      "anylogic": 19.566666666666666,
+      "referenz": 17.985,
+      "differenz": 1.581666666666667,
+      "relativ": 0.08794365675099622,
+      "welch_t": 17.075764283188146,
+      "n_anylogic": 30,
+      "n_referenz": 400,
+      "bestanden": false
+    },
+    "auslastung_S1": {
+      "anylogic": 0.28086002659234466,
+      "referenz": 0.273433762629253,
+      "differenz": 0.0074262639630916505,
+      "relativ": 0.027159279423590685,
+      "welch_t": 7.513743413641537,
+      "n_anylogic": 30,
+      "n_referenz": 400,
+      "bestanden": false
+    },
+    "auslastung_S2": {
+      "anylogic": 0.23813262070077046,
+      "referenz": 0.23561580966461168,
+      "differenz": 0.002516811036158778,
+      "relativ": 0.010681842783560845,
+      "welch_t": 2.4465131132866924,
+      "n_anylogic": 30,
+      "n_referenz": 400,
+      "bestanden": true
+    },
+    "auslastung_S3": {
+      "anylogic": 0.17633658796842244,
+      "referenz": 0.18122184431818286,
+      "differenz": -0.0048852563497604196,
+      "relativ": -0.026957326078102705,
+      "welch_t": -6.935635806173135,
+      "n_anylogic": 30,
+      "n_referenz": 400,
+      "bestanden": false
+    },
+    "auslastung_S4": {
+      "anylogic": 0.302266598673318,
+      "referenz": 0.2977744120671494,
+      "differenz": 0.004492186606168624,
+      "relativ": 0.015085871801354166,
+      "welch_t": 3.3522876219625926,
+      "n_anylogic": 30,
+      "n_referenz": 400,
+      "bestanden": false
+    },
+    "auslastung_S5": {
+      "anylogic": 0.26568321204762374,
+      "referenz": 0.26036974915081423,
+      "differenz": 0.0053134628968095066,
+      "relativ": 0.020407374182827145,
+      "welch_t": 4.272263531706661,
+      "n_anylogic": 30,
+      "n_referenz": 400,
+      "bestanden": false
+    },
+    "auslastung_S6": {
+      "anylogic": 0.2313905934679969,
+      "referenz": 0.23276348003044992,
+      "differenz": -0.0013728865624530184,
+      "relativ": -0.005898204315700292,
+      "welch_t": -1.2575818454743561,
+      "n_anylogic": 30,
+      "n_referenz": 400,
+      "bestanden": true
+    },
+    "auslastung_S7": {
+      "anylogic": 0.2965592470641511,
+      "referenz": 0.2738752393642969,
+      "differenz": 0.02268400769985418,
+      "relativ": 0.08282606252579446,
+      "welch_t": 12.518062424657266,
+      "n_anylogic": 30,
+      "n_referenz": 400,
+      "bestanden": false
+    },
+    "auslastung_S8": {
+      "anylogic": 0.3178075968928985,
+      "referenz": 0.2929776587105093,
+      "differenz": 0.02482993818238921,
+      "relativ": 0.08475027854230902,
+      "welch_t": 9.824150312357704,
+      "n_anylogic": 30,
+      "n_referenz": 400,
+      "bestanden": false
+    },
+    "auslastung_S9": {
+      "anylogic": 0.201291112881199,
+      "referenz": 0.19491391996081087,
+      "differenz": 0.006377192920388131,
+      "relativ": 0.03271799634254095,
+      "welch_t": 8.22555639173762,
+      "n_anylogic": 30,
+      "n_referenz": 400,
+      "bestanden": false
+    },
+    "auslastung_S10": {
+      "anylogic": 0.42157208836555493,
+      "referenz": 0.39941950896477535,
+      "differenz": 0.022152579400779582,
+      "relativ": 0.05546193639413144,
+      "welch_t": 7.02639651314422,
+      "n_anylogic": 30,
+      "n_referenz": 400,
+      "bestanden": false
+    },
+    "auslastung_S11": {
+      "anylogic": 0.9654125704189076,
+      "referenz": 0.9680206048231199,
+      "differenz": -0.0026080344042123116,
+      "relativ": -0.002694193069050282,
+      "welch_t": -8.63998049602683,
+      "n_anylogic": 30,
+      "n_referenz": 400,
+      "bestanden": true
+    },
+    "auslastung_personal": {
+      "anylogic": 0.6162187091788646,
+      "referenz": 0.6017309982806622,
+      "differenz": 0.014487710898202333,
+      "relativ": 0.024076723551883405,
+      "welch_t": 15.124966790900649,
+      "n_anylogic": 30,
+      "n_referenz": 400,
+      "bestanden": false
+    },
+    "auslastung_stapler": {
+      "anylogic": 0.9772797948420998,
+      "referenz": 0.9779759258458017,
+      "differenz": -0.0006961310037019164,
+      "relativ": -0.0007118079139830237,
+      "welch_t": -3.4192281547383607,
+      "n_anylogic": 30,
+      "n_referenz": 400,
+      "bestanden": true
+    },
+    "auftraege_abgeschlossen": {
+      "anylogic": 41.0,
+      "referenz": 41.0,
+      "differenz": 0.0,
+      "relativ": 0.0,
+      "welch_t": 0.0,
+      "n_anylogic": 30,
+      "n_referenz": 400,
+      "bestanden": true
+    },
+    "kosten_erloes": {
+      "anylogic": 72413.33333333333,
+      "referenz": 72376.0,
+      "differenz": 37.33333333332848,
+      "relativ": 0.0005158247669576722,
+      "welch_t": 0.16135022095946902,
+      "n_anylogic": 30,
+      "n_referenz": 400,
+      "bestanden": true
+    },
+    "kosten_herstellkosten": {
+      "anylogic": 44778.39360155804,
+      "referenz": 44605.82681086537,
+      "differenz": 172.5667906926683,
+      "relativ": 0.003868705122861513,
+      "welch_t": 1.1537875140515763,
+      "n_anylogic": 30,
+      "n_referenz": 400,
+      "bestanden": true
+    },
+    "kosten_personal": {
+      "anylogic": 4320.0,
+      "referenz": 4320.0,
+      "differenz": 0.0,
+      "relativ": 0.0,
+      "welch_t": 0.0,
+      "n_anylogic": 30,
+      "n_referenz": 400,
+      "bestanden": true
+    },
+    "kosten_logistik": {
+      "anylogic": 820.0,
+      "referenz": 820.0,
+      "differenz": 0.0,
+      "relativ": 0.0,
+      "welch_t": 0.0,
+      "n_anylogic": 30,
+      "n_referenz": 400,
+      "bestanden": true
+    },
+    "kosten_schicht_db": {
+      "anylogic": 22494.9397317753,
+      "referenz": 22630.17318913462,
+      "differenz": -135.23345735932162,
+      "relativ": -0.005975803023206688,
+      "welch_t": -1.614835886026223,
+      "n_anylogic": 30,
+      "n_referenz": 400,
+      "bestanden": true
+    }
+  },
+  "protokollpruefung": {},
+  "verify_sha256": "886c15f00ac3a7365d7a91ccc515e801661b9a1e638b4f0d483f28073e4101e1"
+}

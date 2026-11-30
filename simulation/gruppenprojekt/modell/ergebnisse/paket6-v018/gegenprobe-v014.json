@@ -1,0 +1,57 @@
+{
+  "einzel1": {
+    "alt": "run-einzel1-9f8d6d23",
+    "neu": "run-einzel1-1f6ed9b3",
+    "zeilen": 2,
+    "kennzahlen_gleich": true,
+    "protokolle": 1,
+    "protokolle_gleich": true,
+    "gleich": true
+  },
+  "kaputt": {
+    "alt": "run-kaputt-bdf165ed",
+    "neu": "run-kaputt-7d71eade",
+    "gleich": true,
+    "ergebnis_vorhanden": [
+      false,
+      false
+    ]
+  },
+  "sollkonzept": {
+    "alt": "run-sollkonzept-7ccaf954",
+    "neu": "run-sollkonzept-dd0f3cbe",
+    "zeilen": 451,
+    "kennzahlen_gleich": true,
+    "protokolle": 0,
+    "protokolle_gleich": true,
+    "gleich": true
+  },
+  "sensitivitaet": {
+    "alt": "run-sensitivitaet-84ab780c",
+    "neu": "run-sensitivitaet-e0df5ab6",
+    "zeilen": 601,
+    "kennzahlen_gleich": true,
+    "protokolle": 0,
+    "protokolle_gleich": true,
+    "gleich": true
+  },
+  "vergleich": {
+    "alt": "run-vergleich-2ea023cb",
+    "neu": "run-vergleich-302f61c2",
+    "zeilen": 331,
+    "kennzahlen_gleich": true,
+    "protokolle": 0,
+    "protokolle_gleich": true,
+    "gleich": true
+  },
+  "personal": {
+    "alt": "run-personal-08ce9ec5",
+    "neu": "run-personal-95db34f3",
+    "zeilen": 211,
+    "kennzahlen_gleich": true,
+    "protokolle": 0,
+    "protokolle_gleich": true,
+    "gleich": true
+  },
+  "alle_gleich": true
+}

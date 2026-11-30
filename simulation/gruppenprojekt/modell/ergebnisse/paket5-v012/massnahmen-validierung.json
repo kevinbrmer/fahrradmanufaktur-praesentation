@@ -1,0 +1,1907 @@
+{
+  "szenarien": {
+    "absatz": {
+      "ordner": "gruppenprojekt/modell/laeufe10/run-pvprot-1-5-absatz-d362cdd5",
+      "modell_sha256": "710b154f9ddfbcc84fe0bdd0051d78e80c82ec5f007e90194bf3992b85404b5c",
+      "zeilen": 5,
+      "bestanden": true,
+      "fehler": [],
+      "protokolle": {
+        "1": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "2": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "3": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "4": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "5": {
+          "regeln": [],
+          "zwilling": []
+        }
+      }
+    },
+    "db_lackminute": {
+      "ordner": "gruppenprojekt/modell/laeufe10/run-pvprot-1-5-db_lackminute-f545f5b0",
+      "modell_sha256": "18d740c5ba2ba6318ee65345887104033bdcb4eb66a566bd2a82974851635f3c",
+      "zeilen": 5,
+      "bestanden": true,
+      "fehler": [],
+      "protokolle": {
+        "1": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "2": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "3": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "4": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "5": {
+          "regeln": [],
+          "zwilling": []
+        }
+      }
+    },
+    "engpass": {
+      "ordner": "gruppenprojekt/modell/laeufe10/run-pvprot-1-5-engpass-bb0420c4",
+      "modell_sha256": "6ff30fff65ade8c3cddbbc67c343ed520270678ba0cde61fd022547fc695b176",
+      "zeilen": 5,
+      "bestanden": true,
+      "fehler": [],
+      "protokolle": {
+        "1": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "2": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "3": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "4": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "5": {
+          "regeln": [],
+          "zwilling": []
+        }
+      }
+    },
+    "ist": {
+      "ordner": "gruppenprojekt/modell/laeufe10/run-pvprot-1-5-ist-45a6a22d",
+      "modell_sha256": "09b8cfb2c58c282cccf18703010dd4f8e4beb10d9a029c3c36b794dc842f9b47",
+      "zeilen": 5,
+      "bestanden": true,
+      "fehler": [],
+      "protokolle": {
+        "1": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "2": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "3": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "4": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "5": {
+          "regeln": [],
+          "zwilling": []
+        }
+      }
+    },
+    "kombi": {
+      "ordner": "gruppenprojekt/modell/laeufe10/run-pvprot-1-5-kombi-b5b1b381",
+      "modell_sha256": "7f1be041f3ca78346d24eea947e759d6b59f6f4eb0c2ed918040a4e7dfbb238a",
+      "zeilen": 5,
+      "bestanden": true,
+      "fehler": [],
+      "protokolle": {
+        "1": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "2": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "3": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "4": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "5": {
+          "regeln": [],
+          "zwilling": []
+        }
+      }
+    },
+    "kuerzeste": {
+      "ordner": "gruppenprojekt/modell/laeufe10/run-pvprot-1-5-kuerzeste-4daf4bf6",
+      "modell_sha256": "d2275888aa2914a0ed9cefafa575cdcf84b1ba2bd257b0776fca055b89a8cbd2",
+      "zeilen": 5,
+      "bestanden": true,
+      "fehler": [],
+      "protokolle": {
+        "1": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "2": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "3": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "4": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "5": {
+          "regeln": [],
+          "zwilling": []
+        }
+      }
+    },
+    "pool4": {
+      "ordner": "gruppenprojekt/modell/laeufe10/run-pvprot-1-5-pool4-c140745b",
+      "modell_sha256": "ceffe10a06677b51ace74771bb394c6ad6e4ff0959ea7f6d051bc53af644f2f9",
+      "zeilen": 5,
+      "bestanden": true,
+      "fehler": [],
+      "protokolle": {
+        "1": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "2": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "3": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "4": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "5": {
+          "regeln": [],
+          "zwilling": []
+        }
+      }
+    },
+    "puffer10": {
+      "ordner": "gruppenprojekt/modell/laeufe10/run-pvprot-1-5-puffer10-3696ea65",
+      "modell_sha256": "60b9515b450609037a1b110ab2fab79779c7d82c5f9f42357e21115af0d65412",
+      "zeilen": 5,
+      "bestanden": true,
+      "fehler": [],
+      "protokolle": {
+        "1": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "2": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "3": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "4": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "5": {
+          "regeln": [],
+          "zwilling": []
+        }
+      }
+    },
+    "sens_lack": {
+      "ordner": "gruppenprojekt/modell/laeufe10/run-pvprot-1-5-sens_lack-203d9508",
+      "modell_sha256": "4261c21217a67b4d66bfe39ef8cdbcc6d309fdb2c387347e0b8d7231bea7f868",
+      "zeilen": 5,
+      "bestanden": true,
+      "fehler": [],
+      "protokolle": {
+        "1": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "2": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "3": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "4": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "5": {
+          "regeln": [],
+          "zwilling": []
+        }
+      }
+    },
+    "sens_material": {
+      "ordner": "gruppenprojekt/modell/laeufe10/run-pvprot-1-5-sens_material-f023bc35",
+      "modell_sha256": "cbe689b8178a894f081eb41d4779d8e46d7f8de9273422cf8a62f3a7182d377a",
+      "zeilen": 5,
+      "bestanden": true,
+      "fehler": [],
+      "protokolle": {
+        "1": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "2": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "3": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "4": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "5": {
+          "regeln": [],
+          "zwilling": []
+        }
+      }
+    },
+    "sens_s3s6_erlang": {
+      "ordner": "gruppenprojekt/modell/laeufe10/run-pvprot-1-5-sens_s3s6_erlang-b2861564",
+      "modell_sha256": "f8cfc3be1b234e8c1fbb8b4671b04df003391ad6bf72ab1508e34172d4fbcca2",
+      "zeilen": 5,
+      "bestanden": true,
+      "fehler": [],
+      "protokolle": {
+        "1": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "2": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "3": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "4": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "5": {
+          "regeln": [],
+          "zwilling": []
+        }
+      }
+    },
+    "sens_s3s6_exp": {
+      "ordner": "gruppenprojekt/modell/laeufe10/run-pvprot-1-5-sens_s3s6_exp-62e8a275",
+      "modell_sha256": "ba9165a85ffb569cd7803e7e50d53062970e0cfaea9ee0e2126d0e318648e227",
+      "zeilen": 5,
+      "bestanden": true,
+      "fehler": [],
+      "protokolle": {
+        "1": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "2": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "3": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "4": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "5": {
+          "regeln": [],
+          "zwilling": []
+        }
+      }
+    },
+    "sens_s3s6_gleich": {
+      "ordner": "gruppenprojekt/modell/laeufe10/run-pvprot-1-5-sens_s3s6_gleich-c9e97045",
+      "modell_sha256": "7d1f7769fb185d0681c11f9ea5c9206b7d2653c36e5b2001678b9433733253eb",
+      "zeilen": 5,
+      "bestanden": true,
+      "fehler": [],
+      "protokolle": {
+        "1": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "2": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "3": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "4": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "5": {
+          "regeln": [],
+          "zwilling": []
+        }
+      }
+    },
+    "sens_s3s6_konstant": {
+      "ordner": "gruppenprojekt/modell/laeufe10/run-pvprot-1-5-sens_s3s6_konstant-ce1f43bb",
+      "modell_sha256": "6985fded4bbadb66c3dc5e6c6227a3914d81a8ef9b97e5e2c07c7eb5523ffd46",
+      "zeilen": 5,
+      "bestanden": true,
+      "fehler": [],
+      "protokolle": {
+        "1": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "2": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "3": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "4": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "5": {
+          "regeln": [],
+          "zwilling": []
+        }
+      }
+    },
+    "wip6": {
+      "ordner": "gruppenprojekt/modell/laeufe10/run-pvprot-1-5-wip6-92a8d87a",
+      "modell_sha256": "395e565d7533bed60290ec929dd971c00d41fccc7e450f7ae4eb6e4f4eb6b529",
+      "zeilen": 5,
+      "bestanden": true,
+      "fehler": [],
+      "protokolle": {
+        "1": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "2": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "3": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "4": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "5": {
+          "regeln": [],
+          "zwilling": []
+        }
+      }
+    },
+    "zusatzperson_lack": {
+      "ordner": "gruppenprojekt/modell/laeufe10/run-pvprot-1-5-zusatzperson_lack-3fd6f2d3",
+      "modell_sha256": "ab459bdc4a032580da8722ace9dc0dc07d0b5c3bd396671644eebb3c5b203db5",
+      "zeilen": 5,
+      "bestanden": true,
+      "fehler": [],
+      "protokolle": {
+        "1": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "2": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "3": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "4": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "5": {
+          "regeln": [],
+          "zwilling": []
+        }
+      }
+    },
+    "zweite_kabine": {
+      "ordner": "gruppenprojekt/modell/laeufe10/run-pvprot-1-5-zweite_kabine-62c069d9",
+      "modell_sha256": "6cfdc90f28ec4463b4b02375e4bf5f3619051e4dfca0e000ab07f02143471e1e",
+      "zeilen": 5,
+      "bestanden": true,
+      "fehler": [],
+      "protokolle": {
+        "1": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "2": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "3": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "4": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "5": {
+          "regeln": [],
+          "zwilling": []
+        }
+      }
+    },
+    "zweiter_platz_s8": {
+      "ordner": "gruppenprojekt/modell/laeufe10/run-pvprot-1-5-zweiter_platz_s8-40f7a228",
+      "modell_sha256": "ae5468724479a8f6fd3beeddda9824c20df7323f8fcf73aff488a743a94e56d7",
+      "zeilen": 5,
+      "bestanden": true,
+      "fehler": [],
+      "protokolle": {
+        "1": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "2": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "3": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "4": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "5": {
+          "regeln": [],
+          "zwilling": []
+        }
+      }
+    },
+    "zweiter_stapler": {
+      "ordner": "gruppenprojekt/modell/laeufe10/run-pvprot-1-5-zweiter_stapler-6b7720d8",
+      "modell_sha256": "c85fb32673b7a64a6dcc31cc6f62036d6552a4e154e7a1939d587e74983782f2",
+      "zeilen": 5,
+      "bestanden": true,
+      "fehler": [],
+      "protokolle": {
+        "1": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "2": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "3": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "4": {
+          "regeln": [],
+          "zwilling": []
+        },
+        "5": {
+          "regeln": [],
+          "zwilling": []
+        }
+      }
+    }
+  },
+  "einzel": {
+    "kombi@3": {
+      "ordner": "gruppenprojekt/modell/laeufe10/run-einzel3-kombi-2cb6d5d3",
+      "modell_sha256": "c2ed80f86e5c447308d936f716b6084514f429683aaf2e8974782ecff394ae10",
+      "zeilen": 1,
+      "bestanden": true,
+      "fehler": [],
+      "protokolle": {
+        "3": {
+          "regeln": [],
+          "zwilling": []
+        }
+      },
+      "gleich_wie_experiment": true
+    }
+  },
+  "verify_sha256": "7337888d3c4542b37bc713560907d7e9d1064728bd568377bac9db0c81d53c36",
+  "vergleich": {
+    "ordner": "gruppenprojekt/modell/laeufe10/run-vergleich-b1c04a97",
+    "modell_sha256": "dc7ab11daa81ecdc586b7c169c349bba590097dd802d3fef231e2853f306c8a2",
+    "zeilen": 330,
+    "fehler": [],
+    "auffaellig": {},
+    "bestanden": true,
+    "tabelle": {
+      "ist": {
+        "name": "Ist-Zustand (FIFO)",
+        "bezug": "ist",
+        "n": 30,
+        "db_mittel_ki": [
+          22622.882162186743,
+          102.4856756123899
+        ],
+        "diff_ist_mittel_ki": [
+          0.0,
+          0.0
+        ],
+        "lauf_index": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ],
+        "kosten_massnahmen": 0.0,
+        "vergleich_referenz": {
+          "kosten_schicht_db": {
+            "anylogic": 22622.882162186743,
+            "referenz": 22608.62231092995,
+            "welch_t": 0.2507262259842433
+          },
+          "produziert_city": {
+            "anylogic": 21.733333333333334,
+            "referenz": 21.7,
+            "welch_t": 0.35403927945201846
+          },
+          "produziert_mtb": {
+            "anylogic": 20.933333333333334,
+            "referenz": 20.86,
+            "welch_t": 0.9577569706800914
+          },
+          "produziert_ebike": {
+            "anylogic": 14.9,
+            "referenz": 14.96,
+            "welch_t": -1.0154440119289698
+          },
+          "auslastung_S11": {
+            "anylogic": 0.967724942227116,
+            "referenz": 0.9681360485319408,
+            "welch_t": -1.2360553807285146
+          }
+        }
+      },
+      "kuerzeste": {
+        "name": "Regel: kürzeste Lackierzeit zuerst",
+        "bezug": "ist",
+        "n": 30,
+        "db_mittel_ki": [
+          20649.989069210365,
+          117.01832807998129
+        ],
+        "diff_ist_mittel_ki": [
+          -1972.8930929763749,
+          170.16773741234627
+        ],
+        "lauf_index": [
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59
+        ],
+        "kosten_massnahmen": 0.0,
+        "vergleich_referenz": {
+          "kosten_schicht_db": {
+            "anylogic": 20649.989069210365,
+            "referenz": 20626.573480162173,
+            "welch_t": 0.3399766542341889
+          },
+          "produziert_city": {
+            "anylogic": 36.666666666666664,
+            "referenz": 36.73,
+            "welch_t": -0.4502880790208667
+          },
+          "produziert_mtb": {
+            "anylogic": 28.033333333333335,
+            "referenz": 27.94,
+            "welch_t": 0.49998200788054453
+          },
+          "produziert_ebike": {
+            "anylogic": 0.8333333333333334,
+            "referenz": 0.88,
+            "welch_t": -0.49857863205648395
+          },
+          "auslastung_S11": {
+            "anylogic": 0.967724942227116,
+            "referenz": 0.9681360485319408,
+            "welch_t": -1.2360553807285266
+          }
+        }
+      },
+      "db_lackminute": {
+        "name": "Regel: höchster DB je Lackierminute",
+        "bezug": "ist",
+        "n": 30,
+        "db_mittel_ki": [
+          22068.62123272884,
+          198.11511885865133
+        ],
+        "diff_ist_mittel_ki": [
+          -554.2609294579,
+          249.39362695503175
+        ],
+        "lauf_index": [
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89
+        ],
+        "kosten_massnahmen": 0.0,
+        "vergleich_referenz": {
+          "kosten_schicht_db": {
+            "anylogic": 22068.62123272884,
+            "referenz": 22119.020650433045,
+            "welch_t": -0.4719148949248513
+          },
+          "produziert_city": {
+            "anylogic": 1.3,
+            "referenz": 1.59,
+            "welch_t": -1.2353907759640343
+          },
+          "produziert_mtb": {
+            "anylogic": 34.166666666666664,
+            "referenz": 34.27,
+            "welch_t": -0.4152487923319491
+          },
+          "produziert_ebike": {
+            "anylogic": 16.133333333333333,
+            "referenz": 16.03,
+            "welch_t": 0.5964086916030076
+          },
+          "auslastung_S11": {
+            "anylogic": 0.967724942227116,
+            "referenz": 0.9681360485319408,
+            "welch_t": -1.236055380728516
+          }
+        }
+      },
+      "absatz": {
+        "name": "Regel: DB je Lackierminute mit Absatzgrenze",
+        "bezug": "ist",
+        "n": 30,
+        "db_mittel_ki": [
+          23654.497700620774,
+          160.1862923486869
+        ],
+        "diff_ist_mittel_ki": [
+          1031.6155384340323,
+          189.60864135340668
+        ],
+        "lauf_index": [
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119
+        ],
+        "kosten_massnahmen": 0.0,
+        "vergleich_referenz": {
+          "kosten_schicht_db": {
+            "anylogic": 23654.497700620774,
+            "referenz": 23757.900598955614,
+            "welch_t": -1.162017683339804
+          },
+          "produziert_city": {
+            "anylogic": 4.733333333333333,
+            "referenz": 5.12,
+            "welch_t": -2.0560308120535185
+          },
+          "produziert_mtb": {
+            "anylogic": 30.433333333333334,
+            "referenz": 30.55,
+            "welch_t": -0.9978319066446474
+          },
+          "produziert_ebike": {
+            "anylogic": 16.966666666666665,
+            "referenz": 16.9,
+            "welch_t": 0.42115321509046855
+          },
+          "auslastung_S11": {
+            "anylogic": 0.967724942227116,
+            "referenz": 0.9681360485319408,
+            "welch_t": -1.236055380728515
+          }
+        }
+      },
+      "zusatzperson_lack": {
+        "name": "Zusätzliche Person Lackiererei S11",
+        "bezug": "ist",
+        "n": 30,
+        "db_mittel_ki": [
+          26512.445801609538,
+          117.52799684073292
+        ],
+        "diff_ist_mittel_ki": [
+          3889.5636394227963,
+          165.37415363127357
+        ],
+        "lauf_index": [
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149
+        ],
+        "kosten_massnahmen": 900.0,
+        "vergleich_referenz": {
+          "kosten_schicht_db": {
+            "anylogic": 26512.445801609538,
+            "referenz": 26580.574747500417,
+            "welch_t": -0.9765176216441737
+          },
+          "produziert_city": {
+            "anylogic": 24.8,
+            "referenz": 24.75,
+            "welch_t": 0.5515102688527908
+          },
+          "produziert_mtb": {
+            "anylogic": 23.166666666666668,
+            "referenz": 23.31,
+            "welch_t": -1.3880660815489252
+          },
+          "produziert_ebike": {
+            "anylogic": 18.866666666666667,
+            "referenz": 18.87,
+            "welch_t": -0.04481995951540633
+          },
+          "auslastung_S11": {
+            "anylogic": 0.7952325135238415,
+            "referenz": 0.7945998207528914,
+            "welch_t": 0.45862727469194176
+          }
+        }
+      },
+      "zweiter_platz_s8": {
+        "name": "Zweiter Arbeitsplatz S8",
+        "bezug": "ist",
+        "n": 30,
+        "db_mittel_ki": [
+          18094.47838053851,
+          104.7407888926759
+        ],
+        "diff_ist_mittel_ki": [
+          -4528.403781648234,
+          42.28199351723945
+        ],
+        "lauf_index": [
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179
+        ],
+        "kosten_massnahmen": 4500.0,
+        "vergleich_referenz": {
+          "kosten_schicht_db": {
+            "anylogic": 18094.47838053851,
+            "referenz": 18125.536081195776,
+            "welch_t": -0.5443518716287884
+          },
+          "produziert_city": {
+            "anylogic": 21.7,
+            "referenz": 21.66,
+            "welch_t": 0.4059278947486406
+          },
+          "produziert_mtb": {
+            "anylogic": 20.9,
+            "referenz": 20.89,
+            "welch_t": 0.12315487661896335
+          },
+          "produziert_ebike": {
+            "anylogic": 14.9,
+            "referenz": 14.98,
+            "welch_t": -1.3923200172319863
+          },
+          "auslastung_S11": {
+            "anylogic": 0.9676691195154693,
+            "referenz": 0.9681033458621614,
+            "welch_t": -1.2990014616085384
+          }
+        }
+      },
+      "zweite_kabine": {
+        "name": "Zweite Lackierkabine",
+        "bezug": "ist",
+        "n": 30,
+        "db_mittel_ki": [
+          18241.764771880913,
+          119.40745284894687
+        ],
+        "diff_ist_mittel_ki": [
+          -4381.11739030583,
+          163.27441933573672
+        ],
+        "lauf_index": [
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209
+        ],
+        "kosten_massnahmen": 9000.0,
+        "vergleich_referenz": {
+          "kosten_schicht_db": {
+            "anylogic": 18241.764771880913,
+            "referenz": 18203.162835652343,
+            "welch_t": 0.5732770870376169
+          },
+          "produziert_city": {
+            "anylogic": 24.9,
+            "referenz": 24.8,
+            "welch_t": 1.3450181128919731
+          },
+          "produziert_mtb": {
+            "anylogic": 23.133333333333333,
+            "referenz": 23.15,
+            "welch_t": -0.1778338091756705
+          },
+          "produziert_ebike": {
+            "anylogic": 18.8,
+            "referenz": 18.77,
+            "welch_t": 0.34165616274604804
+          },
+          "auslastung_S11": {
+            "anylogic": 0.569252421510949,
+            "referenz": 0.5702279714828232,
+            "welch_t": -1.0787118107658016
+          }
+        }
+      },
+      "zweiter_stapler": {
+        "name": "Zweiter Gabelstapler",
+        "bezug": "ist",
+        "n": 30,
+        "db_mittel_ki": [
+          19821.73123338993,
+          70.83028846614337
+        ],
+        "diff_ist_mittel_ki": [
+          -2801.15092879681,
+          94.0411892586512
+        ],
+        "lauf_index": [
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          216,
+          217,
+          218,
+          219,
+          220,
+          221,
+          222,
+          223,
+          224,
+          225,
+          226,
+          227,
+          228,
+          229,
+          230,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239
+        ],
+        "kosten_massnahmen": 2500.0,
+        "vergleich_referenz": {
+          "kosten_schicht_db": {
+            "anylogic": 19821.73123338993,
+            "referenz": 19832.98929354163,
+            "welch_t": -0.2938751587325849
+          },
+          "produziert_city": {
+            "anylogic": 21.833333333333332,
+            "referenz": 21.88,
+            "welch_t": -0.6098296277021539
+          },
+          "produziert_mtb": {
+            "anylogic": 21.066666666666666,
+            "referenz": 21.05,
+            "welch_t": 0.32527574728904857
+          },
+          "produziert_ebike": {
+            "anylogic": 14.933333333333334,
+            "referenz": 14.94,
+            "welch_t": -0.1279382964827498
+          },
+          "auslastung_S11": {
+            "anylogic": 0.967724942227116,
+            "referenz": 0.9681360485319408,
+            "welch_t": -1.2360553807285077
+          }
+        }
+      },
+      "puffer10": {
+        "name": "Pufferlager 10 Zyklen",
+        "bezug": "ist",
+        "n": 30,
+        "db_mittel_ki": [
+          21985.064566723264,
+          72.33115529982635
+        ],
+        "diff_ist_mittel_ki": [
+          -637.8175954634768,
+          93.59137451629643
+        ],
+        "lauf_index": [
+          240,
+          241,
+          242,
+          243,
+          244,
+          245,
+          246,
+          247,
+          248,
+          249,
+          250,
+          251,
+          252,
+          253,
+          254,
+          255,
+          256,
+          257,
+          258,
+          259,
+          260,
+          261,
+          262,
+          263,
+          264,
+          265,
+          266,
+          267,
+          268,
+          269
+        ],
+        "kosten_massnahmen": 1200.0,
+        "vergleich_referenz": {
+          "kosten_schicht_db": {
+            "anylogic": 21985.064566723264,
+            "referenz": 21996.589293541627,
+            "welch_t": -0.29417224662461156
+          },
+          "produziert_city": {
+            "anylogic": 21.833333333333332,
+            "referenz": 21.88,
+            "welch_t": -0.6098296277021539
+          },
+          "produziert_mtb": {
+            "anylogic": 21.066666666666666,
+            "referenz": 21.05,
+            "welch_t": 0.32527574728904857
+          },
+          "produziert_ebike": {
+            "anylogic": 14.933333333333334,
+            "referenz": 14.94,
+            "welch_t": -0.1279382964827498
+          },
+          "auslastung_S11": {
+            "anylogic": 0.967724942227116,
+            "referenz": 0.9681360485319408,
+            "welch_t": -1.2360553807285077
+          }
+        }
+      },
+      "wip6": {
+        "name": "WIP-Limit 6 je Typ",
+        "bezug": "ist",
+        "n": 30,
+        "db_mittel_ki": [
+          22409.719053682948,
+          80.89793255085146
+        ],
+        "diff_ist_mittel_ki": [
+          -213.16310850379523,
+          126.28227751020997
+        ],
+        "lauf_index": [
+          270,
+          271,
+          272,
+          273,
+          274,
+          275,
+          276,
+          277,
+          278,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          285,
+          286,
+          287,
+          288,
+          289,
+          290,
+          291,
+          292,
+          293,
+          294,
+          295,
+          296,
+          297,
+          298,
+          299
+        ],
+        "kosten_massnahmen": 0.0,
+        "vergleich_referenz": {
+          "kosten_schicht_db": {
+            "anylogic": 22409.719053682948,
+            "referenz": 22346.11627014401,
+            "welch_t": 1.2846143684580802
+          },
+          "produziert_city": {
+            "anylogic": 20.466666666666665,
+            "referenz": 20.47,
+            "welch_t": -0.03164068494124062
+          },
+          "produziert_mtb": {
+            "anylogic": 20.0,
+            "referenz": 19.89,
+            "welch_t": 1.8620653804073108
+          },
+          "produziert_ebike": {
+            "anylogic": 16.066666666666666,
+            "referenz": 16.06,
+            "welch_t": 0.12793829648278388
+          },
+          "auslastung_S11": {
+            "anylogic": 0.9627504233875791,
+            "referenz": 0.9631221609147801,
+            "welch_t": -0.657230677972604
+          }
+        }
+      },
+      "pool4": {
+        "name": "Personalpool 4",
+        "bezug": "ist",
+        "n": 30,
+        "db_mittel_ki": [
+          23576.84639031789,
+          149.76836301394886
+        ],
+        "diff_ist_mittel_ki": [
+          953.9642281311484,
+          162.3935476348492
+        ],
+        "lauf_index": [
+          300,
+          301,
+          302,
+          303,
+          304,
+          305,
+          306,
+          307,
+          308,
+          309,
+          310,
+          311,
+          312,
+          313,
+          314,
+          315,
+          316,
+          317,
+          318,
+          319,
+          320,
+          321,
+          322,
+          323,
+          324,
+          325,
+          326,
+          327,
+          328,
+          329
+        ],
+        "kosten_massnahmen": 0.0,
+        "vergleich_referenz": {
+          "kosten_schicht_db": {
+            "anylogic": 23576.84639031789,
+            "referenz": 23471.644143334124,
+            "welch_t": 1.2583833367552228
+          },
+          "produziert_city": {
+            "anylogic": 21.1,
+            "referenz": 21.16,
+            "welch_t": -0.5862980700729026
+          },
+          "produziert_mtb": {
+            "anylogic": 20.5,
+            "referenz": 20.3,
+            "welch_t": 1.8449051907919927
+          },
+          "produziert_ebike": {
+            "anylogic": 14.833333333333334,
+            "referenz": 14.81,
+            "welch_t": 0.29295535803374995
+          },
+          "auslastung_S11": {
+            "anylogic": 0.9457348656773492,
+            "referenz": 0.9451360210905426,
+            "welch_t": 0.4033521276156685
+          }
+        }
+      }
+    }
+  },
+  "personal": {
+    "ordner": "gruppenprojekt/modell/laeufe10/run-personal-bb565d98",
+    "modell_sha256": "dc7ab11daa81ecdc586b7c169c349bba590097dd802d3fef231e2853f306c8a2",
+    "zeilen": 210,
+    "fehler": [],
+    "auffaellig": {},
+    "bestanden": true,
+    "tabelle": {
+      "pool2": {
+        "name": "2 Personen",
+        "bezug": "pool6",
+        "n": 30,
+        "db_mittel_ki": [
+          12260.700706858677,
+          135.59943715577808
+        ],
+        "diff_ist_mittel_ki": [
+          -10362.181455328064,
+          141.15844524256573
+        ],
+        "lauf_index": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ],
+        "kosten_massnahmen": 0.0,
+        "vergleich_referenz": {
+          "kosten_schicht_db": {
+            "anylogic": 12260.700706858677,
+            "referenz": 12269.401442416667,
+            "welch_t": -0.11464433792865399
+          },
+          "produziert_city": {
+            "anylogic": 10.933333333333334,
+            "referenz": 10.91,
+            "welch_t": 0.23020695749194334
+          },
+          "produziert_mtb": {
+            "anylogic": 10.5,
+            "referenz": 10.41,
+            "welch_t": 0.8556260378154111
+          },
+          "produziert_ebike": {
+            "anylogic": 8.166666666666666,
+            "referenz": 8.28,
+            "welch_t": -1.3717851928554665
+          },
+          "auslastung_S11": {
+            "anylogic": 0.5177438192961038,
+            "referenz": 0.5189048249546763,
+            "welch_t": -0.9027931042537812
+          }
+        }
+      },
+      "pool3": {
+        "name": "3 Personen",
+        "bezug": "pool6",
+        "n": 30,
+        "db_mittel_ki": [
+          19336.580147325007,
+          162.11886816089816
+        ],
+        "diff_ist_mittel_ki": [
+          -3286.3020148617334,
+          174.46462424121648
+        ],
+        "lauf_index": [
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59
+        ],
+        "kosten_massnahmen": 0.0,
+        "vergleich_referenz": {
+          "kosten_schicht_db": {
+            "anylogic": 19336.580147325007,
+            "referenz": 19324.864382601376,
+            "welch_t": 0.1317704090023658
+          },
+          "produziert_city": {
+            "anylogic": 17.366666666666667,
+            "referenz": 17.24,
+            "welch_t": 1.2387295207028644
+          },
+          "produziert_mtb": {
+            "anylogic": 16.466666666666665,
+            "referenz": 16.54,
+            "welch_t": -0.6963169104361421
+          },
+          "produziert_ebike": {
+            "anylogic": 12.333333333333334,
+            "referenz": 12.31,
+            "welch_t": 0.2354208686937019
+          },
+          "auslastung_S11": {
+            "anylogic": 0.7877966432891453,
+            "referenz": 0.7874451791360123,
+            "welch_t": 0.21582036174386332
+          }
+        }
+      },
+      "pool4": {
+        "name": "4 Personen",
+        "bezug": "pool6",
+        "n": 30,
+        "db_mittel_ki": [
+          23576.84639031789,
+          149.76836301394886
+        ],
+        "diff_ist_mittel_ki": [
+          953.9642281311484,
+          162.3935476348492
+        ],
+        "lauf_index": [
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89
+        ],
+        "kosten_massnahmen": 0.0,
+        "vergleich_referenz": {
+          "kosten_schicht_db": {
+            "anylogic": 23576.84639031789,
+            "referenz": 23471.644143334124,
+            "welch_t": 1.2583833367552228
+          },
+          "produziert_city": {
+            "anylogic": 21.1,
+            "referenz": 21.16,
+            "welch_t": -0.5862980700729026
+          },
+          "produziert_mtb": {
+            "anylogic": 20.5,
+            "referenz": 20.3,
+            "welch_t": 1.8449051907919927
+          },
+          "produziert_ebike": {
+            "anylogic": 14.833333333333334,
+            "referenz": 14.81,
+            "welch_t": 0.29295535803374995
+          },
+          "auslastung_S11": {
+            "anylogic": 0.9457348656773492,
+            "referenz": 0.9451360210905426,
+            "welch_t": 0.4033521276156685
+          }
+        }
+      },
+      "pool5": {
+        "name": "5 Personen",
+        "bezug": "pool6",
+        "n": 30,
+        "db_mittel_ki": [
+          23280.262961105593,
+          84.68121603884761
+        ],
+        "diff_ist_mittel_ki": [
+          657.3807989188501,
+          120.48117444862183
+        ],
+        "lauf_index": [
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119
+        ],
+        "kosten_massnahmen": 0.0,
+        "vergleich_referenz": {
+          "kosten_schicht_db": {
+            "anylogic": 23280.262961105593,
+            "referenz": 23290.91168982592,
+            "welch_t": -0.21052062305741376
+          },
+          "produziert_city": {
+            "anylogic": 21.466666666666665,
+            "referenz": 21.61,
+            "welch_t": -1.3675372003578483
+          },
+          "produziert_mtb": {
+            "anylogic": 20.9,
+            "referenz": 20.81,
+            "welch_t": 1.318691053005516
+          },
+          "produziert_ebike": {
+            "anylogic": 14.966666666666667,
+            "referenz": 14.99,
+            "welch_t": -0.580590801295625
+          },
+          "auslastung_S11": {
+            "anylogic": 0.9647730811947506,
+            "referenz": 0.9651783549903117,
+            "welch_t": -1.110810451631059
+          }
+        }
+      },
+      "pool6": {
+        "name": "6 Personen",
+        "bezug": "pool6",
+        "n": 30,
+        "db_mittel_ki": [
+          22622.882162186743,
+          102.4856756123899
+        ],
+        "diff_ist_mittel_ki": [
+          0.0,
+          0.0
+        ],
+        "lauf_index": [
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149
+        ],
+        "kosten_massnahmen": 0.0,
+        "vergleich_referenz": {
+          "kosten_schicht_db": {
+            "anylogic": 22622.882162186743,
+            "referenz": 22608.62231092995,
+            "welch_t": 0.2507262259842433
+          },
+          "produziert_city": {
+            "anylogic": 21.733333333333334,
+            "referenz": 21.7,
+            "welch_t": 0.35403927945201846
+          },
+          "produziert_mtb": {
+            "anylogic": 20.933333333333334,
+            "referenz": 20.86,
+            "welch_t": 0.9577569706800914
+          },
+          "produziert_ebike": {
+            "anylogic": 14.9,
+            "referenz": 14.96,
+            "welch_t": -1.0154440119289698
+          },
+          "auslastung_S11": {
+            "anylogic": 0.967724942227116,
+            "referenz": 0.9681360485319408,
+            "welch_t": -1.2360553807285146
+          }
+        }
+      },
+      "pool7": {
+        "name": "7 Personen",
+        "bezug": "pool6",
+        "n": 30,
+        "db_mittel_ki": [
+          21875.312330546734,
+          100.78169182294155
+        ],
+        "diff_ist_mittel_ki": [
+          -747.5698316400072,
+          51.17666449338806
+        ],
+        "lauf_index": [
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179
+        ],
+        "kosten_massnahmen": 0.0,
+        "vergleich_referenz": {
+          "kosten_schicht_db": {
+            "anylogic": 21875.312330546734,
+            "referenz": 21903.138467164077,
+            "welch_t": -0.5047301239326738
+          },
+          "produziert_city": {
+            "anylogic": 21.766666666666666,
+            "referenz": 21.73,
+            "welch_t": 0.396227825698797
+          },
+          "produziert_mtb": {
+            "anylogic": 20.866666666666667,
+            "referenz": 20.87,
+            "welch_t": -0.04481995951540633
+          },
+          "produziert_ebike": {
+            "anylogic": 14.9,
+            "referenz": 14.96,
+            "welch_t": -1.0154440119289698
+          },
+          "auslastung_S11": {
+            "anylogic": 0.9694294556557863,
+            "referenz": 0.9695933821587478,
+            "welch_t": -0.6029333512131063
+          }
+        }
+      },
+      "pool8": {
+        "name": "8 Personen",
+        "bezug": "pool6",
+        "n": 30,
+        "db_mittel_ki": [
+          21155.312330546734,
+          100.78169182294155
+        ],
+        "diff_ist_mittel_ki": [
+          -1467.5698316400074,
+          51.17666449338806
+        ],
+        "lauf_index": [
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209
+        ],
+        "kosten_massnahmen": 0.0,
+        "vergleich_referenz": {
+          "kosten_schicht_db": {
+            "anylogic": 21155.312330546734,
+            "referenz": 21183.138467164077,
+            "welch_t": -0.5047301239326738
+          },
+          "produziert_city": {
+            "anylogic": 21.766666666666666,
+            "referenz": 21.73,
+            "welch_t": 0.396227825698797
+          },
+          "produziert_mtb": {
+            "anylogic": 20.866666666666667,
+            "referenz": 20.87,
+            "welch_t": -0.04481995951540633
+          },
+          "produziert_ebike": {
+            "anylogic": 14.9,
+            "referenz": 14.96,
+            "welch_t": -1.0154440119289698
+          },
+          "auslastung_S11": {
+            "anylogic": 0.9694294556557863,
+            "referenz": 0.9695933821587478,
+            "welch_t": -0.6029333512131063
+          }
+        }
+      }
+    }
+  },
+  "bestanden": true
+}

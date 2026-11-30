@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Fahrradmanufaktur Müller GmbH · Ablaufbeschreibung des Simulationsmodells</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="druck.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Fahrradmanufaktur Müller GmbH · Ablaufbeschreibung des
+Simulationsmodells</h1>
+<p class="subtitle">Modell-v009 · Stand 23.11.2026 · Arbeitsunterlage
+für die Gruppe</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<h2 id="toc-title">Inhalt</h2>
+<ul>
+<li><a href="#worum-es-geht" id="toc-worum-es-geht"><span
+class="toc-section-number">1</span> Worum es geht</a>
+<ul>
+<li><a href="#das-ergebnis-in-kürze"
+id="toc-das-ergebnis-in-kürze"><span
+class="toc-section-number">1.1</span> Das Ergebnis in Kürze</a></li>
+</ul></li>
+<li><a href="#ist-das-modell-vollständig"
+id="toc-ist-das-modell-vollständig"><span
+class="toc-section-number">2</span> Ist das Modell vollständig?</a></li>
+<li><a href="#das-modell-öffnen-und-bedienen"
+id="toc-das-modell-öffnen-und-bedienen"><span
+class="toc-section-number">3</span> Das Modell öffnen und bedienen</a>
+<ul>
+<li><a href="#fünf-experimente-welches-wofür"
+id="toc-fünf-experimente-welches-wofür"><span
+class="toc-section-number">3.1</span> Fünf Experimente: welches
+wofür</a></li>
+<li><a href="#startbildschirm-experiment-simulation"
+id="toc-startbildschirm-experiment-simulation"><span
+class="toc-section-number">3.2</span> Startbildschirm (Experiment
+<code>Simulation</code>)</a></li>
+<li><a href="#ansichten-menü-oben-rechts"
+id="toc-ansichten-menü-oben-rechts"><span
+class="toc-section-number">3.3</span> Ansichten (Menü oben
+rechts)</a></li>
+</ul></li>
+<li><a href="#der-ablauf-im-modell-schritt-für-schritt"
+id="toc-der-ablauf-im-modell-schritt-für-schritt"><span
+class="toc-section-number">4</span> Der Ablauf im Modell, Schritt für
+Schritt</a>
+<ul>
+<li><a href="#die-vier-module" id="toc-die-vier-module"><span
+class="toc-section-number">4.1</span> Die vier Module</a></li>
+<li><a href="#schichtbeginn-minute-0"
+id="toc-schichtbeginn-minute-0"><span
+class="toc-section-number">4.2</span> Schichtbeginn (Minute 0)</a></li>
+<li><a href="#der-weg-eines-fahrrads"
+id="toc-der-weg-eines-fahrrads"><span
+class="toc-section-number">4.3</span> Der Weg eines Fahrrads</a></li>
+<li><a href="#material-und-gabelstapler"
+id="toc-material-und-gabelstapler"><span
+class="toc-section-number">4.4</span> Material und Gabelstapler</a></li>
+<li><a href="#schichtende-und-bewertung-minute-720"
+id="toc-schichtende-und-bewertung-minute-720"><span
+class="toc-section-number">4.5</span> Schichtende und Bewertung (Minute
+720)</a></li>
+<li><a href="#die-halle-2d-und-3d" id="toc-die-halle-2d-und-3d"><span
+class="toc-section-number">4.6</span> Die Halle (2D und 3D)</a></li>
+</ul></li>
+<li><a href="#eingangsdaten" id="toc-eingangsdaten"><span
+class="toc-section-number">5</span> Eingangsdaten</a></li>
+<li><a
+href="#annahmen-was-die-aufgabe-offen-lässt-und-wie-wir-es-festgelegt-haben"
+id="toc-annahmen-was-die-aufgabe-offen-lässt-und-wie-wir-es-festgelegt-haben"><span
+class="toc-section-number">6</span> Annahmen: was die Aufgabe offen
+lässt und wie wir es festgelegt haben</a></li>
+<li><a href="#wie-und-warum-das-modell-so-gebaut-ist"
+id="toc-wie-und-warum-das-modell-so-gebaut-ist"><span
+class="toc-section-number">7</span> Wie und warum das Modell so gebaut
+ist</a></li>
+<li><a href="#ergebnisse-und-wie-man-sie-liest"
+id="toc-ergebnisse-und-wie-man-sie-liest"><span
+class="toc-section-number">8</span> Ergebnisse und wie man sie liest</a>
+<ul>
+<li><a
+href="#lackierregeln-und-einzelne-maßnahmen-experiment-massnahmenvergleich"
+id="toc-lackierregeln-und-einzelne-maßnahmen-experiment-massnahmenvergleich"><span
+class="toc-section-number">8.1</span> Lackierregeln und einzelne
+Maßnahmen (Experiment <code>Massnahmenvergleich</code>)</a></li>
+<li><a href="#personal-sweetspot" id="toc-personal-sweetspot"><span
+class="toc-section-number">8.2</span> Personal-Sweetspot</a></li>
+<li><a href="#die-empfehlung-zerlegt-experiment-sollkonzept"
+id="toc-die-empfehlung-zerlegt-experiment-sollkonzept"><span
+class="toc-section-number">8.3</span> Die Empfehlung zerlegt (Experiment
+<code>Sollkonzept</code>)</a></li>
+<li><a href="#sensitivität-experiment-sensitivitaet"
+id="toc-sensitivität-experiment-sensitivitaet"><span
+class="toc-section-number">8.4</span> Sensitivität (Experiment
+<code>Sensitivitaet</code>)</a></li>
+<li><a href="#wann-die-empfehlung-kippt"
+id="toc-wann-die-empfehlung-kippt"><span
+class="toc-section-number">8.5</span> Wann die Empfehlung kippt</a></li>
+</ul></li>
+<li><a href="#verifikation-stimmt-das-modell"
+id="toc-verifikation-stimmt-das-modell"><span
+class="toc-section-number">9</span> Verifikation: Stimmt das
+Modell?</a></li>
+<li><a href="#arbeitsteilung" id="toc-arbeitsteilung"><span
+class="toc-section-number">10</span> Arbeitsteilung</a></li>
+<li><a href="#grenzen-des-modells" id="toc-grenzen-des-modells"><span
+class="toc-section-number">11</span> Grenzen des Modells</a></li>
+<li><a href="#zum-selbstcheck-vor-der-präsentation"
+id="toc-zum-selbstcheck-vor-der-präsentation"><span
+class="toc-section-number">12</span> Zum Selbstcheck vor der
+Präsentation</a></li>
+<li><a href="#begriffe" id="toc-begriffe"><span
+class="toc-section-number">13</span> Begriffe</a></li>
+</ul>
+</nav>
+<h1 data-number="1" id="worum-es-geht"><span
+class="header-section-number">1</span> Worum es geht</h1>
+<p>Die Fahrradmanufaktur Müller GmbH fertigt in Hannover Citybikes,
+Mountainbikes und E-Bikes auf drei Linien, die sich eine Lackiererei
+(S11) teilen. Die Geschäftsführung will wissen, welchen Deckungsbeitrag
+eine Schicht von 720 Minuten heute bringt (Schicht-DB) und wie er
+steigt.</p>
+<p>Dieses Dokument erklärt das AnyLogic-Modell so, dass jede Person der
+Gruppe es öffnen, bedienen und jeden Teil selbst erklären kann. Es
+beschreibt den Ablauf im Modell, alle Annahmen mit Begründung, die
+Entscheidungen beim Bau und die Ergebnisse. Laut Hinweis zur Abgabe ist
+eine gesonderte schriftliche Dokumentation nicht gefordert. Das Dokument
+ist für uns, nicht für die Abgabe.</p>
+<p>Quellen sind die Aufgabenstellung (im Folgenden AUF), das Datenblatt
+Typ 7 (DB) und der Hinweis zur Abgabe (HIN). Alle Zahlen in Abschnitt 8
+stammen aus AnyLogic-Läufen. Zahlen aus der Python-Referenzrechnung sind
+ausdrücklich als solche markiert.</p>
+<h2 data-number="1.1" id="das-ergebnis-in-kürze"><span
+class="header-section-number">1.1</span> Das Ergebnis in Kürze</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Ist (FIFO, 6 Personen)</th>
+<th>Empfehlung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Schicht-DB, Mittel ± 95-%-Konfidenzintervall, je 30 Schichten</td>
+<td>22.623 € ± 102 €</td>
+<td>32.567 € ± 99 €</td>
+</tr>
+<tr class="even">
+<td>Veränderung zum Ist, gepaart</td>
+<td></td>
+<td><strong>+9.944 € ± 157 €</strong></td>
+</tr>
+<tr class="odd">
+<td>Ausbringung City / MTB / E-Bike</td>
+<td>21,7 / 20,9 / 14,9</td>
+<td>15,3 / 31,2 / 30,0</td>
+</tr>
+<tr class="even">
+<td>Auslastung Lackiererei / Personal / Stapler</td>
+<td>97 % / 60 % / 98 %</td>
+<td>96 % / 84 % / 65 %</td>
+</tr>
+</tbody>
+</table>
+<p>Die Empfehlung besteht aus fünf Bausteinen: <strong>Personalpool 7,
+eine zusätzliche Person in der Lackiererei S11, Pufferlager 10 Zyklen,
+WIP-Limit 6 / 3 / 5 (City / MTB / E-Bike) und in der Lackiererei die
+Regel „DB je Lackierminute mit Absatzgrenze“</strong>. Keine der drei
+Investitionen (zweite Kabine, zweiter Stapler, zweiter Arbeitsplatz)
+lohnt sich, auch nicht zusätzlich zur Empfehlung. Die Empfehlung bleibt
+unter allen zehn geprüften Sensitivitätsbedingungen gesichert besser als
+das Ist.</p>
+<h1 data-number="2" id="ist-das-modell-vollständig"><span
+class="header-section-number">2</span> Ist das Modell vollständig?</h1>
+<p><strong>Ja, für den Modellteil.</strong> Alle Anforderungen an das
+Simulationsmodell aus der Aufgabenstellung und dem Hinweis zur Abgabe
+sind umgesetzt und belegt. Offen sind nur die Teile, die nicht zum
+Modell gehören (Präsentation, Abgabe-ZIP), und eine formale Startprobe
+aus der fertigen ZIP-Datei.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Anforderung</th>
+<th>Quelle</th>
+<th>Stand</th>
+<th>Beleg</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ist-Prozess nach allen Regeln (Schicht, WIP, Stationen, Personal,
+Transport, Material, Absatz)</td>
+<td>AUF 2</td>
+<td>erfüllt</td>
+<td>Regelkatalog R1–R22, jede Regel mit Modellelement und Test</td>
+</tr>
+<tr class="even">
+<td>Schicht-DB nach Formel</td>
+<td>AUF 3</td>
+<td>erfüllt</td>
+<td>R23–R27, Rechenbeispiel Citybike 486 € HK nachgerechnet</td>
+</tr>
+<tr class="odd">
+<td>Alle Maßnahmen des Datenblatts einzeln und kombiniert
+einstellbar</td>
+<td>AUF 4</td>
+<td>erfüllt</td>
+<td>Parameter M1–M8 im Startbildschirm, Eingabeprüfung</td>
+</tr>
+<tr class="even">
+<td>Dreiecksverteilungen mit richtiger Parameterreihenfolge</td>
+<td>AUF 5</td>
+<td>erfüllt</td>
+<td>AnyLogic erwartet <code>triangular(min, max, modus)</code>, Test auf
+Stichprobenmittel</td>
+</tr>
+<tr class="odd">
+<td>Verteilung S3, S6 gewählt und begründet</td>
+<td>AUF 5</td>
+<td>erfüllt</td>
+<td>Annahme A1, Sensitivität mit vier anderen Verteilungen</td>
+</tr>
+<tr class="even">
+<td>Verteilung S10 an 50 Messwerte angepasst und begründet</td>
+<td>AUF 5</td>
+<td>erfüllt</td>
+<td>Annahme A2, drei Anpassungstests</td>
+</tr>
+<tr class="odd">
+<td>Jede Aussage mit ≥ 30 Replikationen, Mittelwert und
+95-%-Intervall</td>
+<td>AUF 5</td>
+<td>erfüllt</td>
+<td>alle Experimente mit 30 Schichten, Intervall in jeder Tabelle</td>
+</tr>
+<tr class="even">
+<td>Validierung: Ausbringung je Typ höchstens 10 % neben 21,7 / 20,9 /
+15,0</td>
+<td>AUF 5, DB 1</td>
+<td>erfüllt, Abweichung höchstens 0,17 %</td>
+<td>400 AnyLogic-Schichten, Abschnitt 9</td>
+</tr>
+<tr class="odd">
+<td>Diagramme: Ausbringung, Durchlaufzeit je Typ, Auslastung Stationen,
+Personal, Stapler, Kostenarten, Schicht-DB</td>
+<td>AUF 6</td>
+<td>erfüllt</td>
+<td>Ansicht „Diagramme“, sieben Diagramme</td>
+</tr>
+<tr class="even">
+<td>3D: Logistik, Transport und Produktion erkennbar</td>
+<td>AUF 6</td>
+<td>erfüllt</td>
+<td>Halle 2D und 3D mit fünf Kameras</td>
+</tr>
+<tr class="odd">
+<td>Szenarien: Ist FIFO, zwei weitere Regeln, Personal-Sweetspot Ist und
+Soll, drei Investitionen, Sensitivität</td>
+<td>AUF 6</td>
+<td>erfüllt, jeweils mehr als gefordert</td>
+<td>drei Regeln, Pool 2–8 und 4–9, drei Investitionen einzeln und
+kombiniert, zehn Bedingungen</td>
+</tr>
+<tr class="even">
+<td>Kommentar in jedem Block, verständliche Umsetzung</td>
+<td>HIN „Nachvollziehbarkeit“</td>
+<td>erfüllt</td>
+<td>71 von 71 Blöcken mit Beschreibung, vier Modulbereiche</td>
+</tr>
+<tr class="odd">
+<td>Modell startet ohne Fehler</td>
+<td>HIN</td>
+<td>erfüllt</td>
+<td>Alle Experimente starten ohne Fehlermeldung</td>
+</tr>
+<tr class="even">
+<td>Präsentation und Arbeitsteilung</td>
+<td>AUF 6, HIN</td>
+<td>offen</td>
+<td>folgt</td>
+</tr>
+</tbody>
+</table>
+<h1 data-number="3" id="das-modell-öffnen-und-bedienen"><span
+class="header-section-number">3</span> Das Modell öffnen und
+bedienen</h1>
+<p><strong>Voraussetzung:</strong> AnyLogic PLE 8.9 (kostenlose
+Version). Den Ordner vollständig kopieren. Der Unterordner
+<code>3d</code> muss neben <code>Fahrradmanufaktur.alp</code> liegen,
+sonst fehlen die 3D-Figuren.</p>
+<p><strong>Öffnen:</strong> <code>Fahrradmanufaktur.alp</code> in
+AnyLogic öffnen. Links im Projektbaum stehen die Agententypen
+(<code>Main</code>, <code>Fahrrad</code>, <code>Mitarbeiter</code>,
+<code>Gabelstapler</code>, <code>Nachschubauftrag</code>) und fünf
+Experimente. Rechtsklick auf ein Experiment, dann „Ausführen“.</p>
+<h2 data-number="3.1" id="fünf-experimente-welches-wofür"><span
+class="header-section-number">3.1</span> Fünf Experimente: welches
+wofür</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Experiment</th>
+<th>Wofür geeignet</th>
+<th>Was man sieht</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Simulation</code></td>
+<td>Eine Schicht ansehen, Animation zeigen, eine Maßnahme
+ausprobieren</td>
+<td>Startbildschirm mit Voreinstellungen, danach Fluss, Halle 2D/3D,
+Diagramme</td>
+</tr>
+<tr class="even">
+<td><code>Massnahmenvergleich</code></td>
+<td>Ist gegen jede einzelne Maßnahme und gegen die drei anderen
+Lackierregeln</td>
+<td>Tabelle mit 11 Varianten × 30 Schichten, Schicht-DB mit Intervall
+und Differenz zum Ist</td>
+</tr>
+<tr class="odd">
+<td><code>Personalvergleich</code></td>
+<td>Personal-Sweetspot im Ist</td>
+<td>Pool 2 bis 8, sonst Ist, je 30 Schichten</td>
+</tr>
+<tr class="even">
+<td><code>Sollkonzept</code></td>
+<td>Empfehlung belegen und zerlegen</td>
+<td>Empfehlung, Empfehlung ohne je einen Baustein, mit anderem Pool
+(4–9), mit zusätzlicher Investition</td>
+</tr>
+<tr class="odd">
+<td><code>Sensitivitaet</code></td>
+<td>Kippt die Empfehlung?</td>
+<td>Ist und Empfehlung unter zehn veränderten Bedingungen, je 30
+Schichten</td>
+</tr>
+</tbody>
+</table>
+<p>Für die Präsentation wichtig: <strong>Die Animation ist zum Verstehen
+da, die Aussagen kommen aus den vier Tabellenexperimenten.</strong> Eine
+einzelne Schicht ist Zufall. Erst 30 Schichten mit Intervall belegen
+eine Aussage.</p>
+<h2 data-number="3.2" id="startbildschirm-experiment-simulation"><span
+class="header-section-number">3.2</span> Startbildschirm (Experiment
+<code>Simulation</code>)</h2>
+<p>Oben eine Voreinstellung wählen (die elf Varianten des
+Maßnahmenvergleichs) oder die Werte einzeln setzen: Poolgröße, WIP je
+Typ, Lackierregel, Stationen mit zusätzlicher Person (z. B.
+<code>S11</code> oder <code>S8;S11</code>), Station mit zweitem
+Arbeitsplatz, zweite Kabine, zweiter Stapler, Puffer 10, Startwert. Eine
+Eingabeprüfung lehnt unzulässige Werte ab, etwa einen zweiten
+Arbeitsplatz in S11 oder ein WIP-Limit über 6.</p>
+<p><strong>Die Empfehlung als Einzelschicht ansehen:</strong> Pool 7,
+WIP 6 / 3 / 5, Regel <code>absatz</code>, zusätzliche Person
+<code>S11</code>, Puffer 10 an, alles andere aus.</p>
+<h2 data-number="3.3" id="ansichten-menü-oben-rechts"><span
+class="header-section-number">3.3</span> Ansichten (Menü oben
+rechts)</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Knopf</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Gesamt</td>
+<td>alle vier Modulbereiche des Flussdiagramms</td>
+</tr>
+<tr class="even">
+<td>M1 Fluss</td>
+<td>Produktionsfluss der drei Linien und der Lackiererei</td>
+</tr>
+<tr class="odd">
+<td>M2 Logistik</td>
+<td>Bestellung, Gabelstapler, Bestände je Station</td>
+</tr>
+<tr class="even">
+<td>M3 Ressourcen</td>
+<td>Parameter, Personalpool, Stapler</td>
+</tr>
+<tr class="odd">
+<td>Diagramme</td>
+<td>die sieben Pflichtdiagramme</td>
+</tr>
+<tr class="even">
+<td>Halle 2D</td>
+<td>Hallenplan mit Stationen, Schienen, Puffern, Fahrgassen des
+Staplers</td>
+</tr>
+<tr class="odd">
+<td>Halle 3D</td>
+<td>dieselbe Halle in 3D, fünf Kameras</td>
+</tr>
+</tbody>
+</table>
+<figure>
+<img src="bilder/gesamtansicht.png"
+alt="Gesamtansicht nach Schichtende, Startwert 1. Oben Modul 1 (Fluss), darunter Modul 2 (Logistik), unten links Modul 3 (Ressourcen und Parameter), unten rechts Modul 4 (Bewertung)." />
+<figcaption aria-hidden="true">Gesamtansicht nach Schichtende, Startwert
+1. Oben Modul 1 (Fluss), darunter Modul 2 (Logistik), unten links Modul
+3 (Ressourcen und Parameter), unten rechts Modul 4
+(Bewertung).</figcaption>
+</figure>
+<h1 data-number="4" id="der-ablauf-im-modell-schritt-für-schritt"><span
+class="header-section-number">4</span> Der Ablauf im Modell, Schritt für
+Schritt</h1>
+<h2 data-number="4.1" id="die-vier-module"><span
+class="header-section-number">4.1</span> Die vier Module</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Modul</th>
+<th>Inhalt</th>
+<th>Wichtigste Elemente</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 · Produktionsfluss</td>
+<td>Einsteuerung, Stationen, Schienen, Lackiererei,
+Fertigwarenlager</td>
+<td><code>einsteuerung…</code>, je Station
+<code>warte → belegePerson → bearbeitung → gibPersonFrei → fahrtNach</code>,
+<code>nachTyp</code>, <code>lager…</code></td>
+</tr>
+<tr class="even">
+<td>2 · Material und Logistik</td>
+<td>Bestände, Bestellung, Gabelstapler</td>
+<td><code>neuerAuftrag → belegeStapler → fahrtZumZentrallager → fahrtZurStation → rueckfahrtParkplatz → gibStaplerFrei → auftragErledigt</code></td>
+</tr>
+<tr class="odd">
+<td>3 · Ressourcen und Steuerung</td>
+<td>Personalpool, Stapler, alle Parameter für Maßnahmen und
+Sensitivität</td>
+<td><code>personal</code>, <code>stapler</code>, Parameter
+<code>pool</code>, <code>wip…</code>, <code>regel</code>,
+<code>zusatzpersonen</code> usw.</td>
+</tr>
+<tr class="even">
+<td>4 · Bewertung</td>
+<td>Kennzahlen, Kostenarten, Schicht-DB bei Schichtende</td>
+<td><code>schichtende</code>, Funktion
+<code>schichtAbschliessen()</code></td>
+</tr>
+</tbody>
+</table>
+<p>Jeder Block trägt im Feld „Beschreibung“ einen Kommentar mit
+Modulzuordnung, meist mit Regelnummer (R…, A…, M…). Die Regelnummern
+verweisen auf den Regelkatalog und die Annahmen unten.</p>
+<h2 data-number="4.2" id="schichtbeginn-minute-0"><span
+class="header-section-number">4.2</span> Schichtbeginn (Minute 0)</h2>
+<ol type="1">
+<li>Alle Pufferlager sind voll: 5 Zyklen je Station (S10: 75 Kabel). Die
+Linie ist leer (R2).</li>
+<li>Je Typ werden sofort so viele Fahrräder eingesteuert, wie das
+WIP-Limit erlaubt, im Ist also je 3 (R4, A7).</li>
+</ol>
+<h2 data-number="4.3" id="der-weg-eines-fahrrads"><span
+class="header-section-number">4.3</span> Der Weg eines Fahrrads</h2>
+<p>Citybike: S1 → S2 → S11 → S3. Mountainbike: S4 → S5 → S11 → S6.
+E-Bike: S7 → S8 → S11 → S9 → S10 (R5). An jeder Station passiert
+dasselbe:</p>
+<ol type="1">
+<li><strong>Warten (<code>warte…</code>).</strong> Das Fahrrad stellt
+sich in eine unbegrenzte Warteschlange (R8).</li>
+<li><strong>Freigabe prüfen.</strong> Die Station fordert erst dann eine
+Person an, wenn ein Platz frei ist und das Material für ein Fahrrad im
+Puffer liegt (R7, A10).</li>
+<li><strong>Person zuteilen (<code>belegePerson…</code>).</strong>
+Personen werden in der Reihenfolge der Anforderungen verteilt (A11). Mit
+Maßnahme „zusätzliche Person“ braucht die Station zwei Personen
+gleichzeitig.</li>
+<li><strong>Fahrrad wählen.</strong> An S1 bis S10 das vorderste. In der
+Lackiererei entscheidet der Parameter <code>regel</code> (Abschnitt 7,
+E4).</li>
+<li><strong>Material entnehmen und Bestand prüfen.</strong> Ein Zyklus
+wird abgebucht. Reicht der Rest nur noch für 2 Zyklen und ist für die
+Station kein Auftrag offen, bestellt sie beim Stapler (R18, A9).</li>
+<li><strong>Bearbeiten (<code>bearbeitung…</code>).</strong> Die Dauer
+wird aus der Verteilung der Station gezogen, mit zusätzlicher Person ×
+0,7 (M1). Sie wird am Fahrrad mitgeschrieben, weil sie später in die
+Herstellkosten eingeht (A4).</li>
+<li><strong>Person zurück (<code>gibPersonFrei…</code>).</strong> Die
+Person ist sofort wieder frei, ohne Weg (R14, A6). Wartende
+Anforderungen werden bedient, dann versucht die Station das nächste
+Fahrrad.</li>
+<li><strong>Fahren (<code>fahrtNach…</code>).</strong> Feste Wegezeit
+laut Datenblatt auf der Schiene, ohne Personal und ohne Kapazitätsgrenze
+(R15, A12).</li>
+</ol>
+<p>Nach der Lackiererei sortiert <code>nachTyp</code> die Fahrräder
+zurück auf ihre Linie. Mit Ankunft im Fertigwarenlager
+(<code>lagerCity</code>, <code>lagerMtb</code>, <code>lagerEbike</code>)
+zählt das Fahrrad als fertig, verlässt den WIP und sofort startet ein
+neues Fahrrad dieses Typs (R3, A7, A8).</p>
+<h2 data-number="4.4" id="material-und-gabelstapler"><span
+class="header-section-number">4.4</span> Material und Gabelstapler</h2>
+<ol type="1">
+<li>Eine Bestellung erzeugt einen Nachschubauftrag
+(<code>neuerAuftrag</code>).</li>
+<li>Ist der Stapler frei, übernimmt er den Auftrag, sonst wartet der
+Auftrag in Eingangsreihenfolge (R20).</li>
+<li>Fahrt Parkplatz → Zentrallager 5 Minuten, Beladen 1 Minute, Fahrt
+zur Station 5 Minuten, Entladen 1 Minute (DB Folie 3). Am Ende des
+Entladens, also in Minute 12, ist der Puffer vollständig aufgefüllt
+(R19, A3).</li>
+<li>Rückfahrt zum Parkplatz 5 Minuten. Erst dort gilt der Auftrag als
+abgeschlossen und kostet 20 € (R26). Danach prüft die Station, ob sie
+inzwischen erneut bestellen muss.</li>
+</ol>
+<p>Das Zentrallager ist unbegrenzt, Lager sind Variablen (R21, von AUF 2
+erlaubt).</p>
+<h2 data-number="4.5" id="schichtende-und-bewertung-minute-720"><span
+class="header-section-number">4.5</span> Schichtende und Bewertung
+(Minute 720)</h2>
+<p>Bei Minute 720 rechnet <code>schichtAbschliessen()</code> (Modul
+4):</p>
+<ul>
+<li>Verkauft je Typ = min(fertig im Lager, 30) (R22).</li>
+<li>HK je Fahrrad = (Material + Summe seiner Bearbeitungszeiten × 0,50
+€/min) × 1,2 (R23, A4).</li>
+<li>Personalkosten = Pool × 60 €/h × 12 h, unabhängig von der Auslastung
+(R25).</li>
+<li>Logistikkosten = abgeschlossene Aufträge × 20 € (R26).</li>
+<li>Zusatzkosten = Pauschalen der gewählten Maßnahmen (DB Folie 6).</li>
+</ul>
+<p>Ist, Mittel aus 30 Schichten: Erlös 72.307 € − HK 44.544 € − Personal
+4.320 € − Logistik 820 € = <strong>Schicht-DB 22.623 €</strong>.</p>
+<h2 data-number="4.6" id="die-halle-2d-und-3d"><span
+class="header-section-number">4.6</span> Die Halle (2D und 3D)</h2>
+<p>Die Halle ist reine Darstellung. Sie liest den Zustand des Modells
+und verändert ihn nie. Fahrräder bewegen sich auf den Schienen, der
+Stapler fährt auf gelb markierten Fahrgassen. Wie lang ein Weg
+gezeichnet ist, spielt für die Rechnung keine Rolle. Die Fahrzeiten
+bleiben die Vorgaben der Aufgabe (Wegezeiten laut Datenblatt, Stapler 5
++ 7 + 5 Minuten). Maßstab der Halle: 100 Pixel entsprechen 10 Metern,
+laut AUF ist Maßstabstreue nicht nötig.</p>
+<figure>
+<img src="bilder/halle-2d.png"
+alt="Halle 2D bei Minute 160,5 (Startwert 1). Der Stapler ist auf der Nordgasse unterwegs zu S6." />
+<figcaption aria-hidden="true">Halle 2D bei Minute 160,5 (Startwert 1).
+Der Stapler ist auf der Nordgasse unterwegs zu S6.</figcaption>
+</figure>
+<h1 data-number="5" id="eingangsdaten"><span
+class="header-section-number">5</span> Eingangsdaten</h1>
+<p>Alle Zahlen für Ist und Maßnahmen stehen im Datenblatt (Bearbeitungs-
+und Wegezeiten Folie 2, Logistikzeiten des Staplers Folie 3, Kosten
+Folie 4, Preise und Absatz Folie 5, Maßnahmen Folie 6, Messreihe S10
+Folie 7). Folie 3 haben wir erst nachträglich bekommen. Sie bestätigt
+unsere Annahme A3 (siehe dort).</p>
+<p>Zum Verständnis der Lackierregeln hilft die eigene Rechnung mit
+mittleren Bearbeitungszeiten (Formel aus AUF 3, eigene Herleitung):</p>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Typ</th>
+<th>Material</th>
+<th>mittlere Bearbeitungszeit</th>
+<th>HK</th>
+<th>Preis</th>
+<th>DB je Stück</th>
+<th>Lackierzeit S11</th>
+<th>DB je Lackierminute</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Citybike</td>
+<td>390 €</td>
+<td>30,0 min</td>
+<td>486,00 €</td>
+<td>800 €</td>
+<td>314,00 €</td>
+<td>9 min</td>
+<td>34,89 €</td>
+</tr>
+<tr class="even">
+<td>Mountainbike</td>
+<td>510 €</td>
+<td>37,0 min</td>
+<td>634,20 €</td>
+<td>1.200 €</td>
+<td>565,80 €</td>
+<td>12 min</td>
+<td>47,15 €</td>
+</tr>
+<tr class="odd">
+<td>E-Bike</td>
+<td>1.125 €</td>
+<td>66,0 min</td>
+<td>1.389,62 €</td>
+<td>2.000 €</td>
+<td>610,38 €</td>
+<td>15 min</td>
+<td>40,69 €</td>
+</tr>
+</tbody>
+</table>
+<p>Die Lackiererei ist der Engpass (97 % ausgelastet). Jede
+Lackierminute ist also knapp. Ein Mountainbike bringt je Lackierminute
+am meisten, ein Citybike am wenigsten. Daraus folgt die Empfehlung bei
+der Reihenfolge.</p>
+<h1 data-number="6"
+id="annahmen-was-die-aufgabe-offen-lässt-und-wie-wir-es-festgelegt-haben"><span
+class="header-section-number">6</span> Annahmen: was die Aufgabe offen
+lässt und wie wir es festgelegt haben</h1>
+<p>Jede Annahme nennt die Lücke, unsere Festlegung, die Begründung und
+wie stark sie das Ergebnis bewegt. „Python-Vorprüfung“ heißt: gemessen
+mit der unabhängigen Python-Rechnung (400 Schichten je Variante), nicht
+in AnyLogic.</p>
+<p><strong>A1 · Verteilung S3 und S6.</strong> <em>Lücke:</em> Bekannt
+ist nur der Mittelwert (6,0 und 8,0 Minuten). <em>Festlegung:</em>
+Dreiecksverteilung mit Minimum 0,8, Modus 0,95 und Maximum 1,25 ×
+Mittelwert, also S3 4,8 / 5,7 / 7,5 und S6 6,4 / 7,6 / 10,0.
+<em>Warum:</em> Sechs der sieben übrigen Linienstationen im Datenblatt
+folgen genau diesem Muster. Der Mittelwert bleibt exakt erhalten. Eine
+Bearbeitung streut realistisch, ist nach unten begrenzt und hat eher
+Ausreißer nach oben. <em>Wirkung (AnyLogic):</em> Mit konstanter,
+gleichverteilter, Erlang-2- oder exponentieller Verteilung liegt der
+Ist-DB zwischen 22.465 € und 22.673 € (Dreieck: 22.623 €). Der Vorteil
+der Empfehlung bleibt zwischen +9.742 € und +9.887 €. Die Wahl ist also
+unkritisch.</p>
+<p><strong>A2 · Verteilung S10.</strong> <em>Lücke:</em> 50 Messwerte,
+keine Verteilung vorgegeben. <em>Festlegung:</em> verschobene
+Gamma-Verteilung, Untergrenze 13,74 min, Form 3,52, Skala 1,50 (Mittel ≈
+19,0 min). <em>Warum:</em> Von sieben geprüften Kandidaten der einzige,
+den alle drei Anpassungstests (Kolmogorow-Smirnow, Anderson-Darling,
+Chi-Quadrat, 5-%-Niveau) nicht ablehnen. Die Untergrenze ist als
+Mindestdauer plausibel. Schwäche: Der obere Rand wird leicht
+unterschätzt. <em>Wirkung (AnyLogic):</em> Direkt aus der Messreihe
+ziehen ergibt +9.761 €, konstanter Mittelwert +9.885 € Vorteil der
+Empfehlung (Gamma: +9.944 €). Unkritisch.</p>
+<p><strong>A3 · Fahrt des Staplers.</strong> Ohne Folie 3 kannten wir
+nur die 17 Minuten insgesamt. Wir hatten 5 min zum Zentrallager, 7 min
+zur Station, Auffüllen in Minute 12 und 5 min zurück angenommen. Folie 3
+bestätigt das: 5 min Fahrt, 1 min Beladen, 5 min Fahrt, 1 min Entladen,
+5 min Rückfahrt. Unsere 7 Minuten waren also Beladen, Fahrt und Entladen
+zusammen. Das Modell hat jetzt die fünf Schritte einzeln. <em>Was offen
+bleibt:</em> „Beim Entladen wird aufgefüllt“ lässt Anfang oder Ende des
+Entladens zu. Wir füllen am Ende auf (Minute 12), weil die Ware dann
+abgeladen ist. Auffüllen schon in Minute 11 ändert den Schicht-DB nicht
+gesichert (Python-Referenz, 400 Schichten gepaart: Ist +17 ± 21 €,
+Empfehlung −1 ± 7 €). Abgeschlossen ist der Auftrag weiterhin am
+Parkplatz, weil die Fahrt erst dort endet. Erst dann kostet er 20 € und
+die Station darf neu bestellen.</p>
+<p><strong>A4 · Bearbeitungszeiten in den Herstellkosten.</strong>
+<em>Lücke:</em> Das Rechenbeispiel nutzt Mittelwerte, die Formel spricht
+von der „Summe der Bearbeitungszeiten“. <em>Festlegung:</em> Jedes
+Fahrrad trägt seine tatsächlich gezogenen Zeiten. <em>Warum:</em>
+entspricht der Formel und macht sichtbar, dass eine zusätzliche Person
+auch Maschinenzeit spart. <em>Wirkung:</em> keine auf die Ausbringung,
+auf den DB nur Zufallsschwankung.</p>
+<p><strong>A5 · Zusätzliche Person an mehreren Stationen.</strong>
+<em>Lücke:</em> erlaubt? <em>Festlegung:</em> ja, je Station 900 €. Der
+zweite Arbeitsplatz dagegen nur an einer Station und nie in S11.
+<em>Warum:</em> Nur beim zweiten Arbeitsplatz steht die Einschränkung
+ausdrücklich im Text. <em>Wirkung:</em> nur in Soll-Szenarien. Die
+Empfehlung nutzt eine einzige Zusatzperson.</p>
+<p><strong>A6 · Wege des Personals.</strong> <em>Festlegung:</em> Eine
+Person wechselt ohne Zeitverlust die Station. <em>Warum:</em> „Eine
+Person ist nur während der Bearbeitung an eine Station gebunden“ (AUF
+2).</p>
+<p><strong>A7 · Nachschub an Rahmen (Ankunftsprozess).</strong>
+<em>Lücke:</em> Die Aufgabe nennt keine Ankünfte. <em>Festlegung:</em>
+Rahmen sind unbegrenzt vorhanden. Sobald je Typ weniger Fahrräder als
+das WIP-Limit im Prozess sind, startet sofort ein neues an der ersten
+Station. <em>Warum:</em> die einzige Lesart, bei der das WIP-Limit die
+Linie steuert. <em>Wirkung:</em> Grundlage der Validierung, trifft die
+Kontrollzahlen auf 0,2 %.</p>
+<p><strong>A8 · Ende des WIP.</strong> <em>Festlegung:</em> Ein Fahrrad
+zählt bis zur Ankunft im Fertigwarenlager zum WIP, also einschließlich
+der letzten Wegezeit. <em>Warum:</em> „Unfertig“ endet dort, wo gezählt
+wird. <em>Wirkung (Python-Vorprüfung):</em> Freigabe schon am Ende der
+letzten Station ändert weniger als 0,1 %.</p>
+<p><strong>A9 · Zeitpunkt der Bestellung.</strong> <em>Festlegung:</em>
+Material wird zu Beginn der Bearbeitung entnommen. Direkt danach gilt:
+Bestand ≤ 2 Zyklen und kein offener Auftrag → Bestellung. Nach Abschluss
+eines Auftrags wird erneut geprüft. <em>Warum:</em> wörtliche Umsetzung
+von „Reicht der Bestand nur noch für 2 Zyklen, bestellt die
+Station“.</p>
+<p><strong>A10 · Erst Material, dann Person.</strong>
+<em>Festlegung:</em> Die Station fordert erst eine Person an, wenn Platz
+und Material da sind. <em>Warum:</em> Sonst stünde eine Person an einer
+Station ohne Material, obwohl sie laut Aufgabe nur während der
+Bearbeitung gebunden ist. <em>Wirkung:</em> im Ist keine (Personal zu 60
+% ausgelastet), wichtig bei kleinem Pool.</p>
+<p><strong>A11 · Wer bekommt eine frei werdende Person?</strong>
+<em>Festlegung:</em> die Station, die zuerst angefordert hat (FIFO).
+Eine Anforderung über zwei Personen wird nicht überholt. <em>Warum:</em>
+einfachste Regel ohne Bevorzugung, entspricht dem Standard des
+AnyLogic-Ressourcenpools. <em>Wirkung:</em> erst bei knappem Personal
+spürbar.</p>
+<p><strong>A12 · Schienen.</strong> <em>Festlegung:</em> unbegrenzte
+Kapazität, Fahrräder behindern sich nicht. <em>Warum:</em> Die Aufgabe
+nennt nur Wegezeiten.</p>
+<h1 data-number="7" id="wie-und-warum-das-modell-so-gebaut-ist"><span
+class="header-section-number">7</span> Wie und warum das Modell so
+gebaut ist</h1>
+<p><strong>E1 · Ein Modell für Ist und alle Maßnahmen.</strong> Jede
+Maßnahme ist ein Parameter, der Standardwert ist immer das Ist. Ein
+Fehler im Ist wäre damit auch in jedem Soll sichtbar, und Ist und Soll
+unterscheiden sich nur in den Parametern. Bei gleichem Startwert rechnet
+das Ist exakt dieselbe Schicht wie das reine Ist-Modell.</p>
+<p><strong>E2 · Lager als Variablen.</strong> Puffer und Zentrallager
+sind Zahlen, keine Lagerblöcke. AUF 2 erlaubt das, und es hält das
+Flussdiagramm übersichtlich.</p>
+<p><strong>E3 · Personalzuteilung im Code statt allein im
+Seize-Block.</strong> Der normale Seize-Block würde eine Person binden,
+auch wenn das Material fehlt (widerspricht A10). Außerdem soll die
+Reihenfolge bei Anforderungen über zwei Personen (M1) genau der
+Python-Referenz folgen. Deshalb rechnen die Funktionen
+<code>anfordern()</code>, <code>personalVerteilen()</code> und
+<code>beginnen()</code> die Zuteilung. Der Block
+<code>belegePerson</code> findet die Personen dann immer frei vor und
+bleibt für Animation und Auslastung im Fluss sichtbar.</p>
+<p><strong>E4 · Lackierregeln.</strong> Neben FIFO gibt es drei Regeln,
+bei Gleichstand gilt immer FIFO:</p>
+<ul>
+<li><code>kuerzeste</code>: kürzeste mittlere Lackierzeit zuerst (City
+vor MTB vor E-Bike).</li>
+<li><code>db_lackminute</code>: höchster Deckungsbeitrag je
+Lackierminute zuerst (MTB vor E-Bike vor City, Tabelle in Abschnitt 5).
+Die Kennzahl berücksichtigt Zusatzperson und Sensitivität.</li>
+<li><code>absatz</code>: wie <code>db_lackminute</code>, aber ein Typ,
+von dem schon 30 Fahrräder in die Lackierung gegangen sind, stellt sich
+hinten an. <em>Warum:</em> Über 30 Stück hinaus bringt ein Fahrrad
+keinen Erlös (R22). Ohne diese Grenze lackiert
+<code>db_lackminute</code> weiter Mountainbikes, die niemand kauft.</li>
+</ul>
+<p><strong>E5 · Zufallszahlen und gepaarter Vergleich.</strong> Jede
+Variante läuft mit den Startwerten 1 bis 30. Schicht 7 im Ist und
+Schicht 7 in der Empfehlung erleben also dieselben Zufallszahlen
+(gemeinsame Zufallszahlen). Verglichen wird je Startwert die Differenz.
+Das macht das Intervall der Differenz deutlich schmaler, zum Beispiel
+±42 € statt rund ±150 € beim zweiten Arbeitsplatz. Der Startwert wird
+vor dem Setzen gemischt (SplitMix64), damit aufeinanderfolgende
+Startwerte nicht ähnlich beginnende Zufallsfolgen erzeugen. Das
+Intervall ist ein 95-%-t-Intervall über 30 unabhängige Schichten.</p>
+<p><strong>E6 · Zweite, unabhängige Rechnung.</strong> Alle Regeln sind
+zusätzlich in einer Python-Simulation umgesetzt (Referenz). AnyLogic und
+Referenz werden gegeneinander getestet: Mittelwerte statistisch (größter
+t-Wert 2,32 über 66 Tabellenzeilen), und jedes Ereignis einer Schicht
+wird protokolliert und gegen alle Regeln geprüft (0 Regelverstöße). Eine
+absichtlich kaputte Modellfassung muss bei diesen Prüfungen durchfallen
+und tut es.</p>
+<p><strong>E7 · Wie die Empfehlung gefunden wurde.</strong> In der
+Python-Referenz wurden 28.672 Kombinationen aus Pool (2–8), WIP (3–6 je
+Typ), Zusatzpersonen, Puffer und Lackierregel mit je 30 Schichten
+gerechnet. Die besten 25 wurden auf neuen Startwerten (1001–1100)
+nachbewertet, damit kein Glückstreffer gewinnt. Danach wurden alle 33
+Einzeländerungen der besten Kombination auf weiteren neuen Startwerten
+geprüft: keine ist gesichert besser. Erst dann wurde die Empfehlung in
+AnyLogic gerechnet und zerlegt (Experiment <code>Sollkonzept</code>).
+Alle Zahlen der Präsentation kommen aus AnyLogic.</p>
+<p><strong>E8 · Darstellung getrennt von der Rechnung.</strong> Halle,
+3D und Diagramme lesen nur. Fahrräder werden in der Halle versetzt, ohne
+ein Ereignis auszulösen. Nachweis: Ein Modell mit Halle und eines ohne
+rechnen in allen fünf Experimenten jede Ergebniszeile und jedes Ereignis
+identisch. Deshalb ändern auch die Fahrgassen des Staplers kein
+Ergebnis.</p>
+<p><strong>E9 · Auslastung nur bis Schichtende.</strong> Eine
+Bearbeitung, die über Minute 720 hinausläuft, zählt nur bis 720. Sonst
+läge die Auslastung über 100 %.</p>
+<h1 data-number="8" id="ergebnisse-und-wie-man-sie-liest"><span
+class="header-section-number">8</span> Ergebnisse und wie man sie
+liest</h1>
+<p>Alle Werte: Mittel ± Halbbreite des 95-%-Intervalls aus 30 Schichten.
+„Differenz“ ist gepaart gegen die Bezugszeile.</p>
+<h2 data-number="8.1"
+id="lackierregeln-und-einzelne-maßnahmen-experiment-massnahmenvergleich"><span
+class="header-section-number">8.1</span> Lackierregeln und einzelne
+Maßnahmen (Experiment <code>Massnahmenvergleich</code>)</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variante</th>
+<th>Schicht-DB</th>
+<th>Differenz zum Ist</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ist (FIFO)</td>
+<td>22.623 ± 102 €</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Regel kürzeste Lackierzeit</td>
+<td>20.650 ± 117 €</td>
+<td>−1.973 ± 170 €</td>
+</tr>
+<tr class="odd">
+<td>Regel DB je Lackierminute</td>
+<td>22.069 ± 198 €</td>
+<td>−554 ± 249 €</td>
+</tr>
+<tr class="even">
+<td>Regel DB je Lackierminute mit Absatzgrenze</td>
+<td>23.654 ± 160 €</td>
+<td>+1.032 ± 190 €</td>
+</tr>
+<tr class="odd">
+<td>Zusätzliche Person S11</td>
+<td>26.512 ± 118 €</td>
+<td>+3.890 ± 165 €</td>
+</tr>
+<tr class="even">
+<td>Zweiter Arbeitsplatz S8</td>
+<td>18.094 ± 105 €</td>
+<td>−4.528 ± 42 €</td>
+</tr>
+<tr class="odd">
+<td>Zweite Lackierkabine</td>
+<td>18.242 ± 119 €</td>
+<td>−4.381 ± 163 €</td>
+</tr>
+<tr class="even">
+<td>Zweiter Gabelstapler</td>
+<td>19.822 ± 71 €</td>
+<td>−2.801 ± 94 €</td>
+</tr>
+<tr class="odd">
+<td>Pufferlager 10 Zyklen</td>
+<td>21.985 ± 72 €</td>
+<td>−638 ± 94 €</td>
+</tr>
+<tr class="even">
+<td>WIP-Limit 6 je Typ</td>
+<td>22.410 ± 81 €</td>
+<td>−213 ± 126 €</td>
+</tr>
+<tr class="odd">
+<td>Personalpool 4</td>
+<td>23.577 ± 150 €</td>
+<td>+954 ± 162 €</td>
+</tr>
+</tbody>
+</table>
+<p><em>Lesart:</em> Einzeln lohnen sich nur die Zusatzperson in der
+Lackiererei, die Absatzregel und ein kleinerer Pool. Die drei
+Investitionen verlieren deutlich. Die zweite Kabine verdoppelt zwar den
+Engpass, kostet aber 9.000 € und bindet eine weitere Person. Der Stapler
+ist im Ist zu 98 % ausgelastet, ein zweiter bringt trotzdem keine
+Mehrausbringung, die seine 2.500 € trägt.</p>
+<h2 data-number="8.2" id="personal-sweetspot"><span
+class="header-section-number">8.2</span> Personal-Sweetspot</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Pool</th>
+<th>Ist: Schicht-DB</th>
+<th>Soll (Empfehlung mit diesem Pool)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2</td>
+<td>12.261 ± 136 €</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>19.337 ± 162 €</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td><strong>23.577 ± 150 €</strong></td>
+<td>21.321 ± 157 €</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>23.280 ± 85 €</td>
+<td>26.677 ± 145 €</td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td>22.623 ± 102 €</td>
+<td>31.295 ± 189 €</td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td>21.875 ± 101 €</td>
+<td><strong>32.567 ± 99 €</strong></td>
+</tr>
+<tr class="odd">
+<td>8</td>
+<td>21.155 ± 101 €</td>
+<td>32.139 ± 85 €</td>
+</tr>
+<tr class="even">
+<td>9</td>
+<td></td>
+<td>31.419 ± 86 €</td>
+</tr>
+</tbody>
+</table>
+<p><em>Lesart:</em> Im Ist sind 4 Personen am besten, weil die
+Lackiererei ohnehin bremst und jede weitere Person 720 € je Schicht
+kostet. Im Soll braucht die Zusatzperson in S11 zwei Personen
+gleichzeitig und die Linien laufen schneller, dann sind 7 Personen am
+besten. Pool 8 ist gesichert schlechter (−428 ± 126 €).</p>
+<h2 data-number="8.3"
+id="die-empfehlung-zerlegt-experiment-sollkonzept"><span
+class="header-section-number">8.3</span> Die Empfehlung zerlegt
+(Experiment <code>Sollkonzept</code>)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Variante</th>
+<th>Differenz zur Empfehlung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ohne Zusatzperson S11</td>
+<td>−10.557 ± 145 €</td>
+</tr>
+<tr class="even">
+<td>ohne Puffer 10</td>
+<td>−5.926 ± 286 €</td>
+</tr>
+<tr class="odd">
+<td>mit WIP 3 / 3 / 3</td>
+<td>−2.634 ± 200 €</td>
+</tr>
+<tr class="even">
+<td>mit FIFO</td>
+<td>−4.719 ± 149 €</td>
+</tr>
+<tr class="odd">
+<td>mit Regel DB je Lackierminute (ohne Absatzgrenze)</td>
+<td>−4.425 ± 124 €</td>
+</tr>
+<tr class="even">
+<td>mit Regel kürzeste Lackierzeit</td>
+<td>−19.514 ± 201 €</td>
+</tr>
+<tr class="odd">
+<td>plus zweite Lackierkabine</td>
+<td>−6.065 ± 193 €</td>
+</tr>
+<tr class="even">
+<td>plus zweiter Stapler</td>
+<td>−2.526 ± 35 €</td>
+</tr>
+</tbody>
+</table>
+<p><em>Lesart:</em> Jeder Baustein trägt gesichert zum Ergebnis bei. Der
+Puffer 10 lohnt sich erst in Kombination (einzeln −638 €): Mit
+Zusatzperson und höherem WIP laufen mehr Fahrräder durch, dann spart der
+größere Puffer Staplerfahrten und Wartezeit auf Material. Genau das
+meint der Hinweis der Aufgabe, dass sich viele Maßnahmen erst in
+Kombination rechnen. Das Citybike hat in der Empfehlung eine lange
+Durchlaufzeit (274 statt 93 Minuten), weil es in der Lackiererei hinten
+ansteht. Das ist gewollt, es bringt je Lackierminute am wenigsten.</p>
+<h2 data-number="8.4" id="sensitivität-experiment-sensitivitaet"><span
+class="header-section-number">8.4</span> Sensitivität (Experiment
+<code>Sensitivitaet</code>)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Bedingung</th>
+<th>Ist</th>
+<th>Empfehlung</th>
+<th>Vorteil der Empfehlung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Materialpreise −20 %</td>
+<td>31.242 €</td>
+<td>45.635 €</td>
+<td>+14.392 ± 209 €</td>
+</tr>
+<tr class="even">
+<td>Materialpreise +20 %</td>
+<td>14.003 €</td>
+<td>16.861 €</td>
+<td>+2.858 ± 117 €</td>
+</tr>
+<tr class="odd">
+<td>Lackierzeit S11 −20 %</td>
+<td>26.731 €</td>
+<td>36.846 €</td>
+<td>+10.114 ± 202 €</td>
+</tr>
+<tr class="even">
+<td>Lackierzeit S11 +20 %</td>
+<td>17.779 €</td>
+<td>26.152 €</td>
+<td>+8.374 ± 141 €</td>
+</tr>
+<tr class="odd">
+<td>S3/S6 konstant</td>
+<td>22.673 €</td>
+<td>32.536 €</td>
+<td>+9.863 ± 134 €</td>
+</tr>
+<tr class="even">
+<td>S3/S6 gleichverteilt ±20 %</td>
+<td>22.640 €</td>
+<td>32.528 €</td>
+<td>+9.887 ± 151 €</td>
+</tr>
+<tr class="odd">
+<td>S3/S6 Erlang-2</td>
+<td>22.494 €</td>
+<td>32.236 €</td>
+<td>+9.742 ± 169 €</td>
+</tr>
+<tr class="even">
+<td>S3/S6 exponentiell</td>
+<td>22.465 €</td>
+<td>32.250 €</td>
+<td>+9.785 ± 237 €</td>
+</tr>
+<tr class="odd">
+<td>S10 aus der Messreihe</td>
+<td>22.697 €</td>
+<td>32.458 €</td>
+<td>+9.761 ± 137 €</td>
+</tr>
+<tr class="even">
+<td>S10 konstant</td>
+<td>22.702 €</td>
+<td>32.587 €</td>
+<td>+9.885 ± 111 €</td>
+</tr>
+</tbody>
+</table>
+<h2 data-number="8.5" id="wann-die-empfehlung-kippt"><span
+class="header-section-number">8.5</span> Wann die Empfehlung kippt</h2>
+<ul>
+<li><strong>Preise der Maßnahmen (AnyLogic):</strong> Die Zusatzperson
+S11 lohnt sich bis zu einer Pauschale von rund 11.460 € (heute 900 €),
+Puffer 10 bis rund 7.130 € (heute 1.200 €), die siebte Person bis rund
+1.990 € je Schicht (heute 720 €). Hier ist viel Spielraum.</li>
+<li><strong>Materialpreise:</strong> Bei +20 % schrumpft der Vorteil auf
+rund 2.860 €, bleibt aber gesichert. Laut Python-Referenz wäre ab etwa
++18 % Pool 6 statt 7 und ab etwa +19 % WIP 3 / 3 / 3 besser. Die
+Empfehlung bleibt dann besser als das Ist, ist aber nicht mehr die beste
+Kombination.</li>
+<li><strong>Lackierzeit:</strong> Laut Python-Referenz lohnt die
+Zusatzperson in S11 nicht mehr, wenn die Lackierung weniger als etwa 61
+% der heutigen Zeit braucht. Dann ist S11 kein Engpass mehr.</li>
+<li><strong>Verteilungswahl S3, S6, S10:</strong> kippt nichts (siehe
+Tabelle oben).</li>
+</ul>
+<figure>
+<img src="bilder/diagramme.png"
+alt="Ansicht Diagramme nach Schichtende einer Einzelschicht (Startwert 1)." />
+<figcaption aria-hidden="true">Ansicht Diagramme nach Schichtende einer
+Einzelschicht (Startwert 1).</figcaption>
+</figure>
+<h1 data-number="9" id="verifikation-stimmt-das-modell"><span
+class="header-section-number">9</span> Verifikation: Stimmt das
+Modell?</h1>
+<p><strong>Kontrollzahlen (AUF 5, DB Folie 1).</strong> 400
+AnyLogic-Schichten im Ist mit FIFO:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Typ</th>
+<th>Soll laut Datenblatt</th>
+<th>Modell</th>
+<th>Abweichung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Citybike</td>
+<td>21,7</td>
+<td>21,69</td>
+<td>−0,06 %</td>
+</tr>
+<tr class="even">
+<td>Mountainbike</td>
+<td>20,9</td>
+<td>20,90</td>
+<td>0,00 %</td>
+</tr>
+<tr class="odd">
+<td>E-Bike</td>
+<td>15,0</td>
+<td>14,98</td>
+<td>−0,17 %</td>
+</tr>
+</tbody>
+</table>
+<p>Erlaubt sind 10 %, unser internes Ziel waren 2 %.</p>
+<p><strong>Weitere Prüfungen:</strong></p>
+<ul>
+<li>Jede Regel R1–R27 und M1–M8 hat einen Test. Insgesamt 213
+automatische Tests, alle grün.</li>
+<li>Ereignisprotokolle von 19 Szenarien gegen alle Regeln geprüft: 0
+Verstöße. Beispiele: nie mehr als 3 Fahrräder je Typ im Prozess, nie ein
+Bearbeitungsstart ohne Material, nie mehr Personen gebunden als im
+Pool.</li>
+<li>Alle vier Tabellenexperimente gegen je 100 Läufe der
+Python-Referenz: kein auffälliger Unterschied (größter t-Wert
+2,32).</li>
+<li>Absichtlich eingebaute Fehler werden von den Prüfungen erkannt.</li>
+<li>Darstellung ändert nichts: Modell mit und ohne Halle rechnen
+identisch (E8).</li>
+</ul>
+<h1 data-number="10" id="arbeitsteilung"><span
+class="header-section-number">10</span> Arbeitsteilung</h1>
+<p>Was die Gruppe beiträgt und was laut Aufgabe gilt: „Jeden Modellteil
+müsst ihr selbst erklären können.“ Dazu dient dieses Dokument. Die
+Arbeitsteilung für die Pflichtfolie trägt die Gruppe selbst ein.</p>
+<h1 data-number="11" id="grenzen-des-modells"><span
+class="header-section-number">11</span> Grenzen des Modells</h1>
+<p>Diese Vereinfachungen folgen aus der Aufgabe und sind bei Fragen zu
+nennen:</p>
+<ul>
+<li>Eine Schicht ohne Vorgeschichte: Jede Schicht beginnt leer mit
+vollen Puffern.</li>
+<li>Keine Ausfälle, kein Ausschuss, keine Rüstzeiten, keine Pausen.</li>
+<li>Personal ohne Wege und ohne Qualifikationen, Schienen ohne
+Kapazitätsgrenze.</li>
+<li>Der Markt nimmt bis zu 30 Fahrräder je Typ sicher ab, darüber
+nichts.</li>
+</ul>
+<h1 data-number="12" id="zum-selbstcheck-vor-der-präsentation"><span
+class="header-section-number">12</span> Zum Selbstcheck vor der
+Präsentation</h1>
+<ol type="1">
+<li><em>Warum ist die Lackiererei der Engpass?</em> Alle drei Linien
+teilen sie, sie ist im Ist zu 97 % ausgelastet, und die Lackierzeiten (9
+/ 12 / 15 min) sind lang.</li>
+<li><em>Warum lohnt die zweite Kabine nicht, obwohl S11 der Engpass
+ist?</em> Sie kostet 9.000 € und braucht eine weitere Person. Die
+Zusatzperson für 900 € beschleunigt S11 um 30 % und ist viel
+günstiger.</li>
+<li><em>Warum werden weniger Citybikes gebaut?</em> Sie bringen je
+Lackierminute am wenigsten DB. Die Lackierminuten gehen an Mountainbikes
+und E-Bikes, bis je 30 Stück erreicht sind.</li>
+<li><em>Warum ist die Differenz-Spanne kleiner als die Spanne der
+einzelnen Werte?</em> Weil Ist und Soll mit denselben Zufallszahlen
+laufen und wir die Differenz je Schicht bilden (E5).</li>
+<li><em>Was wäre, wenn S3 und S6 anders verteilt wären?</em> Kaum
+Änderung, getestet mit vier Alternativen (A1).</li>
+<li><em>Woher wissen wir, dass das Modell stimmt?</em> Kontrollzahlen
+auf 0,2 % getroffen, unabhängige zweite Rechnung, Regelprüfung aller
+Ereignisse, absichtlicher Fehler wird erkannt.</li>
+<li><em>Wann kippt die Empfehlung?</em> Bei deutlich teurerem Material
+wird ein kleinerer Pool besser, bei viel schnellerer Lackierung lohnt
+die Zusatzperson nicht mehr. Besser als das Ist bleibt die Empfehlung in
+allen geprüften Fällen.</li>
+</ol>
+<h1 data-number="13" id="begriffe"><span
+class="header-section-number">13</span> Begriffe</h1>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Begriff</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Schicht-DB</td>
+<td>Deckungsbeitrag einer Schicht nach der Formel aus AUF 3</td>
+</tr>
+<tr class="even">
+<td>HK</td>
+<td>Herstellkosten je Fahrrad</td>
+</tr>
+<tr class="odd">
+<td>WIP</td>
+<td>Work in Progress, unfertige Fahrräder je Typ im Prozess</td>
+</tr>
+<tr class="even">
+<td>SKU</td>
+<td>Fahrradtyp (Citybike, Mountainbike, E-Bike)</td>
+</tr>
+<tr class="odd">
+<td>FIFO</td>
+<td>First in, first out, wer zuerst kommt, wird zuerst bearbeitet</td>
+</tr>
+<tr class="even">
+<td>Replikation</td>
+<td>eine Schicht mit eigenem Zufallsstartwert</td>
+</tr>
+<tr class="odd">
+<td>95-%-Konfidenzintervall</td>
+<td>Bereich, in dem der wahre Mittelwert mit 95 % Sicherheit liegt.
+„22.623 ± 102 €“ heißt 22.521 € bis 22.725 €</td>
+</tr>
+<tr class="even">
+<td>gesichert besser</td>
+<td>das Intervall der Differenz liegt vollständig über null</td>
+</tr>
+<tr class="odd">
+<td>Engpass</td>
+<td>die Station, die die Ausbringung begrenzt</td>
+</tr>
+<tr class="even">
+<td>Sensitivitätsanalyse</td>
+<td>prüft, ob die Empfehlung unter veränderten Annahmen hält</td>
+</tr>
+<tr class="odd">
+<td>Kippbedingung</td>
+<td>Bedingung, unter der eine andere Empfehlung besser wäre</td>
+</tr>
+<tr class="even">
+<td>Zwillingslauf</td>
+<td>dieselbe Schicht mit und ohne Animation, Ergebnis muss identisch
+sein</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

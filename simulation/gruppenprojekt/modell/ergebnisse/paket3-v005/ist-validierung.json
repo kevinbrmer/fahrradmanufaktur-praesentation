@@ -1,0 +1,393 @@
+{
+  "bestanden": true,
+  "kriterien": {
+    "k1_intern_relativ": 0.02,
+    "k1_offiziell_relativ": 0.1,
+    "vergleich_t_grenze": 3.29,
+    "vergleich_relativ_toleranz": 0.005,
+    "mindestlaeufe": 30
+  },
+  "quellen": [
+    {
+      "ordner": "gruppenprojekt/modell/laeufe5/run-pv1-30-ea838bf0",
+      "lauf_id": "pv1-30-26ec948c592947cf8b4929d8b0f17097",
+      "modell_sha256": "119c3accec241e49a93a3fcf6a138038dc169f98f8638e080bc1899ef7d65b59",
+      "results_sha256": "31c6779c893150456e83b3e1b80f413e8121c7812796b01b71cb870ab145d004",
+      "zeilen": 30,
+      "startwert_von": 1
+    },
+    {
+      "ordner": "gruppenprojekt/modell/laeufe5/run-pv31-185-af241c4a",
+      "lauf_id": "pv31-185-614ce91447cb4a8c80c02e02ff6c7e8d",
+      "modell_sha256": "f72be614fc368978f68f130c5715149b063db2837eeb9858b6bb9ac4ff1b697a",
+      "results_sha256": "f722f7e54c420e26ef1d28a96f23224dff9eb606dd8fef8c7d22288fa314eaba",
+      "zeilen": 185,
+      "startwert_von": 31
+    },
+    {
+      "ordner": "gruppenprojekt/modell/laeufe5/run-pv216-185-b0b07674",
+      "lauf_id": "pv216-185-65c6b1389adf45229a80c28b093824ba",
+      "modell_sha256": "7201ddb2fbfdd8f0a2d9fb985cd84b5801131dd80ef133ab0d27652bb962a63c",
+      "results_sha256": "0b3f3c9bedcf8236b0d5b504874d094676841aec82bd95cb6a314b432afcfdc4",
+      "zeilen": 185,
+      "startwert_von": 216
+    }
+  ],
+  "referenz": {
+    "pfad": "/home/kb/projects/simulation-oekonomischer-systeme/gruppenprojekt/referenz/ergebnisse/paket2-v001/ist/einzellaeufe.json",
+    "sha256": "5dfd97ea26119a9f2e8a8639847b63335fb9309210c1b008d57cb6935dcddb9b",
+    "n": 400
+  },
+  "n_anylogic": 400,
+  "formfehler": [],
+  "k1": {
+    "je_sku": {
+      "city": {
+        "n": 400,
+        "mittel": 21.6875,
+        "std": 0.4852136960423393,
+        "halbbreite": 0.04769474247021464,
+        "unten": 21.639805257529787,
+        "oben": 21.735194742470213,
+        "soll": 21.7,
+        "abweichung_relativ": -0.0005760368663594143,
+        "intern_2_prozent": true,
+        "offiziell_10_prozent": true
+      },
+      "mtb": {
+        "n": 400,
+        "mittel": 20.9,
+        "std": 0.346843987809648,
+        "halbbreite": 0.03409350315305183,
+        "unten": 20.865906496846947,
+        "oben": 20.93409350315305,
+        "soll": 20.9,
+        "abweichung_relativ": 0.0,
+        "intern_2_prozent": true,
+        "offiziell_10_prozent": true
+      },
+      "ebike": {
+        "n": 400,
+        "mittel": 14.975,
+        "std": 0.19867985355975656,
+        "halbbreite": 0.01952950736313445,
+        "unten": 14.955470492636865,
+        "oben": 14.994529507363135,
+        "soll": 15.0,
+        "abweichung_relativ": -0.0016666666666666904,
+        "intern_2_prozent": true,
+        "offiziell_10_prozent": true
+      }
+    },
+    "bestanden": true
+  },
+  "vergleich": {
+    "produziert_city": {
+      "anylogic": 21.6875,
+      "referenz": 21.695,
+      "differenz": -0.007500000000000284,
+      "relativ": -0.00034570177460245603,
+      "welch_t": -0.2228771708970087,
+      "n_anylogic": 400,
+      "n_referenz": 400,
+      "bestanden": true
+    },
+    "produziert_mtb": {
+      "anylogic": 20.9,
+      "referenz": 20.875,
+      "differenz": 0.02499999999999858,
+      "relativ": 0.0011976047904190936,
+      "welch_t": 0.9533539882326857,
+      "n_anylogic": 400,
+      "n_referenz": 400,
+      "bestanden": true
+    },
+    "produziert_ebike": {
+      "anylogic": 14.975,
+      "referenz": 14.985,
+      "differenz": -0.009999999999999787,
+      "relativ": -0.0006673340006673198,
+      "welch_t": -0.6885879012026636,
+      "n_anylogic": 400,
+      "n_referenz": 400,
+      "bestanden": true
+    },
+    "durchlaufzeit_city": {
+      "anylogic": 93.21904016261051,
+      "referenz": 93.15249820696579,
+      "differenz": 0.06654195564472332,
+      "relativ": 0.0007143335597600475,
+      "welch_t": 0.8386561593371324,
+      "n_anylogic": 400,
+      "n_referenz": 400,
+      "bestanden": true
+    },
+    "durchlaufzeit_mtb": {
+      "anylogic": 96.65980086560984,
+      "referenz": 96.67933327833563,
+      "differenz": -0.019532412725794757,
+      "relativ": -0.00020203296882035567,
+      "welch_t": -0.2804210299191421,
+      "n_anylogic": 400,
+      "n_referenz": 400,
+      "bestanden": true
+    },
+    "durchlaufzeit_ebike": {
+      "anylogic": 131.4876891215999,
+      "referenz": 131.41183747936373,
+      "differenz": 0.0758516422361879,
+      "relativ": 0.0005772055523392196,
+      "welch_t": 0.6975417972300183,
+      "n_anylogic": 400,
+      "n_referenz": 400,
+      "bestanden": true
+    },
+    "gestartet_city": {
+      "anylogic": 24.6875,
+      "referenz": 24.695,
+      "differenz": -0.007500000000000284,
+      "relativ": -0.0003037052034824978,
+      "welch_t": -0.2228771708970087,
+      "n_anylogic": 400,
+      "n_referenz": 400,
+      "bestanden": true
+    },
+    "gestartet_mtb": {
+      "anylogic": 23.9,
+      "referenz": 23.875,
+      "differenz": 0.02499999999999858,
+      "relativ": 0.001047120418848108,
+      "welch_t": 0.9533539882326857,
+      "n_anylogic": 400,
+      "n_referenz": 400,
+      "bestanden": true
+    },
+    "gestartet_ebike": {
+      "anylogic": 17.975,
+      "referenz": 17.985,
+      "differenz": -0.00999999999999801,
+      "relativ": -0.0005560189046426473,
+      "welch_t": -0.6885879012025412,
+      "n_anylogic": 400,
+      "n_referenz": 400,
+      "bestanden": true
+    },
+    "auslastung_S1": {
+      "anylogic": 0.2731441023768191,
+      "referenz": 0.273433762629253,
+      "differenz": -0.000289660252433932,
+      "relativ": -0.0010593434023971663,
+      "welch_t": -0.5737256936769475,
+      "n_anylogic": 400,
+      "n_referenz": 400,
+      "bestanden": true
+    },
+    "auslastung_S2": {
+      "anylogic": 0.23510699675956107,
+      "referenz": 0.23561580966461168,
+      "differenz": -0.0005088129050506152,
+      "relativ": -0.0021595023940663705,
+      "welch_t": -1.238150989768372,
+      "n_anylogic": 400,
+      "n_referenz": 400,
+      "bestanden": true
+    },
+    "auslastung_S3": {
+      "anylogic": 0.18164555364526966,
+      "referenz": 0.18122184431818286,
+      "differenz": 0.00042370932708679643,
+      "relativ": 0.002338069831928554,
+      "welch_t": 1.2253519986150954,
+      "n_anylogic": 400,
+      "n_referenz": 400,
+      "bestanden": true
+    },
+    "auslastung_S4": {
+      "anylogic": 0.29818233074428785,
+      "referenz": 0.2977744120671494,
+      "differenz": 0.0004079186771384635,
+      "relativ": 0.0013698916381252937,
+      "welch_t": 0.7961270834780086,
+      "n_anylogic": 400,
+      "n_referenz": 400,
+      "bestanden": true
+    },
+    "auslastung_S5": {
+      "anylogic": 0.2601673923886522,
+      "referenz": 0.26036974915081423,
+      "differenz": -0.00020235676216201481,
+      "relativ": -0.0007771899877846543,
+      "welch_t": -0.4188528567684124,
+      "n_anylogic": 400,
+      "n_referenz": 400,
+      "bestanden": true
+    },
+    "auslastung_S6": {
+      "anylogic": 0.23281762832609001,
+      "referenz": 0.23276348003044992,
+      "differenz": 5.41482956400996e-05,
+      "relativ": 0.0002326322653064646,
+      "welch_t": 0.13267258055717318,
+      "n_anylogic": 400,
+      "n_referenz": 400,
+      "bestanden": true
+    },
+    "auslastung_S7": {
+      "anylogic": 0.2734794536760229,
+      "referenz": 0.2738752393642969,
+      "differenz": -0.0003957856882740307,
+      "relativ": -0.0014451313276538074,
+      "welch_t": -0.8296545399940706,
+      "n_anylogic": 400,
+      "n_referenz": 400,
+      "bestanden": true
+    },
+    "auslastung_S8": {
+      "anylogic": 0.2941739651985195,
+      "referenz": 0.2929776587105093,
+      "differenz": 0.0011963064880102237,
+      "relativ": 0.00408326864674788,
+      "welch_t": 1.4374910647786074,
+      "n_anylogic": 400,
+      "n_referenz": 400,
+      "bestanden": true
+    },
+    "auslastung_S9": {
+      "anylogic": 0.19393856476797583,
+      "referenz": 0.19491391996081087,
+      "differenz": -0.0009753551928350368,
+      "relativ": -0.005004030461401322,
+      "welch_t": -2.0338117479528526,
+      "n_anylogic": 400,
+      "n_referenz": 400,
+      "bestanden": true
+    },
+    "auslastung_S10": {
+      "anylogic": 0.39917555985086783,
+      "referenz": 0.39941950896477535,
+      "differenz": -0.0002439491139075156,
+      "relativ": -0.0006107591352755616,
+      "welch_t": -0.21123639839133315,
+      "n_anylogic": 400,
+      "n_referenz": 400,
+      "bestanden": true
+    },
+    "auslastung_S11": {
+      "anylogic": 0.967922362651821,
+      "referenz": 0.9680206048231199,
+      "differenz": -9.824217129894564e-05,
+      "relativ": -0.00010148768611893006,
+      "welch_t": -0.8111354720181588,
+      "n_anylogic": 400,
+      "n_referenz": 400,
+      "bestanden": true
+    },
+    "auslastung_personal": {
+      "anylogic": 0.6016256517309811,
+      "referenz": 0.6017309982806622,
+      "differenz": -0.00010534654968108459,
+      "relativ": -0.00017507249914346004,
+      "welch_t": -0.3369072921587064,
+      "n_anylogic": 400,
+      "n_referenz": 400,
+      "bestanden": true
+    },
+    "auslastung_stapler": {
+      "anylogic": 0.9778957847981089,
+      "referenz": 0.9779759258458017,
+      "differenz": -8.01410476928277e-05,
+      "relativ": -8.194582870076048e-05,
+      "welch_t": -0.8223192721859386,
+      "n_anylogic": 400,
+      "n_referenz": 400,
+      "bestanden": true
+    },
+    "auftraege_abgeschlossen": {
+      "anylogic": 41.0,
+      "referenz": 41.0,
+      "differenz": 0.0,
+      "relativ": 0.0,
+      "welch_t": 0.0,
+      "n_anylogic": 400,
+      "n_referenz": 400,
+      "bestanden": true
+    },
+    "kosten_erloes": {
+      "anylogic": 72380.0,
+      "referenz": 72376.0,
+      "differenz": 4.0,
+      "relativ": 5.526693931690063e-05,
+      "welch_t": 0.08811530818553806,
+      "n_anylogic": 400,
+      "n_referenz": 400,
+      "bestanden": true
+    },
+    "kosten_herstellkosten": {
+      "anylogic": 44604.447310955504,
+      "referenz": 44605.82681086537,
+      "differenz": -1.3794999098681728,
+      "relativ": -3.092645083606309e-05,
+      "welch_t": -0.0494645450698228,
+      "n_anylogic": 400,
+      "n_referenz": 400,
+      "bestanden": true
+    },
+    "kosten_personal": {
+      "anylogic": 4320.0,
+      "referenz": 4320.0,
+      "differenz": 0.0,
+      "relativ": 0.0,
+      "welch_t": 0.0,
+      "n_anylogic": 400,
+      "n_referenz": 400,
+      "bestanden": true
+    },
+    "kosten_logistik": {
+      "anylogic": 820.0,
+      "referenz": 820.0,
+      "differenz": 0.0,
+      "relativ": 0.0,
+      "welch_t": 0.0,
+      "n_anylogic": 400,
+      "n_referenz": 400,
+      "bestanden": true
+    },
+    "kosten_schicht_db": {
+      "anylogic": 22635.5526890445,
+      "referenz": 22630.17318913462,
+      "differenz": 5.379499909879087,
+      "relativ": 0.00023771359878332416,
+      "welch_t": 0.2971504157390891,
+      "n_anylogic": 400,
+      "n_referenz": 400,
+      "bestanden": true
+    }
+  },
+  "protokollpruefung": {
+    "run-pvprot1-10-wdh-2af62722/results.csv.protokoll-1.csv": [],
+    "run-pvprot1-10-wdh-2af62722/results.csv.protokoll-10.csv": [],
+    "run-pvprot1-10-wdh-2af62722/results.csv.protokoll-2.csv": [],
+    "run-pvprot1-10-wdh-2af62722/results.csv.protokoll-3.csv": [],
+    "run-pvprot1-10-wdh-2af62722/results.csv.protokoll-4.csv": [],
+    "run-pvprot1-10-wdh-2af62722/results.csv.protokoll-5.csv": [],
+    "run-pvprot1-10-wdh-2af62722/results.csv.protokoll-6.csv": [],
+    "run-pvprot1-10-wdh-2af62722/results.csv.protokoll-7.csv": [],
+    "run-pvprot1-10-wdh-2af62722/results.csv.protokoll-8.csv": [],
+    "run-pvprot1-10-wdh-2af62722/results.csv.protokoll-9.csv": [],
+    "run-einzel1-da254c86/results.csv.protokoll-1.csv": []
+  },
+  "zwillingspruefung": {
+    "run-pvprot1-10-wdh-2af62722/results.csv.protokoll-1.csv": [],
+    "run-pvprot1-10-wdh-2af62722/results.csv.protokoll-10.csv": [],
+    "run-pvprot1-10-wdh-2af62722/results.csv.protokoll-2.csv": [],
+    "run-pvprot1-10-wdh-2af62722/results.csv.protokoll-3.csv": [],
+    "run-pvprot1-10-wdh-2af62722/results.csv.protokoll-4.csv": [],
+    "run-pvprot1-10-wdh-2af62722/results.csv.protokoll-5.csv": [],
+    "run-pvprot1-10-wdh-2af62722/results.csv.protokoll-6.csv": [],
+    "run-pvprot1-10-wdh-2af62722/results.csv.protokoll-7.csv": [],
+    "run-pvprot1-10-wdh-2af62722/results.csv.protokoll-8.csv": [],
+    "run-pvprot1-10-wdh-2af62722/results.csv.protokoll-9.csv": [],
+    "run-einzel1-da254c86/results.csv.protokoll-1.csv": []
+  },
+  "verify_sha256": "5399bb6ea11ee1deca1aea00d278a50df7cbf747773e25e208e8903556dd011c"
+}
