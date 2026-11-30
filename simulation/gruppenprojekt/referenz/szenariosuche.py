@@ -117,7 +117,9 @@ def suche(prozesse: int) -> dict[str, Any]:
                    "regeln": REGELN, "pools": POOLS, "wip_je_typ": WIPS,
                    "top": [{"schluessel": schluessel(kandidaten[i]), "parameter": param_json(kandidaten[i]),
                             "db_mittel_raster": statistics.fmean(werte[i])} for i in rang[:TOP]],
-                   "ist_rang": next(j for j, i in enumerate(rang) if kandidaten[i] == Parameter()) + 1},
+                   "ist_rang": next(j for j, i in enumerate(rang) if kandidaten[i] == Parameter()) + 1,
+                   # Mittel aller Kombinationen in Rasterreihenfolge, für den Abgleich mit AnyLogic (Suche1_Raster)
+                   "mittel_alle": [statistics.fmean(w) for w in werte]},
         "bewertung": {"seeds": [BEWERTUNG_SEEDS.start, BEWERTUNG_SEEDS.stop - 1], "ist": intervall(ist_bew),
                       "top": {k: {"db": intervall(x), "diff_ist": gepaart(x, ist_bew)} for k, x in oben_bew.items()}},
         "sieger_raster": schluessel(sieger),

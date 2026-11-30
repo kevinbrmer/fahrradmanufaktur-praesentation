@@ -1,0 +1,137 @@
+% Pandoc-Vorlage für die Ablaufbeschreibung (LuaLaTeX).
+% Form nach der Leitlinie zur äußeren Form von Abschlussarbeiten, Wirtschaftsinformatik,
+% Fakultät IV der Hochschule Hannover (Stand 2025): Arial 12 pt, 1,5-zeilig, Blocksatz,
+% Ränder 3 / 2,5 / 3 / 2 cm, Überschriften fett 16 / 14 pt, Tabellen- und Abbildungstitel
+% fett 11 pt zentriert darunter, Titelblatt als I gezählt und nicht gedruckt, Vorspann römisch,
+% Text und Nachspann arabisch. Größen in bp (Word-Punkt), nicht in TeX-pt.
+\documentclass[fontsize=12bp,paper=a4,parskip=full,numbers=endperiod,
+  listof=totoc,listof=nochaptergap,open=any,chapterprefix=false,headings=normal]{scrreprt}
+
+\usepackage{fontspec}
+\IfFontExistsTF{Arial}{%
+  \setmainfont{Arial}\setsansfont{Arial}%
+}{%
+  \setmainfont{Liberation Sans}\setsansfont{Liberation Sans}% metrisch gleich zu Arial
+}
+\renewcommand{\familydefault}{\sfdefault}
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+
+\usepackage[ngerman]{babel}
+\usepackage{csquotes}
+\usepackage[onehalfspacing]{setspace}
+\usepackage[left=3cm,right=2.5cm,top=3cm,bottom=2cm,footskip=1cm,includefoot=false]{geometry}
+\usepackage{array,calc,booktabs,longtable,tabularx}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,graphicx}
+\usepackage{enumitem}
+\setlist{itemsep=0.2\baselineskip,topsep=0pt}
+\usepackage[section]{placeins}
+\usepackage{etoolbox}
+
+\definecolor{hshgrau}{RGB}{87,82,80}
+\definecolor{platzhalter}{RGB}{200,90,0}
+\newcommand{\platzhalter}[1]{\textcolor{platzhalter}{[#1]}}
+
+% Abbildungs- und Tabellentitel: Arial fett 11 pt, zentriert, unter dem Objekt
+\usepackage{caption}
+\captionsetup{font={bf},labelfont=bf,justification=centering,
+  format=plain,skip=6pt}
+\DeclareCaptionFont{elf}{\fontsize{11bp}{13bp}\selectfont}
+\captionsetup{font+=elf}
+\captionsetup[table]{position=below}
+\captionsetup{labelformat=simple,labelsep=colon}
+\counterwithout{table}{chapter}
+\counterwithout{figure}{chapter}
+\setlength{\emergencystretch}{3em}
+
+% Tabellen: 10 pt, einzeilig (Leitlinie erlaubt 10/11 pt und 1,0-zeilig)
+\AtBeginEnvironment{longtable}{\fontsize{10bp}{12bp}\selectfont\singlespacing}
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{12pt}
+\renewcommand{\arraystretch}{1.25}
+
+% Überschriften Arial fett, 1. Ordnung 16 pt, weitere 14 pt
+\setkomafont{disposition}{\sffamily\bfseries\color{black}}
+\setkomafont{chapter}{\fontsize{16bp}{19bp}\selectfont}
+\setkomafont{section}{\fontsize{14bp}{17bp}\selectfont}
+\setkomafont{subsection}{\fontsize{14bp}{17bp}\selectfont}
+\setkomafont{subsubsection}{\fontsize{12bp}{14bp}\selectfont}
+\RedeclareSectionCommand[beforeskip=0pt,afterskip=1\baselineskip]{chapter}
+\RedeclareSectionCommand[beforeskip=1\baselineskip,afterskip=0.5\baselineskip]{section}
+\setkomafont{footnote}{\fontsize{10bp}{12bp}\selectfont}
+\setkomafont{pagenumber}{\fontsize{10bp}{12bp}\selectfont}
+\RedeclareSectionCommand[tocnumwidth=2.2em]{chapter}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+
+\usepackage[automark]{scrlayer-scrpage}
+\clearpairofpagestyles
+\ofoot*{\pagemark}
+\ifoot*{\fontsize{10bp}{12bp}\selectfont\color{hshgrau}$kurztitel$}
+\pagestyle{scrheadings}
+\renewcommand*{\chapterpagestyle}{scrheadings}
+
+\usepackage[hidelinks,pdfpagelabels]{hyperref}
+\hypersetup{pdftitle={$title$},pdfauthor={$autor$},pdflang=de-DE}
+\urlstyle{same}
+
+% von Pandoc erwartete Hilfsbefehle
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\usepackage{float}
+\floatplacement{figure}{htbp}
+
+% Anhänge als „Anhang A“ usw.
+\newcommand{\anhangbeginnen}{%
+  \appendix
+  \renewcommand*{\chapterformat}{\appendixname~\thechapter\autodot\enskip}%
+  \renewcommand*{\chaptermarkformat}{\appendixname~\thechapter\autodot\enskip}%
+}
+
+\begin{document}
+
+% ---------- Titelblatt (Seite I, gezählt, ohne Seitenzahl) ----------
+\pagenumbering{Roman}
+\thispagestyle{empty}
+\begin{singlespace}
+\noindent\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}
+  {\fontsize{12bp}{15bp}\selectfont Hochschule Hannover\\
+  $fakultaet$\\[2pt]
+  $abteilung$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\textwidth}\vspace{0pt}\raggedleft
+  \includegraphics[width=\linewidth]{assets/hsh-logo.pdf}
+\end{minipage}
+
+\vspace*{3.2cm}
+{\fontsize{12bp}{15bp}\selectfont $art$\par}
+\vspace{0.6cm}
+{\raggedright\hyphenpenalty=10000\fontsize{22bp}{27bp}\selectfont\bfseries $title$\par}
+\vspace{0.4cm}
+{\fontsize{14bp}{18bp}\selectfont $subtitle$\par}
+
+\vfill
+{\fontsize{12bp}{16bp}\selectfont
+\begin{tabular}{@{}p{3.5cm}>{\raggedright\arraybackslash}p{11cm}@{}}
+Modul & $modul$\\
+Semester & $semester$\\
+Prüfer & $pruefer$\\
+Gruppe & $gruppe$\\
+Verfasser & $verfasser$\\
+Abgabe & $abgabe$\\
+Modellstand & $modellstand$\\
+\end{tabular}\par}
+\end{singlespace}
+\clearpage
+
+% ---------- Vorspann (römisch, ab II) ----------
+\tableofcontents
+\clearpage
+
+$body$
+
+\end{document}

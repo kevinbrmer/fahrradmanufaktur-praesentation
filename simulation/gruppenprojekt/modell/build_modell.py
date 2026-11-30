@@ -26,6 +26,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import math
 import re
 import statistics
 import sys
@@ -34,8 +35,9 @@ from pathlib import Path
 
 from lxml import etree as E
 
-from gruppenprojekt.modell.szenarien import (NAMEN, anylogic_werte, pruefszenarien, sensitivitaet_zeilen, sollkonzept_zeilen,
-                                             voreinstellungen, zusatz_text)
+from gruppenprojekt.modell.szenarien import (NAMEN, REGEL_KURZ, anylogic_werte, gespeichertes_suchergebnis,
+                                             pruefszenarien, sensitivitaet_zeilen, sollkonzept_zeilen, voreinstellungen,
+                                             zusatz_text)
 from gruppenprojekt.referenz.des import Parameter, d, v
 
 HIER: Path = Path(__file__).resolve().parent
@@ -62,6 +64,8 @@ PERSONAL_POOLS: tuple[int, ...] = (2, 3, 4, 5, 6, 7, 8)  # Personal-Sweetspot, s
 KOPFZEILE_ENDE: str = ",materialfaktor,lackfaktor,s3_s6,s10"  # Sensitivitätsspalten (Paket 5)
 IST_SENSITIVITAET: dict[str, str] = {"materialfaktor": "1.0", "lackfaktor": "1.0", "s3s6": '"dreieck"', "s10": '"gamma"'}
 T_975: float = 2.045229642132703  # t-Quantil 97,5 % bei 29 Freiheitsgraden (scipy.stats.t.ppf(0.975, 29))
+T_975_99: float = 1.9842169515864174  # t-Quantil 97,5 % bei 99 Freiheitsgraden (Suche Stufe 2 und 3)
+SUCHE_MAX_NACHBARN: int = 36  # Höchstzahl Einzeländerungen einer Rasterkombination (3 + 2 + 11 + 10 + 3 + 6 + 1 Reserve)
 
 PKG: str = "fahrradmanufaktur"
 PML: str = "com.anylogic.libraries.processmodeling"
@@ -1230,6 +1234,8 @@ def build(wip_default: int = d.WIP_LIMIT) -> E._ElementTree:
         t, text_tpl, "Sensitivitaet", "Sensitivität", "Bedingung · Variante", sensitivitaet_zeilen(),
         "Je Bedingung Ist und Empfehlung. Δ der Empfehlung zum Ist unter derselben Bedingung.",
         "Ist unter derselben Bedingung"))
+    # Suchweg der Empfehlung (U04): alle drei Stufen der Vorauswahl als ein Experiment, im Modell nachrechenbar
+    root.find("Model/Experiments").append(such_experiment(t, text_tpl, gespeichertes_suchergebnis()))
     from gruppenprojekt.modell import halle  # Paket 6: Halle, 3D, Diagramme (nur Darstellung)
     halle.einbauen(t)
     from gruppenprojekt.modell import bordmittel  # Klassencode → Variablen, Collections, Funktionen im Editor
@@ -1461,6 +1467,8 @@ def startbildschirm(exp: E._Element, text_tpl: E._Element, rect_tpl: E._Element)
     epres.append(c)
     t("hinweisVergleich", "Für den Vergleich aller Voreinstellungen mit Konfidenzintervallen das Experiment "
       "„Massnahmenvergleich“ starten.", 290, 590, 11)
+    t("hinweisSuche", "Wie die Empfehlung gefunden wurde: Experiment „Kombinationssuche“ (Ergebnis sofort sichtbar, "
+      "eigener Start dauert mehrere Stunden), danach Sollkonzept.", 40, 630, 11)
 
 
 # ---------------------------------------------------------------------------- Maßnahmenvergleich (Paket 4)
@@ -1553,8 +1561,11 @@ def vergleichsexperiment(t: E._ElementTree, text_tpl: E._Element, personal: bool
 
 
 def tabellen_experiment(t: E._ElementTree, text_tpl: E._Element, name: str, titel: str, kopf: str,
-                        zeilen: list[tuple[str, str, Parameter, str]], beschreibung: str, bezugstext: str) -> E._Element:
+                        zeilen: list[tuple[str, str, Parameter, str]], beschreibung: str, bezugstext: str,
+                        n: int = VERGLEICH_REPLIKATIONEN, erster_start: int = 1, t975: float = T_975) -> E._Element:
     """Paket 5: beliebige Szenariozeilen × N Replikationen, gemeinsame Startwerte, Δ je Zeile zu ihrer Bezugszeile.
+
+    Startwerte erster_start … erster_start + n − 1 (Suche: neue Startwerte je Stufe, damit Auswahl und Bewertung getrennt sind).
 
     Die Parameter stehen als Felder P_<parameter>[zeile] im Experiment, der Ausdruck je Lauf ist P_<parameter>[index / N].
     """
@@ -1563,21 +1574,21 @@ def tabellen_experiment(t: E._ElementTree, text_tpl: E._Element, name: str, tite
     params = main.findall("Variables/Variable[@Class='Parameter']")
     pids = {x.findtext("Name"): x.findtext("Id") for x in params}
     typen = {x.findtext("Name"): x.findtext("Properties/Type") for x in params}
-    n = VERGLEICH_REPLIKATIONEN
     keys = [z[0] for z in zeilen]
     werte = [anylogic_werte(z[2]) for z in zeilen]
     felder = [f"public static final {typen[k]}[] P_{k} = {java_liste([w[k] for w in werte])};" for k in werte[0]]
-    ausdruck = {k: f"P_{k}[index / {n}]" for k in werte[0]} | {"startwert": f"1L + index % {n}", "laufIndex": "index",
-                                                               "protokoll": "0"}
+    ausdruck = {k: f"P_{k}[index / {n}]" for k in werte[0]} | {"startwert": f"{erster_start}L + index % {n}",
+                                                               "laufIndex": "index", "protokoll": "0"}
     pv = _pv_grundgeruest(main, pids, ausdruck, len(zeilen) * n, name)
     code = pv.find("AdditionalClassCode")
-    code.text = E.CDATA(VERGLEICHCODE % {"n": n, "t": T_975, "zeilen": java_liste([java_text(z[1]) for z in zeilen]),
+    code.text = E.CDATA(VERGLEICHCODE % {"n": n, "t": t975, "zeilen": java_liste([java_text(z[1]) for z in zeilen]),
                                          "kopf": kopf, "bezug": "Δ DB zur Bezugszeile (95 % Konfidenz)",
                                          "bezug_liste": java_liste([keys.index(z[3]) for z in zeilen])}
                         + "\n".join(felder) + f"\npublic static final int PRUEF_ANZAHL = {len(zeilen) * n};\n" + EXPORT_CODE)
     settext(pv, "AfterSimulationRunCode", "sammle(root, root.laufIndex);\npruefZeile(root);")
     settext(pv.find("PresentationProperties"), "Title", f"Fahrradmanufaktur : {titel}")
-    beschreibe(pv, f"{len(zeilen)} Zeilen × {n} Replikationen mit gemeinsamen Startwerten 1–{n}. {beschreibung}")
+    beschreibe(pv, f"{len(zeilen)} Zeilen × {n} Replikationen mit gemeinsamen Startwerten {erster_start}–{erster_start + n - 1}. "
+               f"{beschreibung}")
     praes = pv.find("Presentation")
     praes.append(text_shape(text_tpl, "titelVergleich", f"{titel} · {len(zeilen)} Varianten × {n} Schichten, "
                             "gleiche Startwerte für alle", 30, 20, 16, True))
@@ -1650,6 +1661,312 @@ def fuer_lieferung(t: E._ElementTree) -> E._ElementTree:
         if setup is not None:
             pv.remove(setup)
     return lief
+
+
+# ---------------------------------------------------------------------------- Suchweg der Empfehlung (U04)
+SUCHCODE: str = """
+// ===== Kombinationssuche: wie die Empfehlung gefunden wurde (drei Stufen in einem Experiment) =====
+// Stufe 1 Raster: jede Kombination aus Regel × Pool × Zusatzperson S11 × zweiter Kabine × zweitem Stapler
+//   × Puffer 10 × WIP Citybike × WIP Mountainbike × WIP E-Bike, je N1 Schichten (Startwerte 1 bis N1).
+// Stufe 2 Nachbewertung: Ist und die TOP besten aus Stufe 1 auf neuen Startwerten. Trennt Auswahl und Bewertung,
+//   damit kein Glückstreffer gewinnt. Die beste Kombination wird zur Empfehlung.
+// Stufe 3 Nachbarn: jede Kombination, die sich in genau einer Stellgröße von der Empfehlung unterscheidet, auch
+//   außerhalb des Rasters (Zusatzperson oder zweiter Arbeitsplatz an jeder Station), wieder auf neuen Startwerten.
+// Die Läufe laufen nacheinander. Stufe 2 und 3 werden erst festgelegt, wenn die Stufe davor fertig ist.
+public static final String[] REGELN = __REGELN__;
+public static final String[] REGEL_NAME = __REGEL_NAME__;
+public static final String[] STATION = __STATION__;
+public static final java.util.Locale DE = java.util.Locale.GERMANY;   // Tausenderpunkt wie im gespeicherten Ergebnis
+public static final String[] TYP = {"Citybike", "Mountainbike", "E-Bike"};
+public static final int[] POOLS = __POOLS__;
+public static final int[] WIPS = __WIPS__;
+public static final int[] STELLEN = __STELLEN__;        // Anzahl der Werte je Stellgröße im Raster
+public static final int KOMBINATIONEN = __KOMBINATIONEN__;
+public static final int IST = __IST__;                  // Nummer der Ist-Kombination im Raster
+public static final int TOP = __TOP__;
+public static final int N1 = __N1__, START1 = __START1__, N2 = __N2__, START2 = __START2__, N3 = __N3__, START3 = __START3__;
+public static final int MAX_NACHBARN = __MAXNB__;       // Platz für Stufe 3; ungenutzte Zeilen rechnen die Empfehlung
+public static final double T99 = __T99__;              // t-Quantil 97,5 % bei 99 Freiheitsgraden
+public static final int R1 = KOMBINATIONEN * N1, R2 = (TOP + 1) * N2, R3 = (MAX_NACHBARN + 1) * N3;
+public static final int LAEUFE = R1 + R2 + R3;
+
+// Eine Kombination: {Regel, Pool, Zusatzpersonen als Bitmaske S1..S11, zweiter Arbeitsplatz (-1 = keiner),
+//                    zweite Kabine, zweiter Stapler, Puffer 10, WIP Citybike, WIP Mountainbike, WIP E-Bike}
+public static final int REGEL = 0, POOL = 1, ZUSATZ = 2, PLATZ = 3, KABINE = 4, STAPLER = 5, PUFFER = 6, WIP = 7;
+
+/** Wert der Stellgröße k (0 = Regel bis 8 = WIP E-Bike) in Rasterkombination kombi, wie ein Zählwerk. */
+public static int stelle(int kombi, int k) {
+  int teiler = 1;
+  for (int j = k + 1; j < STELLEN.length; j++) teiler *= STELLEN[j];
+  return (kombi / teiler) % STELLEN[k];
+}
+
+public static int[] ausRaster(int kombi) {
+  return new int[] {stelle(kombi, 0), POOLS[stelle(kombi, 1)], stelle(kombi, 2) == 1 ? 1 << 10 : 0, -1,
+      stelle(kombi, 3), stelle(kombi, 4), stelle(kombi, 5),
+      WIPS[stelle(kombi, 6)], WIPS[stelle(kombi, 7)], WIPS[stelle(kombi, 8)]};
+}
+
+/** Lesbarer Name, z. B. „Pool 7 · Absatzgrenze · +S11 · Puffer 10 · WIP 6/3/5“. */
+public static String name(int[] k) {
+  String s = "Pool " + k[POOL] + " · " + REGEL_NAME[k[REGEL]];
+  for (int i = 0; i < 11; i++) if ((k[ZUSATZ] >> i & 1) == 1) s += " · +" + STATION[i];
+  if (k[PLATZ] >= 0) s += " · 2. Platz " + STATION[k[PLATZ]];
+  if (k[KABINE] == 1) s += " · 2. Kabine";
+  if (k[STAPLER] == 1) s += " · 2. Stapler";
+  if (k[PUFFER] == 1) s += " · Puffer 10";
+  return s + " · WIP " + k[WIP] + "/" + k[WIP + 1] + "/" + k[WIP + 2];
+}
+
+/** Text für den Parameter zusatzpersonen, z. B. „S8;S11“. */
+public static String zusatzText(int maske) {
+  String s = "";
+  for (int i = 0; i < 11; i++) if ((maske >> i & 1) == 1) s += (s.isEmpty() ? "" : ";") + STATION[i];
+  return s;
+}
+
+/** Alle Kombinationen, die sich in genau einer Stellgröße von k unterscheiden, mit kurzer Beschreibung. */
+public static java.util.List<Object[]> nachbarn(int[] k) {
+  java.util.List<Object[]> n = new java.util.ArrayList<>();
+  for (int r = 0; r < REGELN.length; r++) if (r != k[REGEL]) n.add(neu(k, REGEL, r, "Regel " + REGEL_NAME[r]));
+  for (int p : new int[] {k[POOL] - 1, k[POOL] + 1}) if (p >= 1) n.add(neu(k, POOL, p, "Pool " + p));
+  for (int i = 0; i < 11; i++) {
+    boolean mit = (k[ZUSATZ] >> i & 1) == 0;
+    n.add(neu(k, ZUSATZ, k[ZUSATZ] ^ (1 << i), (mit ? "mit" : "ohne") + " Zusatzperson " + STATION[i]));
+  }
+  for (int i = 0; i < 10; i++) if (i != k[PLATZ]) n.add(neu(k, PLATZ, i, "zweiter Arbeitsplatz " + STATION[i]));
+  if (k[PLATZ] >= 0) n.add(neu(k, PLATZ, -1, "zweiter Arbeitsplatz keiner"));
+  n.add(neu(k, KABINE, 1 - k[KABINE], k[KABINE] == 0 ? "mit zweiter Kabine" : "ohne zweite Kabine"));
+  n.add(neu(k, STAPLER, 1 - k[STAPLER], k[STAPLER] == 0 ? "mit zweitem Stapler" : "ohne zweiten Stapler"));
+  n.add(neu(k, PUFFER, 1 - k[PUFFER], k[PUFFER] == 0 ? "mit Puffer 10" : "ohne Puffer 10"));
+  for (int t = 0; t < 3; t++)
+    for (int w : new int[] {k[WIP + t] - 1, k[WIP + t] + 1})
+      if (w >= 3 && w <= 6) n.add(neu(k, WIP + t, w, "WIP " + TYP[t] + " " + w));
+  return n;
+}
+
+private static Object[] neu(int[] k, int feld, int wert, String text) {
+  int[] x = k.clone();
+  x[feld] = wert;
+  return new Object[] {x, text};
+}
+
+// ---------- Rohdaten dieses Laufs
+public double[] summe1 = new double[KOMBINATIONEN];
+public double[][] db2 = new double[TOP + 1][N2];
+public double[][] db3 = new double[MAX_NACHBARN + 1][N3];
+public int fertig = 0;
+private int[] rang1 = null;          // Kombinationsnummern nach Schicht-DB in Stufe 1, absteigend
+private int sieger2 = -1;            // Zeile in Stufe 2 mit dem höchsten Schicht-DB
+private java.util.List<Object[]> nb3 = null;
+
+public int stufe(int index) { return index < R1 ? 1 : index < R1 + R2 ? 2 : 3; }
+
+/** Kombination für Lauf index. Stufe 2 und 3 hängen vom Ergebnis der Stufe davor ab. */
+public int[] kombination(int index) {
+  if (index < R1) return ausRaster(index / N1);
+  if (index < R1 + R2) { int z = (index - R1) / N2; return z == 0 ? ausRaster(IST) : ausRaster(rang1()[z - 1]); }
+  int z = (index - R1 - R2) / N3;
+  java.util.List<Object[]> nb = nachbarn3();
+  return z >= 1 && z <= nb.size() ? (int[]) nb.get(z - 1)[0] : empfehlung();
+}
+
+public long startwert(int index) {
+  return index < R1 ? START1 + index % N1 : index < R1 + R2 ? START2 + (index - R1) % N2 : START3 + (index - R1 - R2) % N3;
+}
+
+public void sammle(Main m, int index) {
+  if (index < R1) summe1[index / N1] += m.schichtDB;
+  else if (index < R1 + R2) db2[(index - R1) / N2][(index - R1) % N2] = m.schichtDB;
+  else db3[(index - R1 - R2) / N3][(index - R1 - R2) % N3] = m.schichtDB;
+  fertig = Math.max(fertig, index + 1);
+}
+
+public int[] rang1() {
+  if (rang1 == null) {
+    if (fertig < R1) throw new IllegalStateException("Stufe 1 ist noch nicht fertig");
+    Integer[] r = new Integer[KOMBINATIONEN];
+    for (int i = 0; i < KOMBINATIONEN; i++) r[i] = i;
+    java.util.Arrays.sort(r, (a, b) -> Double.compare(summe1[b], summe1[a]));   // stabil: bei Gleichstand frühere zuerst
+    rang1 = new int[KOMBINATIONEN];
+    for (int i = 0; i < KOMBINATIONEN; i++) rang1[i] = r[i];
+  }
+  return rang1;
+}
+
+public int sieger2() {
+  if (sieger2 < 0) {
+    if (fertig < R1 + R2) throw new IllegalStateException("Stufe 2 ist noch nicht fertig");
+    sieger2 = 1;
+    for (int z = 2; z <= TOP; z++) if (mittel(db2[z]) > mittel(db2[sieger2])) sieger2 = z;
+  }
+  return sieger2;
+}
+
+public int[] empfehlung() { return ausRaster(rang1()[sieger2() - 1]); }
+
+public java.util.List<Object[]> nachbarn3() {
+  if (nb3 == null) {
+    nb3 = nachbarn(empfehlung());
+    if (nb3.size() > MAX_NACHBARN) throw new IllegalStateException("Mehr Nachbarn als vorgesehen: " + nb3.size());
+  }
+  return nb3;
+}
+
+public static double mittel(double[] x) { double s = 0; for (double v : x) s += v; return s / x.length; }
+
+public static double halb(double[] x) {
+  double m = mittel(x), q = 0;
+  for (double v : x) q += (v - m) * (v - m);
+  return T99 * Math.sqrt(q / (x.length - 1)) / Math.sqrt(x.length);
+}
+
+public static double[] minus(double[] a, double[] b) {
+  double[] d = new double[a.length];
+  for (int i = 0; i < a.length; i++) d[i] = a[i] - b[i];
+  return d;
+}
+
+// ---------- Auswertung je Stufe, gleich aufgebaut für das gespeicherte Ergebnis und für diesen Lauf
+public String[][] tab1 = null, tab2 = null, tab3 = null;
+public String fazit1 = null, fazit2 = null, fazit3 = null;
+
+public void werteAus() {
+  if (tab1 == null && fertig >= R1) {
+    int[] r = rang1();
+    tab1 = new String[TOP][];
+    for (int i = 0; i < TOP; i++)
+      tab1[i] = new String[] {String.valueOf(i + 1), name(ausRaster(r[i])), String.format(DE, "%,.0f", summe1[r[i]] / N1)};
+    int istRang = 0;
+    while (r[istRang] != IST) istRang++;
+    fazit1 = String.format(DE, "Ist-Zustand auf Rang %,d von %,d (%,.0f €). Spannweite aller Kombinationen: %,.0f € bis %,.0f €.",
+        istRang + 1, KOMBINATIONEN, summe1[IST] / N1, summe1[r[KOMBINATIONEN - 1]] / N1, summe1[r[0]] / N1);
+  }
+  if (tab2 == null && fertig >= R1 + R2) {
+    tab2 = new String[TOP + 1][];
+    for (int z = 0; z <= TOP; z++) {
+      double[] d = minus(db2[z], db2[0]);
+      tab2[z] = new String[] {z == 0 ? "Ist-Zustand" : z + ". " + name(kombination(R1 + z * N2)),
+          String.format(DE, "%,.0f ± %,.0f", mittel(db2[z]), halb(db2[z])),
+          z == 0 ? "—" : String.format(DE, "%+,.0f ± %,.0f", mittel(d), halb(d))};
+    }
+    fazit2 = "Empfehlung: " + name(empfehlung()) + String.format(DE, ", %,.0f € je Schicht.", mittel(db2[sieger2()]));
+  }
+  if (tab3 == null && fertig >= LAEUFE) {
+    java.util.List<Object[]> nb = nachbarn3();
+    tab3 = new String[nb.size()][];
+    int besser = 0;
+    for (int z = 1; z <= nb.size(); z++) {
+      double[] d = minus(db3[z], db3[0]);
+      boolean gesichert = mittel(d) - halb(d) > 0;
+      if (gesichert) besser++;
+      tab3[z - 1] = new String[] {(String) nb.get(z - 1)[1], String.format(DE, "%+,.0f ± %,.0f", mittel(d), halb(d)),
+          gesichert ? "gesichert besser" : mittel(d) + halb(d) < 0 ? "gesichert schlechter" : "nicht unterscheidbar"};
+    }
+    fazit3 = besser == 0 ? String.format(DE, "Keine der %d Einzeländerungen ist gesichert besser. Die Empfehlung ist bestätigt.", nb.size())
+        : besser + " Einzeländerung(en) gesichert besser. Die Suche müsste von dort aus weiterlaufen.";
+  }
+}
+
+/** Spalte k der Tabelle einer Stufe: dieses Laufs, sobald die Stufe fertig ist, sonst das gespeicherte Ergebnis. */
+public String spalte(int stufe, int k) {
+  werteAus();
+  String[][] t = stufe == 1 ? (tab1 != null ? tab1 : G_TAB1) : stufe == 2 ? (tab2 != null ? tab2 : G_TAB2) : (tab3 != null ? tab3 : G_TAB3);
+  String[] kopf = new String[][] {{"Rang", "Kombination", "Schicht-DB € (Mittel)"},
+      {"Kombination (Rang aus Stufe 1)", "Schicht-DB € ± 95 %", "Δ zum Ist €"},
+      {"Empfehlung, geändert in", "Δ zur Empfehlung €", "Urteil"}}[stufe - 1];
+  StringBuilder b = new StringBuilder(kopf[k]);
+  for (String[] z : t) b.append("\\n").append(z[k]);
+  return b.toString();
+}
+
+public String fazit(int stufe) {
+  werteAus();
+  return stufe == 1 ? (fazit1 != null ? fazit1 : G_FAZIT1) : stufe == 2 ? (fazit2 != null ? fazit2 : G_FAZIT2)
+      : (fazit3 != null ? fazit3 : G_FAZIT3);
+}
+
+public String herkunft(int stufe) {
+  werteAus();
+  boolean live = stufe == 1 ? tab1 != null : stufe == 2 ? tab2 != null : tab3 != null;
+  return live ? "aus diesem Lauf" : "gespeichertes Ergebnis unseres Laufs (" + G_DATUM + ")";
+}
+
+public String fortschritt() {
+  if (fertig == 0) return "Noch nicht gestartet. Angezeigt wird das gespeicherte Ergebnis unseres Laufs.";
+  if (fertig >= LAEUFE) return String.format(DE, "Fertig: %,d Schichten gerechnet.", LAEUFE);
+  return String.format(DE, "Stufe %d läuft · %,d von %,d Schichten (%.1f %%)", stufe(fertig), fertig, LAEUFE, 100.0 * fertig / LAEUFE);
+}
+"""
+
+def _java_tabelle(zeilen: list[list[str]]) -> str:
+    return "{" + ", ".join("{" + ", ".join(java_text(x) for x in z) + "}" for z in zeilen) + "}"
+
+
+def such_experiment(t: E._ElementTree, text_tpl: E._Element, gespeichert: dict[str, object]) -> E._Element:
+    """Kombinationssuche (U04): die drei Stufen der Suche in einem Experiment, mit gespeichertem Ergebnis unseres Laufs."""
+    from gruppenprojekt.referenz import szenariosuche as su
+    root = t.getroot()
+    main = root.xpath("//ActiveObjectClass[Name='Main']")[0]
+    pids = {p.findtext("Name"): p.findtext("Id") for p in main.findall("Variables/Variable[@Class='Parameter']")}
+    stellen = [len(su.REGELN), len(su.POOLS), 2, 2, 2, 2, len(su.WIPS), len(su.WIPS), len(su.WIPS)]
+    anzahl = math.prod(stellen)
+    assert anzahl == len(su.raster())
+    k = "kombination(index)"
+    ausdruck = {"regel": f"REGELN[{k}[REGEL]]", "pool": f"{k}[POOL]", "zusatzpersonen": f"zusatzText({k}[ZUSATZ])",
+                "zweiterArbeitsplatz": f'{k}[PLATZ] < 0 ? "" : STATION[{k}[PLATZ]]',
+                "zweiteKabine": f"{k}[KABINE] == 1", "zweiterStapler": f"{k}[STAPLER] == 1", "puffer10": f"{k}[PUFFER] == 1",
+                "wipCity": f"{k}[WIP]", "wipMtb": f"{k}[WIP + 1]", "wipEbike": f"{k}[WIP + 2]"} | IST_SENSITIVITAET | {
+                    "startwert": "startwert(index)", "laufIndex": "index", "protokoll": "0"}
+    werte = {"__REGELN__": java_liste([java_text(r) for r in su.REGELN]),
+             "__REGEL_NAME__": java_liste([java_text(REGEL_KURZ[r]) for r in su.REGELN]),
+             "__STATION__": java_liste([java_text(s) for s in d.STATIONEN]),
+             "__POOLS__": java_liste(list(su.POOLS)), "__WIPS__": java_liste(list(su.WIPS)),
+             "__STELLEN__": java_liste(stellen), "__KOMBINATIONEN__": str(anzahl),
+             "__IST__": str(su.raster().index(Parameter())), "__TOP__": str(su.TOP),
+             "__N1__": str(len(su.RASTER_SEEDS)), "__START1__": str(su.RASTER_SEEDS.start),
+             "__N2__": str(len(su.BEWERTUNG_SEEDS)), "__START2__": str(su.BEWERTUNG_SEEDS.start),
+             "__N3__": str(len(su.NACHBAR_SEEDS)), "__START3__": str(su.NACHBAR_SEEDS.start),
+             "__MAXNB__": str(SUCHE_MAX_NACHBARN), "__T99__": repr(T_975_99)}
+    code = SUCHCODE
+    for a, b in werte.items():
+        code = code.replace(a, b)
+    laeufe = anzahl * len(su.RASTER_SEEDS) + (su.TOP + 1) * len(su.BEWERTUNG_SEEDS) + (SUCHE_MAX_NACHBARN + 1) * len(su.NACHBAR_SEEDS)
+    code += ("\n// ---------- Gespeichertes Ergebnis unseres Laufs (angezeigt, bis dieser Lauf die Stufe fertig hat)\n"
+             f"public static final String G_DATUM = {java_text(str(gespeichert['datum']))};\n"
+             + "".join(f"public static final String[][] G_TAB{i} = {_java_tabelle(gespeichert[f'tab{i}'])};\n"  # type: ignore[arg-type]
+                       f"public static final String G_FAZIT{i} = {java_text(str(gespeichert[f'fazit{i}']))};\n" for i in (1, 2, 3))
+             + f"public static final int PRUEF_ANZAHL = {laeufe};\n")
+    pv = _pv_grundgeruest(main, pids, ausdruck, laeufe, "Kombinationssuche")
+    pv.find("AdditionalClassCode").text = E.CDATA(code + EXPORT_CODE)
+    settext(pv, "AfterSimulationRunCode", "sammle(root, root.laufIndex);\npruefZeile(root);")
+    settext(pv.find("PresentationProperties"), "Title", "Fahrradmanufaktur : Kombinationssuche")
+    stunden = f'{float(gespeichert["stunden"]):.1f}'.replace(".", ",")  # type: ignore[arg-type]
+    beschreibe(pv, f"Wie die Empfehlung gefunden wurde, in drei Stufen: alle {anzahl:,} Kombinationen".replace(",", ".")
+               + f" × {len(su.RASTER_SEEDS)} Schichten, dann die {su.TOP} besten auf neuen Startwerten, dann alle "
+               "Einzeländerungen der besten. ACHTUNG: rechnet "
+               + f"{laeufe:,}".replace(",", ".") + f" Schichten, Dauer auf unserem Rechner rund {stunden} Stunden, auf "
+               "langsameren Rechnern deutlich länger. Vor dem Start ist das "
+               "gespeicherte Ergebnis unseres Laufs zu sehen.")
+    praes = pv.find("Presentation")
+    praes.append(text_shape(text_tpl, "titelSuche", "Kombinationssuche · wie die Empfehlung gefunden wurde", 30, 15, 18, True))
+    praes.append(text_shape(text_tpl, "warnungSuche",
+                            f"Achtung: Ein Start rechnet {laeufe:,} Schichten. ".replace(",", ".")
+                            + f"Dauer auf unserem Rechner rund {stunden} Stunden, auf langsameren Rechnern länger. "
+                            + "Zum Ansehen genügt das gespeicherte Ergebnis unten.", 30, 42, 13, True, color="-3407872"))
+    praes.append(text_shape(text_tpl, "fortschrittSuche", "", 30, 64, 12, False, code="fortschritt()"))
+    stufen = [(1, f"Stufe 1 · Raster: {anzahl:,} Kombinationen × {len(su.RASTER_SEEDS)} Schichten".replace(",", "."), (30, 65, 345)),
+              (2, f"Stufe 2 · die {su.TOP} besten auf {len(su.BEWERTUNG_SEEDS)} neuen Schichten", (495, 815, 925)),
+              (3, f"Stufe 3 · jede Einzeländerung, {len(su.NACHBAR_SEEDS)} neue Schichten", (1050, 1200, 1320))]
+    y_fazit = 140 + 13.5 * (SUCHE_MAX_NACHBARN + 3)
+    for st, titel, xs in stufen:
+        praes.append(text_shape(text_tpl, f"stufe{st}Titel", titel, xs[0], 100, 13, True))
+        praes.append(text_shape(text_tpl, f"stufe{st}Herkunft", "", xs[0], 118, 11, False, code=f"herkunft({st})"))
+        for i, x in enumerate(xs):
+            praes.append(text_shape(text_tpl, f"stufe{st}Spalte{i}", "", x, 140, 11, False, code=f"spalte({st}, {i})"))
+        praes.append(text_shape(text_tpl, f"stufe{st}Fazit", "", 30, y_fazit + 20 * (st - 1), 12, True,
+                                code=f'"Stufe {st}: " + fazit({st})'))
+    return pv
 
 
 # ---------------------------------------------------------------------------- Prüffassungen

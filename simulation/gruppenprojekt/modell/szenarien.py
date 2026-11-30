@@ -130,3 +130,52 @@ def sensitivitaet_zeilen() -> list[Zeile]:
         z.append((f"ist@{k}", f"{name} · Ist", replace(Parameter(), **kw), f"ist@{k}"))  # type: ignore[arg-type]
         z.append((f"empfehlung@{k}", f"{name} · Empfehlung", replace(EMPFEHLUNG, **kw), f"ist@{k}"))  # type: ignore[arg-type]
     return z
+
+
+# ---------------------------------------------------------------------------- Suchweg der Empfehlung (U04)
+# Hilfen für das Experiment Kombinationssuche und seine Auswertung (suche_auswerten.py).
+from pathlib import Path  # noqa: E402
+
+REGEL_KURZ: dict[str, str] = {"fifo": "FIFO", "kuerzeste": "kürzeste", "db_lackminute": "DB/Lackminute", "absatz": "Absatzgrenze"}
+
+
+def kurzname(p: Parameter) -> str:
+    """Lesbarer Name einer Kombination, z. B. „Pool 7 · Absatzgrenze · S11 · Puffer 10 · WIP 6/3/5“."""
+    teile = [f"Pool {p.pool}", REGEL_KURZ[p.prioritaet]]
+    teile += [f"+{s}" for s in d.STATIONEN if s in p.zusatzpersonen]
+    teile += [f"2. Platz {p.zweiter_arbeitsplatz}"] if p.zweiter_arbeitsplatz else []
+    teile += ["2. Kabine"] * p.zweite_kabine + ["2. Stapler"] * p.zweiter_stapler + ["Puffer 10"] * p.puffer_10
+    teile.append("WIP " + "/".join(map(str, p.wip)))
+    return " · ".join(teile)
+
+
+def aenderung(von: Parameter, nach: Parameter) -> str:
+    """Die eine Stellgröße, in der sich ein Nachbar von der Empfehlung unterscheidet."""
+    if nach.prioritaet != von.prioritaet:
+        return f"Regel {REGEL_KURZ[nach.prioritaet]}"
+    if nach.pool != von.pool:
+        return f"Pool {nach.pool}"
+    if nach.zusatzpersonen != von.zusatzpersonen:
+        (s,) = nach.zusatzpersonen ^ von.zusatzpersonen
+        return f"{'mit' if s in nach.zusatzpersonen else 'ohne'} Zusatzperson {s}"
+    if nach.zweiter_arbeitsplatz != von.zweiter_arbeitsplatz:
+        return f"zweiter Arbeitsplatz {nach.zweiter_arbeitsplatz or 'keiner'}"
+    for feld, mit, ohne in (("zweite_kabine", "mit zweiter Kabine", "ohne zweite Kabine"),
+                            ("zweiter_stapler", "mit zweitem Stapler", "ohne zweiten Stapler"),
+                            ("puffer_10", "mit Puffer 10", "ohne Puffer 10")):
+        if getattr(nach, feld) != getattr(von, feld):
+            return mit if getattr(nach, feld) else ohne
+    i = next(i for i in range(3) if nach.wip[i] != von.wip[i])
+    return f"WIP {('Citybike', 'Mountainbike', 'E-Bike')[i]} {nach.wip[i]}"
+
+
+# Gespeichertes Ergebnis der Kombinationssuche in AnyLogic (erzeugt von modell/suche_auswerten.py aus unserem Lauf).
+GESPEICHERT: Path = Path(__file__).resolve().parent / "ergebnisse/suche-anylogic/gespeichert.json"
+
+
+def gespeichertes_suchergebnis() -> dict[str, object]:
+    """Tabellen und Fazit je Stufe, die das Experiment Kombinationssuche vor einem eigenen Start anzeigt."""
+    import json
+    if not GESPEICHERT.is_file():
+        raise FileNotFoundError(f"{GESPEICHERT} fehlt: erst den Lauf der Kombinationssuche auswerten (suche_auswerten.py)")
+    return json.loads(GESPEICHERT.read_text(encoding="utf-8"))
