@@ -80,3 +80,13 @@ def test_auswahlwerte_entsprechen_den_gueltigen_werten_im_modell(baum: E._Elemen
     for param, konst in (("regel", "REGELN"), ("s3s6", "S3S6_VERTEILUNGEN"), ("s10", "S10_VERTEILUNGEN")):
         gueltig = re.search(rf"{konst} = \{{(.*?)\}};", code).group(1).split(", ")
         assert [c for _, c in bm.EDITOR[param][1]] == gueltig, param
+
+
+def test_klassencode_enthaelt_nur_noch_pruefung_und_halle(baum: E._ElementTree) -> None:
+    code = main_von(baum).findtext("AdditionalClassCode")
+    abschnitte = re.findall(r"^// -{5,} (.*?) -{5,}$", code, re.M)
+    assert abschnitte == ["Ereignisprotokoll zur Kontrolle (nur wenn Parameter protokoll = 1)",
+                          "Ergebniszeile für die Experimente (nur Ausgabe, ändert am Ablauf nichts)",
+                          "Halle (nur Animation, keine Fachlogik)"]
+    for n in ("anfordern", "personalVerteilen", "waehleLack", "beginnen", "ziehBearbeitungszeit", "schichtAbschliessen"):
+        assert not re.search(rf"public \S+ {n}\(", code), n

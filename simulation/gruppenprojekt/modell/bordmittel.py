@@ -176,13 +176,13 @@ BEREICHE: list[Bereich] = [
         "STATION_NAME", "SKU_NAME", "MENGE", "WEGEZEIT", "MATERIAL_EUR", "PREIS", "SCHICHT_MIN", "PUFFER_ZYKLEN",
         "BESTELLPUNKT_ZYKLEN", "ABSATZGRENZE", "STAPLER_AUFTRAG_MIN", "MASCHINE_EUR_H", "GEMEINKOSTENFAKTOR",
         "PERSONAL_EUR_H", "LOGISTIK_EUR_AUFTRAG", "ZUSATZPERSON_FAKTOR", "S10_MESSREIHE", "MASSNAHME_EUR",
-        "LACK_MITTEL", "MITTEL_SUMME", "MITTEL_AUF_ROUTE"], -2200),
+        "LACK_MITTEL", "MITTEL_SUMME", "MITTEL_AUF_ROUTE"], -3100),
     Bereich(7, "Maßnahmen, Voreinstellungen und Eingabeprüfung", [
         "REGELN", "REGEL_NAME", "S3S6_VERTEILUNGEN", "S10_VERTEILUNGEN",
         "VORGABE_NAME", "VORGABE_KUERZEL", "VORGABE_POOL", "VORGABE_WIP", "VORGABE_REGEL", "VORGABE_ZUSATZ",
         "VORGABE_ZWEITER", "VORGABE_KABINE", "VORGABE_STAPLER", "VORGABE_PUFFER",
         "stationIndex", "zusatzStationen", "zusatzText", "pruefeEingaben", "pruefeSensitivitaet", "massnahmenKosten"],
-        -1900),
+        -2800),
     Bereich(9, "Zustand und Kennzahlen (Variablen und Collections)", [
         "bestand", "auftragOffen", "kapazitaet", "bedarf", "pufferZyklen", "staplerZahl", "personFrei", "reserviert",
         "inBearbeitung", "anfragen", "schlange", "lackGestartet", "deckung", "gestartet", "maxWip",
@@ -190,11 +190,16 @@ BEREICHE: list[Bereich] = [
         "personalBelegtMin", "staplerBelegtMin", "auftraegeAbgeschlossen", "maxPersonal", "fertigBearbeitung",
         "fertigDurchlauf", "schichtAbgeschlossen", "zeitSchichtende", "verkauft", "erloes", "herstellkosten",
         "personalkosten", "logistikkosten", "zusatzkosten", "schichtDB", "engineAuslastungPersonal",
-        "engineAuslastungStapler", "protokollText"], -1600),
+        "engineAuslastungStapler", "protokollText"], -2500),
     Bereich(4, "Modul 1: Einsteuerung und WIP", [
-        "wipLimit", "wipBereich", "startSchicht", "einsteuerung", "neuesFahrrad", "imLager"], -1300),
+        "wipLimit", "wipBereich", "startSchicht", "einsteuerung", "neuesFahrrad", "imLager"], -2200),
+    Bereich(1, "Modul 1 und 3: Stationen, Personal, Lackierwahl", [
+        "warteschlange", "ankunft", "anfordern", "personalVerteilen", "waehleLack", "beginnen", "arbeitsende",
+        "personFreigegeben"], -1900),
+    Bereich(3, "Bearbeitungszeiten und Zufall", ["ziehBearbeitungszeit", "mischeStartwert"], -1600),
     Bereich(5, "Modul 2: Material und Logistik", ["bestellen", "staplerStart", "auffuellen", "auftragAbschliessen"],
-            -1000),
+            -1300),
+    Bereich(6, "Modul 4: Bewertung am Schichtende", ["schichtAbschliessen", "mittel"], -1000),
     Bereich(11, "Modul 4: Werte für die Diagramme", [
         "durchlaufBisher", "auslastungBisher", "kostenBisher", "dbBisher", "abgleich", "ERWARTUNG", "SKU_ANZEIGE"],
         -700),
@@ -265,6 +270,21 @@ BESCHREIBUNG: dict[str, str] = {
     "engineAuslastungPersonal": "Auslastung des Personalpools laut AnyLogic (utilization), nur zum Gegenprüfen.",
     "engineAuslastungStapler": "Auslastung des Staplerpools laut AnyLogic (utilization), nur zum Gegenprüfen.",
     "protokollText": "Ereignisprotokoll als CSV-Text, nur gefüllt wenn Parameter protokoll = 1. Ändert am Ablauf nichts.",
+    # #1 Stationssteuerung (Entscheidung U02: Fahrrad wird erst beim Arbeitsbeginn gewählt)
+    "warteschlange": "Liefert den Warteblock warte<S> der Station s (0 = S1 bis 10 = S11).",
+    "ankunft": "Fahrrad kommt an einer Station an: hinten in die Warteschlange (R8), dann Personal anfordern, falls möglich.",
+    "anfordern": "Station meldet Personalbedarf an, je freiem Platz mit ausreichend Material (R7, A10). Danach Personal verteilen.",
+    "personalVerteilen": "Freie Personen in Reihenfolge der Anforderungen vergeben (A11). Eine Anforderung über zwei Personen (M1) wartet, bis zwei frei sind.",
+    "waehleLack": "Lackiererei S11: wählt beim Arbeitsbeginn das nächste Fahrrad nach Parameter regel (M7), bei Gleichstand FIFO. Begründung U02.",
+    "beginnen": "Person ist zugeteilt: Fahrrad wählen (S11 über waehleLack), Material entnehmen (R17), Zeit ziehen, Bestellpunkt prüfen (R18), Fahrrad freigeben.",
+    "arbeitsende": "Bearbeitung beendet: Station zählt das Fahrrad aus und bucht die Auslastung (N01).",
+    "personFreigegeben": "Personen gehen zurück in den Pool (R14). Danach wartende Anforderungen bedienen und für diese Station neu anfordern.",
+    # #3 Bearbeitungszeiten und Zufall
+    "ziehBearbeitungszeit": "Zieht die Bearbeitungszeit für Station s und Typ sku aus der Verteilung des Datenblatts (R9–R12), mit Sensitivitätsvarianten (A1, A2).",
+    "mischeStartwert": "Mischt den Startwert (SplitMix64), damit Startwerte 1, 2, 3 … unabhängige Zufallsfolgen liefern (E5).",
+    # #6 Bewertung
+    "schichtAbschliessen": "Abrechnung bei Minute 720 (R22–R27): Absatz, Erlös, alle Kostenarten und Deckungsbeitrag der Schicht.",
+    "mittel": "Mittelwert einer Liste, 0 bei leerer Liste. Für Durchlauf- und Bearbeitungszeiten.",
     # #4 Einsteuerung und WIP
     "wipLimit": "Gibt das WIP-Limit des Typs zurück (Parameter wipCity, wipMtb, wipEbike).",
     "startSchicht": "Schichtbeginn (R2): Maßnahmen übernehmen, Eingaben prüfen, Puffer füllen, Linie bis zum WIP-Limit füllen.",
@@ -430,8 +450,10 @@ def ueberfuehren(main: E._Element, bereiche: list[Bereich] = BEREICHE) -> dict[s
                 variablen.append(variable(v, g.text, g.kommentar, n, b.x, y))
             angelegt[b.titel].append(n)
             y += ABSTAND
-    hinweis = ("\n// Konstanten, Zustandsvariablen und die Funktionen der Bereiche #4, #5, #7, #8, #9 und #11 stehen\n"
-               "// als eigene Elemente im Editor links neben dem Flussdiagramm (Variablen, Collections, Funktionen).\n")
+    nummern = ", ".join(f"#{b.nummer}" for b in sorted(bereiche, key=lambda b: b.nummer))
+    hinweis = (f"\n// Konstanten, Zustandsvariablen und Funktionen der Bereiche {nummern} stehen als eigene Elemente\n"
+               "// im Editor links neben dem Flussdiagramm (Variablen, Collections, Funktionen). Hier im Klassencode\n"
+               "// bleiben nur Kontrollprotokoll, Ergebniszeile für die Experimente und die Animation der Halle.\n")
     ac.text = E.CDATA(_zusammensetzen(bleibt) + hinweis)
     return angelegt
 

@@ -716,6 +716,7 @@ public double mittel(java.util.List<Double> x) {{
   double s = 0; for (double w : x) s += w; return x.isEmpty() ? Double.NaN : s / x.size();
 }}
 
+// ---------- Ergebniszeile für die Experimente (nur Ausgabe, ändert am Ablauf nichts) ----------
 /** Eine Ergebniszeile für die Experimente. */
 public static final String KOPFZEILE = "lauf_index,startwert,pool,zeit_min"
   + ",produziert_city,produziert_mtb,produziert_ebike,durchlaufzeit_city,durchlaufzeit_mtb,durchlaufzeit_ebike"

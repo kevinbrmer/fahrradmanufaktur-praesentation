@@ -1,0 +1,209 @@
+[
+ {
+  "datei": "run-sollkonzept",
+  "variante": "pool 7 absatz zp=S11 kab=false stap=false p10=true wip=635 mat=1.0 lack=1.0 s3s6=dreieck",
+  "db_v011": 32567,
+  "db_v012": 32489,
+  "diff": -79,
+  "ki95": 78,
+  "signifikant": true
+ },
+ {
+  "datei": "run-sollkonzept",
+  "variante": "pool 7 absatz zp=S11 kab=false stap=false p10=false wip=635 mat=1.0 lack=1.0 s3s6=dreieck",
+  "db_v011": 26641,
+  "db_v012": 26518,
+  "diff": -124,
+  "ki95": 190,
+  "signifikant": false
+ },
+ {
+  "datei": "run-sollkonzept",
+  "variante": "pool 7 absatz zp=S11 kab=false stap=false p10=true wip=333 mat=1.0 lack=1.0 s3s6=dreieck",
+  "db_v011": 29933,
+  "db_v012": 29955,
+  "diff": 22,
+  "ki95": 85,
+  "signifikant": false
+ },
+ {
+  "datei": "run-sollkonzept",
+  "variante": "pool 7 kuerzeste zp=S11 kab=false stap=false p10=true wip=635 mat=1.0 lack=1.0 s3s6=dreieck",
+  "db_v011": 13053,
+  "db_v012": 13013,
+  "diff": -39,
+  "ki95": 78,
+  "signifikant": false
+ },
+ {
+  "datei": "run-sollkonzept",
+  "variante": "pool 7 db_lackminute zp=S11 kab=false stap=false p10=true wip=635 mat=1.0 lack=1.0 s3s6=dreieck",
+  "db_v011": 28143,
+  "db_v012": 28272,
+  "diff": 129,
+  "ki95": 110,
+  "signifikant": true
+ },
+ {
+  "datei": "run-sollkonzept",
+  "variante": "pool 4 absatz zp=S11 kab=false stap=false p10=true wip=635 mat=1.0 lack=1.0 s3s6=dreieck",
+  "db_v011": 21321,
+  "db_v012": 20857,
+  "diff": -464,
+  "ki95": 206,
+  "signifikant": true
+ },
+ {
+  "datei": "run-sollkonzept",
+  "variante": "pool 5 absatz zp=S11 kab=false stap=false p10=true wip=635 mat=1.0 lack=1.0 s3s6=dreieck",
+  "db_v011": 26677,
+  "db_v012": 26606,
+  "diff": -72,
+  "ki95": 205,
+  "signifikant": false
+ },
+ {
+  "datei": "run-sollkonzept",
+  "variante": "pool 6 absatz zp=S11 kab=false stap=false p10=true wip=635 mat=1.0 lack=1.0 s3s6=dreieck",
+  "db_v011": 31295,
+  "db_v012": 31045,
+  "diff": -250,
+  "ki95": 217,
+  "signifikant": true
+ },
+ {
+  "datei": "run-sollkonzept",
+  "variante": "pool 7 absatz zp=S11 kab=true stap=false p10=true wip=635 mat=1.0 lack=1.0 s3s6=dreieck",
+  "db_v011": 26502,
+  "db_v012": 25644,
+  "diff": -858,
+  "ki95": 239,
+  "signifikant": true
+ },
+ {
+  "datei": "run-sollkonzept",
+  "variante": "pool 7 absatz zp=S11 kab=false stap=true p10=true wip=635 mat=1.0 lack=1.0 s3s6=dreieck",
+  "db_v011": 30042,
+  "db_v012": 29974,
+  "diff": -68,
+  "ki95": 76,
+  "signifikant": false
+ },
+ {
+  "datei": "run-sensitivitaet",
+  "variante": "pool 7 absatz zp=S11 kab=false stap=false p10=true wip=635 mat=0.8 lack=1.0 s3s6=dreieck",
+  "db_v011": 45635,
+  "db_v012": 45649,
+  "diff": 14,
+  "ki95": 64,
+  "signifikant": false
+ },
+ {
+  "datei": "run-sensitivitaet",
+  "variante": "pool 7 absatz zp=S11 kab=false stap=false p10=true wip=635 mat=1.2 lack=1.0 s3s6=dreieck",
+  "db_v011": 16861,
+  "db_v012": 16882,
+  "diff": 21,
+  "ki95": 47,
+  "signifikant": false
+ },
+ {
+  "datei": "run-sensitivitaet",
+  "variante": "pool 7 absatz zp=S11 kab=false stap=false p10=true wip=635 mat=1.0 lack=0.8 s3s6=dreieck",
+  "db_v011": 36846,
+  "db_v012": 36976,
+  "diff": 130,
+  "ki95": 141,
+  "signifikant": false
+ },
+ {
+  "datei": "run-sensitivitaet",
+  "variante": "pool 7 absatz zp=S11 kab=false stap=false p10=true wip=635 mat=1.0 lack=1.2 s3s6=dreieck",
+  "db_v011": 26152,
+  "db_v012": 26155,
+  "diff": 2,
+  "ki95": 65,
+  "signifikant": false
+ },
+ {
+  "datei": "run-sensitivitaet",
+  "variante": "pool 7 absatz zp=S11 kab=false stap=false p10=true wip=635 mat=1.0 lack=1.0 s3s6=konstant",
+  "db_v011": 32536,
+  "db_v012": 32559,
+  "diff": 23,
+  "ki95": 63,
+  "signifikant": false
+ },
+ {
+  "datei": "run-sensitivitaet",
+  "variante": "pool 7 absatz zp=S11 kab=false stap=false p10=true wip=635 mat=1.0 lack=1.0 s3s6=gleichverteilt",
+  "db_v011": 32528,
+  "db_v012": 32489,
+  "diff": -39,
+  "ki95": 74,
+  "signifikant": false
+ },
+ {
+  "datei": "run-sensitivitaet",
+  "variante": "pool 7 absatz zp=S11 kab=false stap=false p10=true wip=635 mat=1.0 lack=1.0 s3s6=erlang2",
+  "db_v011": 32236,
+  "db_v012": 32280,
+  "diff": 45,
+  "ki95": 153,
+  "signifikant": false
+ },
+ {
+  "datei": "run-sensitivitaet",
+  "variante": "pool 7 absatz zp=S11 kab=false stap=false p10=true wip=635 mat=1.0 lack=1.0 s3s6=exponentiell",
+  "db_v011": 32250,
+  "db_v012": 32221,
+  "diff": -30,
+  "ki95": 233,
+  "signifikant": false
+ },
+ {
+  "datei": "run-sensitivitaet",
+  "variante": "pool 7 absatz zp=S11 kab=false stap=false p10=true wip=635 mat=1.0 lack=1.0 s3s6=dreieck",
+  "db_v011": 32458,
+  "db_v012": 32477,
+  "diff": 19,
+  "ki95": 61,
+  "signifikant": false
+ },
+ {
+  "datei": "run-sensitivitaet",
+  "variante": "pool 7 absatz zp=S11 kab=false stap=false p10=true wip=635 mat=1.0 lack=1.0 s3s6=dreieck",
+  "db_v011": 32587,
+  "db_v012": 32592,
+  "diff": 5,
+  "ki95": 31,
+  "signifikant": false
+ },
+ {
+  "datei": "run-vergleich",
+  "variante": "pool 6 kuerzeste zp= kab=false stap=false p10=false wip=333 mat=1.0 lack=1.0 s3s6=dreieck",
+  "db_v011": 20650,
+  "db_v012": 20703,
+  "diff": 53,
+  "ki95": 81,
+  "signifikant": false
+ },
+ {
+  "datei": "run-vergleich",
+  "variante": "pool 6 db_lackminute zp= kab=false stap=false p10=false wip=333 mat=1.0 lack=1.0 s3s6=dreieck",
+  "db_v011": 22069,
+  "db_v012": 22040,
+  "diff": -28,
+  "ki95": 99,
+  "signifikant": false
+ },
+ {
+  "datei": "run-vergleich",
+  "variante": "pool 6 absatz zp= kab=false stap=false p10=false wip=333 mat=1.0 lack=1.0 s3s6=dreieck",
+  "db_v011": 23654,
+  "db_v012": 23657,
+  "diff": 3,
+  "ki95": 66,
+  "signifikant": false
+ }
+]
