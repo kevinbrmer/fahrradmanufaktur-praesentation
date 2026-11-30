@@ -449,7 +449,9 @@ public int radNummer = 0;
 public java.util.ArrayDeque<Integer> wartendeBestellungen = new java.util.ArrayDeque<Integer>();
 
 // ---------- Kennzahlen ----------
-public double[] stationBelegtMin = new double[11];
+public double[] stationBelegtMin = new double[11];   // Kennzahl Schichtende: Dauer beim Start gebucht, bis 720 gekappt
+public double[] stationFertigMin = new double[11];   // laufende Anzeige: Minuten abgeschlossener Bearbeitungen (N01)
+public double[] laufendStartSumme = new double[11];  // laufende Anzeige: Summe der Startzeiten laufender Bearbeitungen (N01)
 public double personalBelegtMin = 0;
 public double staplerBelegtMin = 0;
 public int auftraegeAbgeschlossen = 0;
@@ -600,6 +602,8 @@ public void beginnen(int s) {{
   f.bearbeitungszeit += dauer;                                            // A4: tatsächliche Zeiten je Fahrrad
   double anteil = Math.max(0, Math.min(dauer, SCHICHT_MIN - time()));     // Auslastung nur bis Schichtende
   stationBelegtMin[s] += anteil;
+  f.tBeginn = time();                                                     // N01: laufende Auslastung
+  laufendStartSumme[s] += f.tBeginn;
   personalBelegtMin += bedarf[s] * anteil;
   protokolliere("start", f.nummer, f.sku, s, String.valueOf(dauer), String.valueOf(bedarf[s]), String.valueOf(bestand[s]), "");
   bestellen(s);
@@ -609,6 +613,8 @@ public void beginnen(int s) {{
 /** Bearbeitung beendet: der Platz wird frei, die Personen gehen im nächsten Block zurück (R14). */
 public void arbeitsende(Fahrrad f, int s) {{
   inBearbeitung[s]--;
+  stationFertigMin[s] += time() - f.tBeginn;                              // N01: erst jetzt ganz gebucht
+  laufendStartSumme[s] -= f.tBeginn;
   protokolliere("ende", f.nummer, f.sku, s, "", String.valueOf(bedarf[s]), "", "");
 }}
 
@@ -820,7 +826,8 @@ def build(wip_default: int = d.WIP_LIMIT) -> E._ElementTree:
                        ("nummer", "int", "0", "Laufende Nummer in Reihenfolge der Einsteuerung."),
                        ("tStart", "double", "0", "Zeitpunkt der Einsteuerung in Minuten (für die Durchlaufzeit)."),
                        ("bearbeitungszeit", "double", "0", "Summe der tatsächlichen Bearbeitungszeiten, Grundlage der Herstellkosten (A4)."),
-                       ("dauer", "double", "0", "Gezogene Bearbeitungszeit an der aktuellen Station in Minuten.")])
+                       ("dauer", "double", "0", "Gezogene Bearbeitungszeit an der aktuellen Station in Minuten."),
+                       ("tBeginn", "double", "0", "Beginn der aktuellen Bearbeitung in Minuten (laufende Auslastung, N01).")])
     add_vars(auftrag, [("station", "int", "0", "Index der bestellenden Station (0 = S1 … 9 = S10).")])
 
     res = root.find("Model/ModelResources")
@@ -1091,7 +1098,7 @@ def build(wip_default: int = d.WIP_LIMIT) -> E._ElementTree:
          '+ fertigBearbeitung[1].size() + " · E-Bike " + fertigBearbeitung[2].size() + "   (Datenblatt im Mittel 21,7 / 20,9 / 15,0)"')
     text("kzAuslastung", "", 780, 929, 12, code='"Auslastung bisher: Personal " + String.format("%.0f", 100 * personal.utilization()) '
          '+ " % · Stapler " + String.format("%.0f", 100 * stapler.utilization()) + " % · Lackiererei " '
-         '+ String.format("%.0f", 100 * stationBelegtMin[10] / Math.max(1e-9, Math.min(time(), SCHICHT_MIN))) + " %"')
+         '+ String.format("%.0f", 100 * auslastungBisher(10)) + " %"')
     text("kzDB", "", 780, 951, 12, True, code='schichtAbgeschlossen ? "Schicht-DB: " + String.format("%,.2f", schichtDB) + " €  '
          '(Erlös " + String.format("%,.0f", erloes) + " − HK " + String.format("%,.0f", herstellkosten) + " − Personal " '
          '+ String.format("%,.0f", personalkosten) + " − Logistik " + String.format("%,.0f", logistikkosten) + ")" '
@@ -1635,6 +1642,25 @@ def mit_einzellauf(t: E._ElementTree, startwert: int, protokoll: bool = True,
     return t
 
 
+LIVE_ANKER: str = ".append(wipText).append('\\n');\n}"
+
+
+def mit_live_messung(t: E._ElementTree) -> E._ElementTree:
+    """Prüffassung: nach jedem Start und Ende einer Bearbeitung die laufende Auslastung der Station protokollieren.
+
+    Nur lesend. Geprüft wird mit `pruefe_live_auslastung.py` gegen die Start- und Endereignisse.
+    """
+    t = copy.deepcopy(t)
+    ac = t.xpath("//ActiveObjectClass[Name='Main']/AdditionalClassCode")[0]
+    assert ac.text.count(LIVE_ANKER) == 1, "Anker in protokolliere() nicht eindeutig"
+    messung = (".append(wipText).append('\\n');\n"
+               "  if (s >= 0 && (art.equals(\"start\") || art.equals(\"ende\")))\n"
+               "    protokollText.append(time()).append(\",live,,,\").append(STATION_NAME[s]).append(',')"
+               ".append(auslastungBisher(s)).append(\",,,\\n\");\n}")
+    ac.text = E.CDATA(ac.text.replace(LIVE_ANKER, messung))
+    return t
+
+
 def kaputt(t: E._ElementTree) -> E._ElementTree:
     """Absichtlich unkompilierbar: darf nie als Erfolg gelten."""
     t = copy.deepcopy(t)
@@ -1734,6 +1760,8 @@ def main() -> None:
                                      szenario=sz[teile[3]] if len(teile) > 3 else None)
         elif teile[0] == "einzel":
             baum = mit_einzellauf(basis, int(teile[1]), szenario=sz[teile[2]] if len(teile) > 2 else None)
+        elif teile[0] == "live":
+            baum = mit_einzellauf(mit_live_messung(basis), int(teile[1]), szenario=sz[teile[2]] if len(teile) > 2 else None)
         elif teile[0] == "mutante-wip4":
             baum = mit_replikationen(build(wip_default=4), int(teile[1]), int(teile[2]))
         elif teile[0] == "ansicht":

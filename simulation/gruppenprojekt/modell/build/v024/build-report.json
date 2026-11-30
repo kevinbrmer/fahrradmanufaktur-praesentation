@@ -1,0 +1,31 @@
+{
+  "vorlagen": {
+    "spikes/anylogic-ple/runtime-8.9.10/anylogic/plugins/com.anylogic.examples_8.9.10.202609241721/basicmodels/Bank Office - Phase 4/Bank Office - Phase 4.alp": "575d9bca084645d62f00142cb1ea121321c59bc0c5a075eadeae09f3680682d2",
+    "spikes/anylogic-ple/runtime-8.9.10/anylogic/plugins/com.anylogic.examples_8.9.10.202609241721/models/Palletizing System with AGV Transportation/Palletizing System with AGV Transportation.alp": "627aa765fb38245fccd7e12f2d6766bb2e4353d728358d0edf574a8b1ea78909",
+    "spikes/anylogic-ple/runtime-8.9.10/anylogic/plugins/com.anylogic.examples_8.9.10.202609241721/models/Activity Based Costing Analysis/Activity Based Costing Analysis.alp": "9afcab171d1e44f0f3df249f93add1968c4e615f9874937604a8fb309d864f49",
+    "spikes/anylogic-ple/runtime-8.9.10/anylogic/plugins/com.anylogic.examples_8.9.10.202609241721/models/Beer Distribution Game/Beer Distribution Game.alp": "99167a3362d98345ecc19e037ed17f710db58973beae66ea556c0ed6740bedd5",
+    "spikes/anylogic-ple/runtime-8.9.10/anylogic/plugins/com.anylogic.examples_8.9.10.202609241721/models/Job Shop/Job Shop.alp": "00a42b4095862784afe73880a0834e9f0bf2081a65368befcf3bcdfe3f9386e7",
+    "spikes/anylogic-ple/runtime-8.9.10/anylogic/plugins/com.anylogic.examples_8.9.10.202609241721/basicmodels/Convey/Convey.alp": "dd7533cb10fe442643f9160253dea59edaf5e10d6d45c6634e4dcabe5475894c",
+    "spikes/anylogic-ple/runtime-8.9.10/anylogic/plugins/com.anylogic.examples_8.9.10.202609241721/basicmodels/Write Experiment Parameters to New File/Write Experiment Parameters to New File.alp": "3f8a6550dad29e151d20830465d3aabc225e0a419d4d03c51da39bfc5e9225d0",
+    "spikes/anylogic-ple/restaurant/quelle/zip1/loesung/Restaurant - Lösungsmodell/Restaurant.alp": "b3c82151b5942a4c7749f6e50f8664eedba7844d62806e8b44e166c4c31f07af",
+    "spikes/anylogic-ple/runtime-8.9.10/anylogic/plugins/com.anylogic.examples_8.9.10.202609241721/basicmodels/AnyKitchen/AnyKitchen.alp": "63720873d7c0962c713951112feacb5334c9a36b4d6f8e0fafa5ef4bb83255d4",
+    "spikes/anylogic-ple/runtime-8.9.10/anylogic/plugins/com.anylogic.examples_8.9.10.202609241721/basicmodels/Basic Functionality (Interactive)/Basic Functionality (Interactive).alp": "98c47b0edea587c6092cbbf8a43b1977a21608adda8a0afb045474a6f03e70f0",
+    "spikes/anylogic-ple/runtime-8.9.10/anylogic/plugins/com.anylogic.examples_8.9.10.202609241721/basicmodels/Agent Network and Layouts Demo/Agent Network and Layouts Demo.alp": "260afa05bc0c5b1cd88327b729fb8e0b4c89cecbd6ccd9281463e314f2d00ecb"
+  },
+  "quellen": {
+    "gruppenprojekt/modell/build_modell.py": "3c4c2f2e19abf7b6cfb6bb87891e289a69a167d451ce1abcf0fcc459b1ed4979",
+    "gruppenprojekt/eingangsdaten/daten.py": "582a45e670f78f4eb1ef1847065df939c9de323a4ec3b44a9ef677cac2950660",
+    "gruppenprojekt/eingangsdaten/verteilungen.py": "61d9c21c40ae78ff4832d9d84fb242218203635ba20f5d2a4f1b1659cf8936ce"
+  },
+  "bloecke": 73,
+  "faelle": {
+    "lieferung": "3720556aafa9ac2949f7f8e7b3bcc4ca31960bcd013ad15627baea06f17692c3",
+    "pruef": "1fdec3a00634efabdc171f9de2014581e00f9a45556cf94707649b828d398a63",
+    "einzel:1": "aed005dff7b99eaffa8493e36e7a31d3095720b881b36a228f59acea2aa99583",
+    "kaputt": "3637256c90711fc2ff60ff3083615496bc9e0ecae886c209be4f167d9f7fd6cd",
+    "ansicht:ansichtHalle": "ebf85dc89fefcbaffb5d0e6f408a935d125827a25ee5fa17db0aafe315600165",
+    "live:1": "a90f765b2ed3a70a892f35deb13c7a5a25e88cb8db28556a8979d170ad3f4e7c",
+    "live:1:kombi": "ad042a31b3b4392931c688baa39e25e772be10d7a9f18098e115517ef5a2ca51",
+    "live:1:engpass": "0297f822dbe9e530e0bc0bfa5ee32b00d35242075b90853f550c73271997e44c"
+  }
+}

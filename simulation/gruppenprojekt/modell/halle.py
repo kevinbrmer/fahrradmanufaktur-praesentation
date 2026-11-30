@@ -319,9 +319,12 @@ public void navigiere(ViewArea v) {{ v.navigateTo(); menue.setPos(v.getX() + {ME
 
 // ---------- Diagramme (K4), nur lesend ----------
 public double durchlaufBisher(int k) {{ return fertigDurchlauf[k].isEmpty() ? 0 : mittel(fertigDurchlauf[k]); }}
+/** Laufende Auslastung (N01): bisher geleistete Bearbeitungsminuten / (Plätze × vergangene Minuten), nie über 100 %. */
 public double auslastungBisher(int s) {{
-  double t = Math.min(time(), SCHICHT_MIN);  // stationBelegtMin bucht die ganze Dauer beim Start, bei 720 = Kennzahl
-  return t <= 0 ? 0 : stationBelegtMin[s] / (kapazitaet[s] * t);
+  double t = Math.min(time(), SCHICHT_MIN);
+  if (t <= 0) return 0;
+  double belegt = stationFertigMin[s] + inBearbeitung[s] * t - laufendStartSumme[s];  // laufende nur bis jetzt
+  return belegt / (kapazitaet[s] * t);
 }}
 /** Kostenarten bis jetzt: Erlös, Herstellkosten, Personal, Logistik, Maßnahmen. Bei Minute 720 gleich der Schlussrechnung. */
 public double[] kostenBisher() {{
@@ -705,7 +708,7 @@ def diagramm_formen(b: Bau) -> list[E._Element]:
                    sku_reihen(lambda k: f"fertigBearbeitung[{k}].size()"))
     f += balken(b, K4["Durchlaufzeit je SKU"], "Mittlere Durchlaufzeit je Typ (Minuten, fertige Fahrräder)", spalten[1], zeilen[0],
                 sku_reihen(lambda k: f"durchlaufBisher({k})"))
-    f += balken(b, K4["Auslastung Stationen"], "Auslastung der Stationen (gebuchte Bearbeitungszeit, bei 720 exakt)",
+    f += balken(b, K4["Auslastung Stationen"], "Auslastung der Stationen (bisher geleistete Bearbeitungszeit)",
                 spalten[2], zeilen[0], [(s, f"auslastungBisher({i})", farbe(LACK_FARBE if s == "S11" else SKU_FARBE[LINIE_STATION[s]]))
                                         for i, s in enumerate(bm.STATIONEN)], skala=(0, 1))
     f += zeitreihe(b, K4["Personal"], "Personal: belegte Personen und Poolgröße", spalten[0], zeilen[1],
