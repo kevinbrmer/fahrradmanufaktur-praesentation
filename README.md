@@ -1,6 +1,6 @@
 # Fahrradmanufaktur Müller GmbH
 
-Interaktive HTML-Präsentation zum Gruppenprojekt „Simulation ökonomischer Systeme“, Stand v144. Gezeigt werden der Ablauf einer Fertigungsschicht, die gemeinsame Lackiererei und die Berechnung des Deckungsbeitrags.
+Interaktive HTML-Präsentation zum Gruppenprojekt „Simulation ökonomischer Systeme“, Stand v146. Gezeigt werden der Ablauf einer Fertigungsschicht, die gemeinsame Lackiererei und die Berechnung des Deckungsbeitrags.
 
 ## Präsentation öffnen
 
