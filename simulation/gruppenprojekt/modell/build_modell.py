@@ -390,7 +390,7 @@ def klassencode() -> str:
     return f"""
 // =====================================================================================
 // Fahrradmanufaktur Müller GmbH · Ist-Modell
-// Regelnummern R.. und Annahmen A.. wie in unserer Ablaufbeschreibung.
+// Regelnummern R.. und Annahmen A.. wie in der Ablaufbeschreibung.
 // Index der Stationen: 0 = S1 … 10 = S11. Index der Typen: 0 = Citybike, 1 = Mountainbike, 2 = E-Bike.
 // =====================================================================================
 
@@ -495,8 +495,8 @@ public java.util.ArrayDeque<Integer> wartendeBestellungen = new java.util.ArrayD
 
 // ---------- Kennzahlen ----------
 public double[] stationBelegtMin = new double[11];   // Kennzahl Schichtende: Dauer beim Start gebucht, bis 720 gekappt
-public double[] stationFertigMin = new double[11];   // laufende Anzeige: Minuten abgeschlossener Bearbeitungen (N01)
-public double[] laufendStartSumme = new double[11];  // laufende Anzeige: Summe der Startzeiten laufender Bearbeitungen (N01)
+public double[] stationFertigMin = new double[11];   // laufende Anzeige: Minuten abgeschlossener Bearbeitungen
+public double[] laufendStartSumme = new double[11];  // laufende Anzeige: Summe der Startzeiten laufender Bearbeitungen
 public double personalBelegtMin = 0;
 public double staplerBelegtMin = 0;
 public int auftraegeAbgeschlossen = 0;
@@ -651,7 +651,7 @@ public void beginnen(int s) {{
   f.bearbeitungszeit += dauer;                                            // A4: tatsächliche Zeiten je Fahrrad
   double anteil = Math.max(0, Math.min(dauer, SCHICHT_MIN - time()));     // Auslastung nur bis Schichtende
   stationBelegtMin[s] += anteil;
-  f.tBeginn = time();                                                     // N01: laufende Auslastung
+  f.tBeginn = time();                                                     // laufende Auslastung
   laufendStartSumme[s] += f.tBeginn;
   personalBelegtMin += bedarf[s] * anteil;
   protokolliere("start", f.nummer, f.sku, s, String.valueOf(dauer), String.valueOf(bedarf[s]), String.valueOf(bestand[s]), "");
@@ -662,7 +662,7 @@ public void beginnen(int s) {{
 /** Bearbeitung beendet: der Platz wird frei, die Personen gehen im nächsten Block zurück (R14). */
 public void arbeitsende(Fahrrad f, int s) {{
   inBearbeitung[s]--;
-  stationFertigMin[s] += time() - f.tBeginn;                              // N01: erst jetzt ganz gebucht
+  stationFertigMin[s] += time() - f.tBeginn;                              // erst jetzt ganz gebucht
   laufendStartSumme[s] -= f.tBeginn;
   protokolliere("ende", f.nummer, f.sku, s, "", String.valueOf(bedarf[s]), "", "");
 }}
@@ -880,7 +880,7 @@ def build(wip_default: int = d.WIP_LIMIT) -> E._ElementTree:
                        ("tStart", "double", "0", "Zeitpunkt der Einsteuerung in Minuten (für die Durchlaufzeit)."),
                        ("bearbeitungszeit", "double", "0", "Summe der tatsächlichen Bearbeitungszeiten, Grundlage der Herstellkosten (A4)."),
                        ("dauer", "double", "0", "Gezogene Bearbeitungszeit an der aktuellen Station in Minuten."),
-                       ("tBeginn", "double", "0", "Beginn der aktuellen Bearbeitung in Minuten (laufende Auslastung, N01).")])
+                       ("tBeginn", "double", "0", "Beginn der aktuellen Bearbeitung in Minuten (laufende Auslastung).")])
     add_vars(auftrag, [("station", "int", "0", "Index der bestellenden Station (0 = S1 … 9 = S10).")])
 
     res = root.find("Model/ModelResources")
@@ -1055,7 +1055,7 @@ def build(wip_default: int = d.WIP_LIMIT) -> E._ElementTree:
     text("titelModell", "Fahrradmanufaktur Müller GmbH · Ist-Prozess (720 Minuten)", 20, 12, 16, True)
 
     # Linien vor der Lackiererei
-    xs = 40
+    xs = 30
     vorlauf = {"city": ("S1", "S2"), "mtb": ("S4", "S5"), "ebike": ("S7", "S8")}
     zeilen_y = {"city": 100, "mtb": 185, "ebike": 270}
     for sku, (s1, s2) in vorlauf.items():
@@ -1068,21 +1068,21 @@ def build(wip_default: int = d.WIP_LIMIT) -> E._ElementTree:
         set_entity_param(b, "newEntity", entity_value(entity_tpl, fahrrad))
         param(b, "onExit", f"neuesFahrrad(agent, {d.SKUS.index(sku)});")
         k_ = SKU_KLASSE[sku]
-        b = add("RestrictedAreaStart", "wipBereich" + k_, xs + 40, y, f"Modul 1: Beginn des WIP-Bereichs {d.SKU_NAME[sku]}. "
+        b = add("RestrictedAreaStart", "wipBereich" + k_, xs + 60, y, f"Modul 1: Beginn des WIP-Bereichs {d.SKU_NAME[sku]}. "
                 f"Höchstens wip{k_} Fahrräder dieses Typs gleichzeitig im Prozess (R4, M6). Gezählt bis zum Fertigwarenlager "
                 "(A8). entitiesInside() liefert den aktuellen WIP.", unten=True)
         param(b, "capacity", "wip" + k_)
         verbinde(name, "out", "wipBereich" + k_)
-        letzte = station(s1, xs + 120, y, ("wipBereich" + k_, "out"))
-        letzte = station(s2, xs + 660, y, (letzte, "out"))
+        letzte = station(s1, xs + 160, y, ("wipBereich" + k_, "out"))
+        letzte = station(s2, xs + 650, y, (letzte, "out"))
         text("zeile_" + sku, d.SKU_NAME[sku], xs + 1100, y + 14, 12, True, farbe="-12490271")
         kanten.append((letzte, "out", "warteS11", "in"))
 
     # Lackiererei und Aufteilung nach Typ
     y11 = 365
     text("zeile_lack", "Lackiererei S11 (alle Typen, Reihenfolge nach Parameter regel)", 640, y11 + 5, 12, True, farbe="-12490271")
-    nach11 = station("S11", 120, y11, None)
-    b = add("SelectOutput5", "nachTyp", 540, y11 + 10, "Modul 1: Nach der Lackiererei fährt jedes Fahrrad auf seine eigene "
+    nach11 = station("S11", 185, y11, None)
+    b = add("SelectOutput5", "nachTyp", 590, y11 + 10, "Modul 1: Nach der Lackiererei fährt jedes Fahrrad auf seine eigene "
             "Linie zurück: Ausgang 1 Citybike → S3, 2 Mountainbike → S6, 3 E-Bike → S9 (R5).")
     param(b, "type", "self.TYPE_EXIT_NUMBER")
     param(b, "exitNumber", "agent.sku + 1")
@@ -1094,7 +1094,7 @@ def build(wip_default: int = d.WIP_LIMIT) -> E._ElementTree:
         y = 455 + 75 * k
         text("zeile_nach_" + sku, d.SKU_NAME[sku] + " nach der Lackiererei", 260, y + 14, 12, True, farbe="-12490271")
         vorher: tuple[str, str] = ("nachTyp", f"out{k + 1}")
-        xx = 610
+        xx = 630
         for s in folge:
             vorher = (station(s, xx, y, vorher), "out")
             xx += 5 * SCHRITT
@@ -1895,11 +1895,11 @@ public String fazit(int stufe) {
 public String herkunft(int stufe) {
   werteAus();
   boolean live = stufe == 1 ? tab1 != null : stufe == 2 ? tab2 != null : tab3 != null;
-  return live ? "aus diesem Lauf" : "gespeichertes Ergebnis unseres Laufs (" + G_DATUM + ")";
+  return live ? "aus diesem Lauf" : "gespeichertes Ergebnis vom " + G_DATUM;
 }
 
 public String fortschritt() {
-  if (fertig == 0) return "Noch nicht gestartet. Angezeigt wird das gespeicherte Ergebnis unseres Laufs.";
+  if (fertig == 0) return "Noch nicht gestartet. Angezeigt wird das gespeicherte Ergebnis.";
   if (fertig >= LAEUFE) return String.format(DE, "Fertig: %,d Schichten gerechnet.", LAEUFE);
   return String.format(DE, "Stufe %d läuft · %,d von %,d Schichten (%.1f %%)", stufe(fertig), fertig, LAEUFE, 100.0 * fertig / LAEUFE);
 }
@@ -1938,7 +1938,7 @@ def such_experiment(t: E._ElementTree, text_tpl: E._Element, gespeichert: dict[s
     for a, b in werte.items():
         code = code.replace(a, b)
     laeufe = anzahl * len(su.RASTER_SEEDS) + (su.TOP + 1) * len(su.BEWERTUNG_SEEDS) + (SUCHE_MAX_NACHBARN + 1) * len(su.NACHBAR_SEEDS)
-    code += ("\n// ---------- Gespeichertes Ergebnis unseres Laufs (angezeigt, bis dieser Lauf die Stufe fertig hat)\n"
+    code += ("\n// ---------- Gespeichertes Ergebnis (angezeigt, bis dieser Lauf die Stufe fertig hat)\n"
              f"public static final String G_DATUM = {java_text(str(gespeichert['datum']))};\n"
              + "".join(f"public static final String[][] G_TAB{i} = {_java_tabelle(gespeichert[f'tab{i}'])};\n"  # type: ignore[arg-type]
                        f"public static final String G_FAZIT{i} = {java_text(str(gespeichert[f'fazit{i}']))};\n" for i in (1, 2, 3))
@@ -1951,14 +1951,14 @@ def such_experiment(t: E._ElementTree, text_tpl: E._Element, gespeichert: dict[s
     beschreibe(pv, f"Wie die Empfehlung gefunden wurde, in drei Stufen: alle {anzahl:,} Kombinationen".replace(",", ".")
                + f" × {len(su.RASTER_SEEDS)} Schichten, dann die {su.TOP} besten auf neuen Startwerten, dann alle "
                "Einzeländerungen der besten. ACHTUNG: rechnet "
-               + f"{laeufe:,}".replace(",", ".") + f" Schichten, Dauer auf unserem Rechner rund {stunden} Stunden, auf "
+               + f"{laeufe:,}".replace(",", ".") + f" Schichten, Dauer gemessen rund {stunden} Stunden, auf "
                "langsameren Rechnern deutlich länger. Vor dem Start ist das "
-               "gespeicherte Ergebnis unseres Laufs zu sehen.")
+               "gespeicherte Ergebnis zu sehen.")
     praes = pv.find("Presentation")
     praes.append(text_shape(text_tpl, "titelSuche", "Kombinationssuche · wie die Empfehlung gefunden wurde", 30, 15, 18, True))
     praes.append(text_shape(text_tpl, "warnungSuche",
                             f"Achtung: Ein Start rechnet {laeufe:,} Schichten. ".replace(",", ".")
-                            + f"Dauer auf unserem Rechner rund {stunden} Stunden, auf langsameren Rechnern länger. "
+                            + f"Dauer gemessen rund {stunden} Stunden, auf langsameren Rechnern länger. "
                             + "Zum Ansehen genügt das gespeicherte Ergebnis unten.", 30, 42, 13, True, color="-3407872"))
     praes.append(text_shape(text_tpl, "fortschrittSuche", "", 30, 64, 12, False, code="fortschritt()"))
     stufen = [(1, f"Stufe 1 · Raster: {anzahl:,} Kombinationen × {len(su.RASTER_SEEDS)} Schichten".replace(",", "."), (30, 65, 345)),

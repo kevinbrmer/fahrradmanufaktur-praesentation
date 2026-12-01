@@ -317,9 +317,9 @@ private void kameraIn(com.anylogic.engine.presentation.ShapeGroup g, com.anylogi
 
 public void navigiere(ViewArea v) {{ v.navigateTo(); menue.setPos(v.getX() + {MENUE_DX}, v.getY() + 4); }}
 
-// ---------- Diagramme (K4), nur lesend ----------
+// ---------- Diagramme, nur lesend ----------
 public double durchlaufBisher(int k) {{ return fertigDurchlauf[k].isEmpty() ? 0 : mittel(fertigDurchlauf[k]); }}
-/** Laufende Auslastung (N01): bisher geleistete Bearbeitungsminuten / (Plätze × vergangene Minuten), nie über 100 %. */
+/** Laufende Auslastung: bisher geleistete Bearbeitungsminuten / (Plätze × vergangene Minuten), nie über 100 %. */
 public double auslastungBisher(int s) {{
   double t = Math.min(time(), SCHICHT_MIN);
   if (t <= 0) return 0;
@@ -702,7 +702,7 @@ K4: dict[str, str] = {  # Pflichtdiagramm laut Plan K4 → Name im Modell
 def diagramm_formen(b: Bau) -> list[E._Element]:
     x0 = DIAGRAMME_X
     sku_reihen = lambda f: [(d.SKU_NAME[s], f(k), farbe(SKU_FARBE[s])) for k, s in enumerate(d.SKUS)]  # noqa: E731
-    f: list[E._Element] = [b.schrift("titelDiagramme", "Modul 4 · Bewertung: Diagramme der laufenden Schicht (K4)", x0 + 20, 12, 16, True)]
+    f: list[E._Element] = [b.schrift("titelDiagramme", "Modul 4 · Bewertung: Diagramme der laufenden Schicht", x0 + 20, 12, 16, True)]
     spalten, zeilen = (x0 + 20, x0 + 545, x0 + 1070), (45, 345, 645)
     f += zeitreihe(b, K4["Ausbringung"], "Ausbringung: fertige Fahrräder je Typ", spalten[0], zeilen[0],
                    sku_reihen(lambda k: f"fertigBearbeitung[{k}].size()"))

@@ -270,18 +270,18 @@ BESCHREIBUNG: dict[str, str] = {
     "engineAuslastungPersonal": "Auslastung des Personalpools laut AnyLogic (utilization), nur zum Gegenprüfen.",
     "engineAuslastungStapler": "Auslastung des Staplerpools laut AnyLogic (utilization), nur zum Gegenprüfen.",
     "protokollText": "Ereignisprotokoll als CSV-Text, nur gefüllt wenn Parameter protokoll = 1. Ändert am Ablauf nichts.",
-    # #1 Stationssteuerung (Entscheidung U02: Fahrrad wird erst beim Arbeitsbeginn gewählt)
+    # #1 Stationssteuerung (Entscheidung U02 im Projekt: Fahrrad wird erst beim Arbeitsbeginn gewählt)
     "warteschlange": "Liefert den Warteblock warte<S> der Station s (0 = S1 bis 10 = S11).",
     "ankunft": "Fahrrad kommt an einer Station an: hinten in die Warteschlange (R8), dann Personal anfordern, falls möglich.",
     "anfordern": "Station meldet Personalbedarf an, je freiem Platz mit ausreichend Material (R7, A10). Danach Personal verteilen.",
-    "personalVerteilen": "Freie Personen in Reihenfolge der Anforderungen vergeben (A11). Eine Anforderung über zwei Personen (M1) wartet, bis zwei frei sind.",
-    "waehleLack": "Lackiererei S11: wählt beim Arbeitsbeginn das nächste Fahrrad nach Parameter regel (M7), bei Gleichstand FIFO. Begründung U02.",
+    "personalVerteilen": "Wird nach jeder neuen Anforderung und jeder Freigabe aufgerufen.",
+    "waehleLack": "Gewählt wird erst beim Arbeitsbeginn, nicht schon bei der Ankunft, damit immer das aktuell beste wartende Fahrrad drankommt.",
     "beginnen": "Person ist zugeteilt: Fahrrad wählen (S11 über waehleLack), Material entnehmen (R17), Zeit ziehen, Bestellpunkt prüfen (R18), Fahrrad freigeben.",
-    "arbeitsende": "Bearbeitung beendet: Station zählt das Fahrrad aus und bucht die Auslastung (N01).",
+    "arbeitsende": "Bearbeitung beendet: Station zählt das Fahrrad aus und bucht die Auslastung.",
     "personFreigegeben": "Personen gehen zurück in den Pool (R14). Danach wartende Anforderungen bedienen und für diese Station neu anfordern.",
     # #3 Bearbeitungszeiten und Zufall
     "ziehBearbeitungszeit": "Zieht die Bearbeitungszeit für Station s und Typ sku aus der Verteilung des Datenblatts (R9–R12), mit Sensitivitätsvarianten (A1, A2).",
-    "mischeStartwert": "Mischt den Startwert (SplitMix64), damit Startwerte 1, 2, 3 … unabhängige Zufallsfolgen liefern (E5).",
+    "mischeStartwert": "Mischt den Startwert (SplitMix64), damit Startwerte 1, 2, 3 … unabhängige Zufallsfolgen liefern.",
     # #6 Bewertung
     "schichtAbschliessen": "Abrechnung bei Minute 720 (R22–R27): Absatz, Erlös, alle Kostenarten und Deckungsbeitrag der Schicht.",
     "mittel": "Mittelwert einer Liste, 0 bei leerer Liste. Für Durchlauf- und Bearbeitungszeiten.",

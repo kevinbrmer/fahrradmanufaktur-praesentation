@@ -425,7 +425,8 @@ def test_lieferung_unterscheidet_sich_nur_im_pruefcode(baum: E._ElementTree) -> 
         assert E.tostring(a) == E.tostring(b)
 
 
-PROJEKTSPUR = re.compile(r"Paket \d|\w+\.py\b|Prüfszenari|Mutante|Zwillingslauf|Python")
+PROJEKTSPUR = re.compile(r"Paket \d|\w+\.py\b|Prüfszenari|Mutante|Zwillingslauf|Python"
+                         r"|(?<![\w.])(?:U0\d|N0\d|E\d|K\d)\b|Kevin|Brammer|unserem Rechner|unseres Laufs|unserer Ablauf")
 
 
 def test_lieferung_ohne_projekt_und_werkzeugspuren(baum: E._ElementTree) -> None:
@@ -433,3 +434,17 @@ def test_lieferung_ohne_projekt_und_werkzeugspuren(baum: E._ElementTree) -> None
     text = E.tostring(bm.fuer_lieferung(baum), encoding="unicode")
     treffer = sorted({text[max(0, m.start() - 50):m.end() + 30] for m in PROJEKTSPUR.finditer(text)})
     assert not treffer, treffer
+
+
+MOJIBAKE = re.compile("Ã[\u0080-\u00bf]|Â[\u0080-\u00bf]|\ufffd|\\\\u00[c-f][0-9a-f]", re.I)
+
+
+def test_lieferung_umlaute_unbeschaedigt(tmp_path) -> None:
+    """Die Datei ist UTF-8 mit Kopfzeile, Umlaute stehen als echte Zeichen ohne Doppelkodierung."""
+    pfad = bm.schreibe(bm.fuer_lieferung(bm.build()), tmp_path / "lieferung")
+    roh = pfad.read_bytes()
+    assert roh.startswith(b"<?xml version='1.0' encoding='UTF-8'?>")
+    text = roh.decode("utf-8")
+    assert not MOJIBAKE.search(text), MOJIBAKE.findall(text)[:5]
+    for wort in ("Bearbeitungszeit", "Größe", "Fahrräder", "Gleichstand", "für", "Maßnahmen", "Einzeländerung"):
+        assert wort in text, wort
