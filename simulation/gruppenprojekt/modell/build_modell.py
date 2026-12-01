@@ -88,6 +88,7 @@ PORT: dict[str, dict[str, tuple[int, int]]] = {
     "SelectOutput5": {"in": (10, 10), "out1": (30, 10), "out2": (30, 30), "out3": (30, 50)},
     "RestrictedAreaStart": {"in": (0, 20), "out": (20, 20)}, "RestrictedAreaEnd": {"in": (0, 20), "out": (20, 20)},
 }
+SCHRITT: int = 85  # Abstand der fünf Bausteine einer Station im Flussdiagramm (Modell-v017)
 BLOCKHOEHE: dict[str, int] = {"Hold": 20, "Source": 20, "Sink": 20, "SelectOutput5": 60}
 BREITE: dict[str, int] = {"Source": 30, "Sink": 20, "Queue": 40, "Wait": 40, "Seize": 40, "Delay": 40, "Release": 40, "Hold": 20,
                           "SelectOutput5": 30, "RestrictedAreaStart": 20, "RestrictedAreaEnd": 20}
@@ -1003,7 +1004,7 @@ def build(wip_default: int = d.WIP_LIMIT) -> E._ElementTree:
                 f"Gesteuert von anfordern({i}) und beginnen({i}).")
         param(b, "maximumCapacity", "true")
         param(b, "onEnter", f"ankunft(agent, {i}); // {s}")
-        b = add("Seize", f"belegePerson{s}", x + 100, y,
+        b = add("Seize", f"belegePerson{s}", x + SCHRITT, y,
                 f"Modul 3: {s} bindet Personen aus dem gemeinsamen Pool, eine im Ist, zwei mit Zusatzperson (R13, M1). "
                 "Die Zuteilung in Anforderungsreihenfolge rechnet personalVerteilen() vorher aus (A11).",
                 keep=("seizePolicy", "capacity"))
@@ -1014,7 +1015,7 @@ def build(wip_default: int = d.WIP_LIMIT) -> E._ElementTree:
         param(b, "sendResources", "false")
         zeit = ("je Typ " + ", ".join(f"{d.SKU_NAME[k]} {z.minimum}/{z.modus}/{z.maximum}" for k, z in d.LACKZEIT.items())
                 if s == "S11" else zeit_ausdruck(s))
-        b = add("Delay", f"bearbeitung{s}", x + 160, y, f"Modul 1: Bearbeitung an {s} {st.bezeichnung}. Dauer {zeit} Minuten "
+        b = add("Delay", f"bearbeitung{s}", x + 2 * SCHRITT, y, f"Modul 1: Bearbeitung an {s} {st.bezeichnung}. Dauer {zeit} Minuten "
                 "(Minimum/Modus/Maximum, R9–R12), mit Zusatzperson × 0,7 (M1). Ein Fahrrad zur Zeit (R6), "
                 "mit zweitem Arbeitsplatz oder zweiter Kabine zwei (M2, M3). Die Zeit aus dem Datenblatt zieht "
                 "ziehBearbeitungszeit() schon beim Arbeitsbeginn in beginnen(), der Block wartet agent.dauer ab. "
@@ -1023,11 +1024,11 @@ def build(wip_default: int = d.WIP_LIMIT) -> E._ElementTree:
         param(b, "delayTime", "agent.dauer", ("TimeUnits", "MINUTE"))
         param(b, "maximumCapacity", "true")
         param(b, "onExit", f"arbeitsende(agent, {i}); // {s}")
-        b = add("Release", f"gibPersonFrei{s}", x + 220, y, f"Modul 3: Die Person wird nach der Bearbeitung an {s} "
+        b = add("Release", f"gibPersonFrei{s}", x + 3 * SCHRITT, y, f"Modul 3: Die Person wird nach der Bearbeitung an {s} "
                 "sofort wieder frei (R14). Danach werden wartende Anfragen bedient.")
         param(b, "onExit", f"personFreigegeben({i}); // {s}")
         ziel = "Fertigwarenlager" if s in ("S3", "S6", "S10") else "nächste Station"
-        b = add("Delay", f"fahrtNach{s}", x + 280, y, f"Modul 1: Schienentransport von {s} zur {ziel}, feste Wegezeit "
+        b = add("Delay", f"fahrtNach{s}", x + 4 * SCHRITT, y, f"Modul 1: Schienentransport von {s} zur {ziel}, feste Wegezeit "
                 f"{st.wegezeit} Minuten, ohne Personal und ohne Kapazitätsgrenze (R15, A12).", unten=True)
         param(b, "delayTime", repr(float(st.wegezeit)), ("TimeUnits", "MINUTE"))
         param(b, "maximumCapacity", "true")
@@ -1072,16 +1073,16 @@ def build(wip_default: int = d.WIP_LIMIT) -> E._ElementTree:
                 "(A8). entitiesInside() liefert den aktuellen WIP.", unten=True)
         param(b, "capacity", "wip" + k_)
         verbinde(name, "out", "wipBereich" + k_)
-        letzte = station(s1, xs + 70, y, ("wipBereich" + k_, "out"))
-        letzte = station(s2, xs + 420, y, (letzte, "out"))
-        text("zeile_" + sku, d.SKU_NAME[sku], xs + 780, y + 14, 12, True, farbe="-12490271")
+        letzte = station(s1, xs + 120, y, ("wipBereich" + k_, "out"))
+        letzte = station(s2, xs + 660, y, (letzte, "out"))
+        text("zeile_" + sku, d.SKU_NAME[sku], xs + 1100, y + 14, 12, True, farbe="-12490271")
         kanten.append((letzte, "out", "warteS11", "in"))
 
     # Lackiererei und Aufteilung nach Typ
     y11 = 365
-    text("zeile_lack", "Lackiererei S11 (alle Typen, Reihenfolge nach Parameter regel)", 520, y11 + 5, 12, True, farbe="-12490271")
-    nach11 = station("S11", 110, y11, None)
-    b = add("SelectOutput5", "nachTyp", 460, y11 + 10, "Modul 1: Nach der Lackiererei fährt jedes Fahrrad auf seine eigene "
+    text("zeile_lack", "Lackiererei S11 (alle Typen, Reihenfolge nach Parameter regel)", 640, y11 + 5, 12, True, farbe="-12490271")
+    nach11 = station("S11", 120, y11, None)
+    b = add("SelectOutput5", "nachTyp", 540, y11 + 10, "Modul 1: Nach der Lackiererei fährt jedes Fahrrad auf seine eigene "
             "Linie zurück: Ausgang 1 Citybike → S3, 2 Mountainbike → S6, 3 E-Bike → S9 (R5).")
     param(b, "type", "self.TYPE_EXIT_NUMBER")
     param(b, "exitNumber", "agent.sku + 1")
@@ -1093,17 +1094,17 @@ def build(wip_default: int = d.WIP_LIMIT) -> E._ElementTree:
         y = 455 + 75 * k
         text("zeile_nach_" + sku, d.SKU_NAME[sku] + " nach der Lackiererei", 260, y + 14, 12, True, farbe="-12490271")
         vorher: tuple[str, str] = ("nachTyp", f"out{k + 1}")
-        xx = 540
+        xx = 610
         for s in folge:
             vorher = (station(s, xx, y, vorher), "out")
-            xx += 350
+            xx += 5 * SCHRITT
         lager = "lager" + SKU_KLASSE[sku]
         ende_ = "wipEnde" + SKU_KLASSE[sku]
         b = add("RestrictedAreaEnd", ende_, xx, y, f"Modul 1: Ende des WIP-Bereichs {d.SKU_NAME[sku]}. Nach der letzten Wegezeit "
-                "gibt das Fahrrad hier seinen WIP-Platz frei (A8).", unten=True)
+                "gibt das Fahrrad hier seinen WIP-Platz frei (A8).")
         param(b, "restrictedAreaStart", "wipBereich" + SKU_KLASSE[sku])
         b = add("Sink", lager, xx + 40, y + 10, f"Modul 1/4: Fertigwarenlager {d.SKU_NAME[sku]}. Ein Fahrrad zählt erst hier, nach der "
-                "letzten Wegezeit (R3). imLager() steuert sofort das nächste Fahrrad ein (A7).")
+                "letzten Wegezeit (R3). imLager() steuert sofort das nächste Fahrrad ein (A7).", unten=True)
         param(b, "onEnter", "imLager(agent);")
         verbinde(vorher[0], vorher[1], ende_)
         verbinde(ende_, "out", lager)
@@ -1115,7 +1116,7 @@ def build(wip_default: int = d.WIP_LIMIT) -> E._ElementTree:
     param(b, "arrivalType", "self.MANUAL")
     set_entity_param(b, "newEntity", entity_value(entity_tpl, auftrag))
     param(b, "onExit", "agent.station = wartendeBestellungen.removeFirst();")
-    b = add("Seize", "belegeStapler", 120, yl, "Modul 2: Auftrag wartet auf den Gabelstapler. Aufträge werden in Eingangsreihenfolge "
+    b = add("Seize", "belegeStapler", 150, yl, "Modul 2: Auftrag wartet auf den Gabelstapler. Aufträge werden in Eingangsreihenfolge "
             "bedient (R20).", typ="Nachschubauftrag", keep=("seizePolicy", "capacity"))
     param(b, "seizeFromOnePool", "true")
     param(b, "resourcePool", "stapler")
@@ -1123,36 +1124,36 @@ def build(wip_default: int = d.WIP_LIMIT) -> E._ElementTree:
     param(b, "sendResources", "false")
     param(b, "onExit", "staplerStart(agent);")
     for name, x, minuten, txt in (
-        ("fahrtZumZentrallager", 190, 5.0, "Modul 2: Stapler fährt vom Parkplatz zum Zentrallager (5 min, DB Folie 3). Das Zentrallager ist unbegrenzt (R21)."),
-        ("beladenZentrallager", 250, 1.0, "Modul 2: Beladen am Zentrallager (1 min, DB Folie 3)."),
-        ("fahrtZurStation", 310, 5.0, "Modul 2: Stapler fährt mit dem Material zur Station (5 min, DB Folie 3)."),
-        ("entladenStation", 370, 1.0, "Modul 2: Entladen an der Station (1 min, DB Folie 3). Danach ist der Puffer vollständig aufgefüllt (R19, A3)."),
-        ("rueckfahrtParkplatz", 430, 5.0, "Modul 2: Stapler fährt zurück zum Parkplatz (5 min, DB Folie 3). Zusammen 17 Minuten je Auftrag (R19)."),
+        ("fahrtZumZentrallager", 260, 5.0, "Modul 2: Stapler fährt vom Parkplatz zum Zentrallager (5 min, DB Folie 3). Das Zentrallager ist unbegrenzt (R21)."),
+        ("beladenZentrallager", 370, 1.0, "Modul 2: Beladen am Zentrallager (1 min, DB Folie 3)."),
+        ("fahrtZurStation", 480, 5.0, "Modul 2: Stapler fährt mit dem Material zur Station (5 min, DB Folie 3)."),
+        ("entladenStation", 590, 1.0, "Modul 2: Entladen an der Station (1 min, DB Folie 3). Danach ist der Puffer vollständig aufgefüllt (R19, A3)."),
+        ("rueckfahrtParkplatz", 700, 5.0, "Modul 2: Stapler fährt zurück zum Parkplatz (5 min, DB Folie 3). Zusammen 17 Minuten je Auftrag (R19)."),
     ):
         b = add("Delay", name, x, yl, txt, typ="Nachschubauftrag", unten=name in ("beladenZentrallager", "entladenStation"))
         param(b, "delayTime", repr(minuten), ("TimeUnits", "MINUTE"))
         param(b, "maximumCapacity", "true")
         if name == "entladenStation":
             param(b, "onExit", "auffuellen(agent);")
-    b = add("Release", "gibStaplerFrei", 490, yl, "Modul 2: Der Auftrag ist abgeschlossen, wenn der Stapler am Parkplatz steht "
+    b = add("Release", "gibStaplerFrei", 810, yl, "Modul 2: Der Auftrag ist abgeschlossen, wenn der Stapler am Parkplatz steht "
             "(R26, A3). Erst dann kostet er 20 € und die Station darf neu bestellen.", typ="Nachschubauftrag", unten=True)
     param(b, "onEnter", "auftragAbschliessen(agent);")
-    b = add("Sink", "auftragErledigt", 550, yl + 10, "Modul 2: Ende des Nachschubauftrags.", typ="Nachschubauftrag")
+    b = add("Sink", "auftragErledigt", 920, yl + 10, "Modul 2: Ende des Nachschubauftrags.", typ="Nachschubauftrag")
     for a, b2 in (("neuerAuftrag", "belegeStapler"), ("belegeStapler", "fahrtZumZentrallager"),
                   ("fahrtZumZentrallager", "beladenZentrallager"), ("beladenZentrallager", "fahrtZurStation"),
                   ("fahrtZurStation", "entladenStation"), ("entladenStation", "rueckfahrtParkplatz"),
                   ("rueckfahrtParkplatz", "gibStaplerFrei"), ("gibStaplerFrei", "auftragErledigt")):
         verbinde(a, "out", b2)
-    text("info_logistik", "Bestände je Station (Stück):", 660, yl - 15, 11, True)
-    text("bestaende", "", 660, yl + 5, 11, code='"S1 " + bestand[0] + "  S2 " + bestand[1] + "  S3 " + bestand[2] + "  S4 " + bestand[3]'
+    text("info_logistik", "Bestände je Station (Stück):", 1010, yl - 15, 11, True)
+    text("bestaende", "", 1010, yl + 5, 11, code='"S1 " + bestand[0] + "  S2 " + bestand[1] + "  S3 " + bestand[2] + "  S4 " + bestand[3]'
          ' + "  S5 " + bestand[4] + "  S6 " + bestand[5] + "  S7 " + bestand[6] + "  S8 " + bestand[7] + "  S9 " + bestand[8]'
          ' + "  S10 " + bestand[9] + "   ·   abgeschlossene Aufträge: " + auftraegeAbgeschlossen')
 
     # ---------- Modul 3: Ressourcen ----------
     for name, kap, cls, x, txt in (
-        ("personal", "pool", mitarbeiter, 640, "Modul 3: Gemeinsamer Personalpool (R13). Personen sind nur während der Bearbeitung "
+        ("personal", "pool", mitarbeiter, 600, "Modul 3: Gemeinsamer Personalpool (R13). Personen sind nur während der Bearbeitung "
          "gebunden (R14), Wechsel ohne Zeitverlust (A6), Zuteilung in Reihenfolge der Anforderung (A11)."),
-        ("stapler", "zweiterStapler ? 2 : 1", gabelstapler, 705, "Modul 2/3: Ein Gabelstapler im Ist-Zustand (R19, R20). Maßnahme M4 "
+        ("stapler", "zweiterStapler ? 2 : 1", gabelstapler, 665, "Modul 2/3: Ein Gabelstapler im Ist-Zustand (R19, R20). Maßnahme M4 "
          "(Parameter zweiterStapler) erhöht auf zwei."),
     ):
         b = add("ResourcePool", name, x, 950, txt, typ=None)

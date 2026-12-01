@@ -1,0 +1,22 @@
+{
+  "erfolg": false,
+  "ende_grund": "zeitlimit",
+  "label": "kaputt",
+  "lauf_id": "kaputt-ee85af5ced9b40cf9200614a87bc9ee2",
+  "experiment": "Simulation",
+  "unit": "anylogic-probe-f73ae4d16ffe468ba584e1602c2ee22e",
+  "laufordner": "gruppenprojekt/modell/laeufe32/run-kaputt-cfe0ec15",
+  "dauer_sekunden": 82.9,
+  "modell": "gruppenprojekt/modell/build/v032/audit/kaputt/Fahrradmanufaktur.alp",
+  "modell_sha256": "cb94749a08dd2dfac7229f16d43dc81d0425af06a755ca9dfb1aece9f9337f69",
+  "laufkopie_sha256": "5c124aa0121afe58d40edc3a1858cce679d5ed6e2804c002e2d2203f9fb36166",
+  "window3d_entfernt": 1,
+  "unit_zustand": [
+    "MainPID=0",
+    "ActiveState=inactive",
+    "SubState=dead"
+  ],
+  "stopp_returncode": 0,
+  "ergebnis_vorhanden": false,
+  "fehlerdatei": null
+}
