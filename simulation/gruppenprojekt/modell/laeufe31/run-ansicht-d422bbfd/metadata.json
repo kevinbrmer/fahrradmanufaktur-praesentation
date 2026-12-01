@@ -1,0 +1,22 @@
+{
+  "erfolg": false,
+  "ende_grund": "zeitlimit",
+  "label": "ansicht",
+  "lauf_id": "ansicht-c3945df7ed86469692936c6362259e86",
+  "experiment": "Kombinationssuche",
+  "unit": "anylogic-probe-83644cc4cce349faa2c6bddfb7dbcc79",
+  "laufordner": "gruppenprojekt/modell/laeufe31/run-ansicht-d422bbfd",
+  "dauer_sekunden": 67.9,
+  "modell": "gruppenprojekt/modell/build/v031/lieferung/Fahrradmanufaktur.alp",
+  "modell_sha256": "a2c4ebafdd033ade751460f5c6a54561664fd0c57cd6337c8a18641026874300",
+  "laufkopie_sha256": "8d4587bea9f499ccf24ae0c3b5b98ad3c91bdeb053d89085ce82b47fd89d1bff",
+  "window3d_entfernt": 1,
+  "unit_zustand": [
+    "MainPID=0",
+    "ActiveState=inactive",
+    "SubState=dead"
+  ],
+  "stopp_returncode": 0,
+  "ergebnis_vorhanden": false,
+  "fehlerdatei": null
+}

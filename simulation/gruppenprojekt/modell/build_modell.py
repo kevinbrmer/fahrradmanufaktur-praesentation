@@ -35,6 +35,7 @@ from pathlib import Path
 
 from lxml import etree as E
 
+from gruppenprojekt.modell.notizen import alle_notizen
 from gruppenprojekt.modell.szenarien import (NAMEN, REGEL_KURZ, anylogic_werte, gespeichertes_suchergebnis,
                                              pruefszenarien, sensitivitaet_zeilen, sollkonzept_zeilen, voreinstellungen,
                                              zusatz_text)
@@ -170,6 +171,9 @@ def set_generic(block: E._Element, typen: list[str]) -> None:
             g.remove(alt)
         wert = E.SubElement(g, "GenericParameterSubstituteValue", Class="CodeValue")
         settext(wert, "Code", typ)
+
+
+NOTIZEN: dict[str, str] = alle_notizen()
 
 
 def beschreibe(element: E._Element, text: str) -> None:
@@ -977,7 +981,8 @@ def build(wip_default: int = d.WIP_LIMIT) -> E._ElementTree:
         lab.find("Y").text = str(BLOCKHOEHE.get(klasse, 40) + 14) if unten else "-10"
         if typ is not None:
             set_generic(b, [typ] * len(b.findall("GenericParameterSubstitute")))
-        beschreibe(b, text)
+        # Seit Modell-v016 stehen die Beschreibungen als Arbeitsnotizen in notizen.py, text gilt nur ohne Notiz
+        beschreibe(b, NOTIZEN.get(name, text))
         eos.append(b)
         bloecke[name] = (klasse, x, y)
         return b
